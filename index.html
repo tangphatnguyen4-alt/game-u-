@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chess Web - Cờ Vua Trực Tuyến</title>
+    <title>Chess Web Ultimate - Đấu Rank & Cờ Gian Lận</title>
     <script src="https://cloudflare.com"></script>
     <style>
         :root {
-            --bg-dark: #302e2b;
-            --bg-panel: #262421;
+            --bg-dark: #262421;
+            --bg-panel: #1e1c1a;
             --board-light: #ebecd0;
             --board-dark: #739552;
             --highlight-move: rgba(255, 255, 51, 0.5);
-            --highlight-select: rgba(255, 255, 0, 0.6);
+            --highlight-select: rgba(255, 255, 0, 0.65);
             --btn-green: #81b64c;
             --btn-green-hover: #95cc5c;
         }
@@ -35,7 +35,7 @@
         .main-container {
             display: flex;
             gap: 24px;
-            max-width: 1100px;
+            max-width: 1150px;
             width: 100%;
             justify-content: center;
             align-items: flex-start;
@@ -54,6 +54,7 @@
             background: var(--bg-panel);
             padding: 10px 15px;
             border-radius: 6px;
+            border: 1px solid #333;
         }
         .player-info {
             display: flex;
@@ -61,10 +62,10 @@
             gap: 10px;
         }
         .avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 4px;
-            background: #4b4844;
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            background: #3a3835;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -74,19 +75,19 @@
             font-weight: 700;
             font-size: 15px;
         }
-        .captured-pieces {
-            font-size: 14px;
-            color: #aaa;
-            height: 18px;
+        .rank-badge {
+            font-size: 12px;
+            color: #ffb74d;
+            font-weight: 600;
         }
         .clock {
-            background: #1b1a18;
+            background: #121110;
             padding: 6px 14px;
             border-radius: 4px;
             font-size: 20px;
             font-weight: 700;
             font-family: monospace;
-            color: #888;
+            color: #777;
         }
         .clock.active {
             background: #fff;
@@ -98,9 +99,9 @@
             grid-template-rows: repeat(8, 1fr);
             width: 100%;
             aspect-ratio: 1 / 1;
-            border-radius: 4px;
+            border-radius: 6px;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
         }
         .square {
             position: relative;
@@ -113,8 +114,12 @@
         .square.dark { background-color: var(--board-dark); }
         .square.selected { background-color: var(--highlight-select) !important; }
         .square.last-move { background-color: var(--highlight-move); }
+        .square.cheat-hint {
+            box-shadow: inset 0 0 0 4px #00e5ff !important;
+            background-color: rgba(0, 229, 255, 0.35) !important;
+        }
         .square.in-check {
-            background: radial-gradient(circle, rgba(255,0,0,0.85) 0%, rgba(255,0,0,0.2) 70%) !important;
+            background: radial-gradient(circle, rgba(255,0,0,0.9) 0%, rgba(255,0,0,0.2) 70%) !important;
         }
         .piece {
             width: 85%;
@@ -123,12 +128,11 @@
             background-repeat: no-repeat;
             background-position: center;
             z-index: 2;
-            transition: transform 0.1s;
         }
         .hint-dot {
             width: 30%;
             height: 30%;
-            background: rgba(0, 0, 0, 0.22);
+            background: rgba(0, 0, 0, 0.25);
             border-radius: 50%;
             z-index: 3;
             pointer-events: none;
@@ -137,7 +141,7 @@
             position: absolute;
             width: 88%;
             height: 88%;
-            border: 5px solid rgba(0, 0, 0, 0.22);
+            border: 5px solid rgba(0, 0, 0, 0.25);
             border-radius: 50%;
             z-index: 3;
             pointer-events: none;
@@ -161,95 +165,156 @@
 
         .sidebar {
             background: var(--bg-panel);
-            width: min(92vw, 360px);
+            width: min(92vw, 380px);
             border-radius: 8px;
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            gap: 14px;
+            border: 1px solid #333;
         }
-        .sidebar h2 {
-            font-size: 20px;
-            text-align: center;
-            border-bottom: 1px solid #3c3a37;
-            padding-bottom: 12px;
+        .rank-card {
+            background: linear-gradient(135deg, #2c2925, #181614);
+            border: 1px solid #ff9800;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rank-card h3 {
+            font-size: 15px;
+            color: #ffb74d;
+        }
+        .rank-card span {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .control-row {
+            display: flex;
+            gap: 10px;
         }
         .control-group {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 5px;
         }
         label {
-            font-size: 13px;
-            color: #bbb;
+            font-size: 12px;
+            color: #aaa;
             font-weight: 600;
         }
         select {
-            background: #3c3a37;
+            background: #2f2d2a;
             color: #fff;
-            border: 1px solid #555;
-            padding: 10px;
+            border: 1px solid #444;
+            padding: 9px;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13px;
             outline: none;
         }
         .status-banner {
-            background: #1b1a18;
-            padding: 12px;
+            background: #121110;
+            padding: 10px;
             border-radius: 6px;
             text-align: center;
             font-weight: 700;
             color: #81b64c;
-            font-size: 15px;
+            font-size: 14px;
+        }
+        /* Bảng điều khiển Ăn Gian */
+        #cheat-panel {
+            display: none;
+            background: rgba(156, 39, 176, 0.15);
+            border: 1px solid #ba68c8;
+            border-radius: 8px;
+            padding: 12px;
+            flex-direction: column;
+            gap: 8px;
+        }
+        #cheat-panel h4 {
+            color: #e1bee7;
+            font-size: 13px;
+            text-align: center;
+        }
+        .cheat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .btn-cheat {
+            background: #6a1b9a;
+            color: #fff;
+            border: 1px solid #ab47bc;
+            padding: 8px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-cheat:hover { background: #8e24aa; }
+        .btn-cheat.active-tool {
+            background: #ff4081;
+            border-color: #fff;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
         }
         .move-history {
-            background: #1b1a18;
-            height: 220px;
+            background: #121110;
+            height: 150px;
             border-radius: 6px;
-            padding: 10px;
+            padding: 8px;
             overflow-y: auto;
-            font-size: 14px;
+            font-size: 13px;
             display: grid;
-            grid-template-columns: 40px 1fr 1fr;
+            grid-template-columns: 35px 1fr 1fr;
             align-content: start;
-            gap: 4px 8px;
+            gap: 3px 6px;
         }
-        .move-num { color: #777; }
-        .move-item { padding: 2px 6px; border-radius: 3px; }
-        .move-item:last-child { background: #3c3a37; font-weight: bold; }
+        .move-num { color: #666; }
+        .move-item { padding: 2px 5px; border-radius: 3px; }
+        .move-item:last-child { background: #333; font-weight: bold; }
 
         .btn-primary {
             background: var(--btn-green);
             color: #fff;
             border: none;
-            padding: 14px;
-            font-size: 16px;
+            padding: 12px;
+            font-size: 15px;
             font-weight: 800;
             border-radius: 6px;
             cursor: pointer;
             box-shadow: 0 4px 0 #537a30;
-            transition: all 0.1s;
         }
         .btn-primary:hover { background: var(--btn-green-hover); }
-        .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #537a30; }
-
-        .btn-row {
-            display: flex;
-            gap: 10px;
-        }
+        .btn-row { display: flex; gap: 8px; }
         .btn-secondary {
             flex: 1;
-            background: #3c3a37;
+            background: #2f2d2a;
             color: #ddd;
             border: none;
-            padding: 10px;
-            font-size: 14px;
+            padding: 9px;
+            font-size: 13px;
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
         }
-        .btn-secondary:hover { background: #4d4a46; }
+        .btn-secondary:hover { background: #3f3d39; }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #ccc;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -258,10 +323,10 @@
     <div class="board-section">
         <div class="player-bar">
             <div class="player-info">
-                <div class="avatar">🤖</div>
+                <div class="avatar" id="top-avatar">🤖</div>
                 <div>
-                    <div class="player-name" id="top-player-name">Bot AI (Cấp Độ Trung Bình)</div>
-                    <div class="captured-pieces" id="top-captured"></div>
+                    <div class="player-name" id="top-player-name">Bot AI (1200 Elo)</div>
+                    <div class="rank-badge" id="top-player-rank">Hạng: Chiến Binh</div>
                 </div>
             </div>
             <div class="clock" id="black-clock">10:00</div>
@@ -269,59 +334,73 @@
 
         <div class="chess-board" id="board"></div>
 
-        <div class="player-bar">
-            <div class="player-info">
-                <div class="avatar">😎</div>
-                <div>
-                    <div class="player-name">Bạn (Quân Trắng)</div>
-                    <div class="captured-pieces" id="bottom-captured"></div>
-                </div>
-            </div>
-            <div class="clock active" id="white-clock">10:00</div>
-        </div>
-    </div>
+😎
 
-    <div class="sidebar">
-        <h2>♟️ CHESS WEB PRO</h2>
+Bạn (Quân Trắng)
+Rank: Tập Sự
 
-        <div class="status-banner" id="game-status">Lượt của Trắng</div>
 
-        <div class="control-group">
-            <label for="game-mode">Chế độ chơi:</label>
-            <select id="game-mode" onchange="startNewGame()">
-                <option value="ai-2" selected>Đấu với Bot AI - Trung Bình</option>
-                <option value="ai-1">Đấu với Bot AI - Dễ</option>
-                <option value="ai-3">Đấu với Bot AI - Khó (Minimax)</option>
-                <option value="pvp">2 Người Chơi (Chung Máy)</option>
-            </select>
-        </div>
+10:00
 
-        <div class="control-group">
-            <label>Lịch sử nước đi:</label>
-            <div class="move-history" id="move-history"></div>
-        </div>
+XẾP HẠNG CỦA BẠN
+🥉 Đồng Đoàn
 
-        <button class="btn-primary" onclick="startNewGame()">VÁN MỚI</button>
+800 Elo
+Lượt của Trắng
+Chế độ chơi:
+🏆 Đấu Rank (Tính Elo)
+👥 2 Người Chơi (Chung Máy)
+😈 Cờ Vua Ăn Gian (Cheat)
+🤖 Bot Tập Sự (400 Elo)
+🤖 Bot Trung Bình (1200 Elo)
+🤖 Bot Cao Thủ (1800 Elo)
+🔥 Bot Đại Kiện Tướng (2200 Elo)
 
-        <div class="btn-row">
-            <button class="btn-secondary" onclick="undoMove()">↩️ Đi lại</button>
-            <button class="btn-secondary" onclick="flipBoard()">🔄 Xoay bàn cờ</button>
-        </div>
-    </div>
-</div>
+Màu bàn cờ:
+🌿 Xanh Chess.com
+🪵 Gỗ Cổ Điển
+🌊 Xanh Đại Dương
+🔮 Tím Hoàng Gia
 
-<script>
-    const game = new Chess();
-    const boardEl = document.getElementById('board');
-    let selectedSquare = null;
-    let validMoves = [];
-    let isFlipped = false;
-    let whiteTime = 600;
-    let blackTime = 600;
-    let timerInterval = null;
 
-    const PIECE_IMAGES = {
-        'wP': 'https://wikimedia.org',
+😈 BẢNG QUYỀN NĂNG GIAN LẬN
+
+👁️ Mắt Thần (Gợi ý)
+⚡ Biến Thành Hậu
+💥 Xóa Quân Địch
+⏩ Đi Thêm Lượt
+
+
+Chọn quyền năng phía trên để áp dụng lên bàn cờ!
+
+Lịch sử nước đi:
+VÁN MỚI
+↩️ Đi lại
+🔄 Xoay bàn cờ
+
+
+const game = new Chess();
+const boardEl = document.getElementById('board');
+let selectedSquare = null;
+let validMoves = [];
+let isFlipped = false;
+let whiteTime = 600;
+let blackTime = 600;
+let timerInterval = null;
+let matchEnded = false;
+// Hệ thống lưu trữ Elo Rank
+let playerElo = parseInt(localStorage.getItem('chess_player_elo')) || 800;
+// Biến chế độ Ăn gian
+let activeCheatTool = null; // 'queen' | 'kill' | null
+let cheatHintSquares = [];
+const THEMES = {
+green:  { light: '#ebecd0', dark: '#739552' },
+wood:   { light: '#f0d9b5', dark: '#b58863' },
+ocean:  { light: '#dee3e6', dark: '#8ca2ad' },
+purple: { light: '#e8e0f0', dark: '#7b5ea7' }
+};
+const PIECE_IMAGES = {
+'wP': 'wikimedia.org',
 'wR': 'wikimedia.org',
 'wN': 'wikimedia.org',
 'wB': 'wikimedia.org',
@@ -344,14 +423,139 @@ gain.connect(audioCtx.destination);
 if (type === 'capture') {
 osc.frequency.setValueAtTime(180, audioCtx.currentTime);
 osc.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.12);
+} else if (type === 'cheat') {
+osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.18);
 } else {
 osc.frequency.setValueAtTime(320, audioCtx.currentTime);
 osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.08);
 }
 gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
 osc.start();
-osc.stop(audioCtx.currentTime + 0.12);
+osc.stop(audioCtx.currentTime + 0.15);
+}
+function getRankName(elo) {
+if (elo < 600) return "🪵 Gỗ Đoàn";
+if (elo < 900) return "🥉 Đồng Đoàn";
+if (elo < 1200) return "🥈 Bạc Đoàn";
+if (elo < 1500) return "🥇 Vàng Đoàn";
+if (elo < 1800) return "💎 Kim Cương";
+if (elo < 2100) return "🔥 Cao Thủ";
+return "👑 Đại Kiện Tướng";
+}
+function updateRankUI() {
+document.getElementById('elo-display').innerText = ${playerElo} Elo;
+const title = getRankName(playerElo);
+document.getElementById('rank-title').innerText = title;
+document.getElementById('bottom-player-rank').innerText = Rank: ${title} (${playerElo});
+}
+function changeTheme() {
+const t = THEMES[document.getElementById('board-theme').value];
+document.documentElement.style.setProperty('--board-light', t.light);
+document.documentElement.style.setProperty('--board-dark', t.dark);
+}
+// Bảng điểm vị trí giúp Bot AI thông minh hơn (ưu tiên trung tâm & phát triển quân)
+const PST_PAWN = [,
+,
+,
+[0.5,0.5,1,  2.5,2.5,1,  0.5,0.5],
+,
+[0.5,-0.5,-1,0,  0, -1, -0.5,0.5],
+[0.5,1,  1, -2, -2,  1,  1,  0.5],
+[0,  0,  0,  0,  0,  0,  0,  0]
+];
+const PST_KNIGHT = [
+[-5,-4,-3,-3,-3,-3,-4,-5],
+[-4,-2, 0, 0, 0, 0,-2,-4],
+[-3, 0, 1, 1.5,1.5,1, 0,-3],
+[-3, 0.5,1.5,2,2,1.5,0.5,-3],
+[-3, 0, 1.5,2, 2, 1.5,0,-3],
+[-3, 0.5,1, 1.5,1.5,1,0.5,-3],
+[-4,-2, 0, 0.5,0.5,0,-2,-4],
+[-5,-4,-3,-3,-3,-3,-4,-5]
+];
+const PIECE_VALUES = { p: 10, n: 32, b: 33, r: 50, q: 90, k: 900 };
+function evaluateBoard(board) {
+let total = 0;
+for (let r = 0; r < 8; r++) {
+for (let c = 0; c < 8; c++) {
+const p = board[r][c];
+if (p) {
+let val = PIECE_VALUES[p.type];
+if (p.type === 'p') val += p.color === 'b' ? PST_PAWN[7 - r][c] : PST_PAWN[r][c];
+if (p.type === 'n') val += p.color === 'b' ? PST_KNIGHT[7 - r][c] : PST_KNIGHT[r][c];
+total += p.color === 'b' ? val : -val;
+}
+}
+}
+return total;
+}
+function minimax(depth, isMaximizing, alpha, beta) {
+if (depth === 0 || game.game_over()) return evaluateBoard(game.board());
+const moves = game.moves();
+if (isMaximizing) {
+let bestVal = -99999;
+for (let m of moves) {
+game.move(m);
+bestVal = Math.max(bestVal, minimax(depth - 1, false, alpha, beta));
+game.undo();
+alpha = Math.max(alpha, bestVal);
+if (beta <= alpha) break;
+}
+return bestVal;
+} else {
+let bestVal = 99999;
+for (let m of moves) {
+game.move(m);
+bestVal = Math.min(bestVal, minimax(depth - 1, true, alpha, beta));
+game.undo();
+beta = Math.min(beta, bestVal);
+if (beta <= alpha) break;
+}
+return bestVal;
+}
+}
+// Các chức năng Ăn Gian (Cheat)
+function toggleCheatTool(tool) {
+activeCheatTool = (activeCheatTool === tool) ? null : tool;
+document.getElementById('btn-cheat-queen').classList.toggle('active-tool', activeCheatTool === 'queen');
+document.getElementById('btn-cheat-kill').classList.toggle('active-tool', activeCheatTool === 'kill');
+const guide = document.getElementById('cheat-guide');
+if (activeCheatTool === 'queen') guide.innerText = "👉 Bấm vào một quân cờ TRẮNG của bạn để biến thành HẬU!";
+else if (activeCheatTool === 'kill') guide.innerText = "👉 Bấm vào một quân cờ ĐEN (trừ Vua) để XÓA SỔ nó!";
+else guide.innerText = "Chọn quyền năng phía trên để áp dụng lên bàn cờ!";
+}
+function cheatBestMove() {
+if (game.game_over() || game.turn() !== 'w') return;
+const moves = game.moves({ verbose: true });
+let bestMove = null;
+let bestVal = 99999; // Trắng muốn điểm nhỏ nhất (âm nhất)
+for (let m of moves) {
+game.move(m);
+const val = minimax(2, true, -100000, 100000);
+game.undo();
+if (val < bestVal) {
+bestVal = val;
+bestMove = m;
+}
+}
+if (bestMove) {
+cheatHintSquares = [bestMove.from, bestMove.to];
+playSound('cheat');
+document.getElementById('cheat-guide').innerText = 👁️ Mắt Thần gợi ý: Đi từ ${bestMove.from.toUpperCase()} đến ${bestMove.to.toUpperCase()}!;
+renderBoard();
+}
+}
+function cheatExtraTurn() {
+if (game.game_over()) return;
+let fenParts = game.fen().split(' ');
+fenParts = 'w'; // Ép lượt về lại quân Trắng
+fenParts = '-';
+game.load(fenParts.join(' '));
+playSound('cheat');
+document.getElementById('cheat-guide').innerText = "⏩ Đã kích hoạt Đi Thêm Lượt! Bạn được đi tiếp!";
+renderBoard();
 }
 function renderBoard() {
 boardEl.innerHTML = '';
@@ -369,8 +573,8 @@ const squareName = files[cIdx] + (8 - rIdx);
 const sqEl = document.createElement('div');
 const isLight = (rIdx + cIdx) % 2 === 0;
 sqEl.className = square ${isLight ? 'light' : 'dark'};
-sqEl.dataset.square = squareName;
 if (selectedSquare === squareName) sqEl.classList.add('selected');
+if (cheatHintSquares.includes(squareName)) sqEl.classList.add('cheat-hint');
 if (lastMove && (lastMove.from === squareName || lastMove.to === squareName)) {
 sqEl.classList.add('last-move');
 }
@@ -411,7 +615,26 @@ updateSidebar();
 function handleSquareClick(square) {
 if (game.game_over()) return;
 const mode = document.getElementById('game-mode').value;
-if (mode.startsWith('ai') && game.turn() === 'b') return;
+// Xử lý click khi đang bật công cụ Ăn Gian
+if (mode === 'cheat' && activeCheatTool) {
+const targetPiece = game.get(square);
+if (activeCheatTool === 'queen' && targetPiece && targetPiece.color === 'w' && targetPiece.type !== 'k') {
+game.remove(square);
+game.put({ type: 'q', color: 'w' }, square);
+playSound('cheat');
+toggleCheatTool(null);
+renderBoard();
+return;
+}
+if (activeCheatTool === 'kill' && targetPiece && targetPiece.color === 'b' && targetPiece.type !== 'k') {
+game.remove(square);
+playSound('cheat');
+toggleCheatTool(null);
+renderBoard();
+return;
+}
+}
+if (mode !== 'pvp' && game.turn() === 'b') return;
 const moveAttempt = validMoves.find(m => m.to === square);
 if (moveAttempt) {
 const moveResult = game.move({
@@ -421,9 +644,14 @@ promotion: 'q'
 });
 selectedSquare = null;
 validMoves = [];
+cheatHintSquares = [];
 playSound(moveResult.captured ? 'capture' : 'move');
+// Tự động xoay bàn cờ nếu đang chơi 2 người
+if (mode === 'pvp' && document.getElementById('auto-flip-check').checked) {
+isFlipped = (game.turn() === 'b');
+}
 renderBoard();
-if (!game.game_over() && mode.startsWith('ai')) {
+if (!game.game_over() && mode !== 'pvp') {
 setTimeout(makeAIMove, 350);
 }
 return;
@@ -438,60 +666,26 @@ validMoves = [];
 }
 renderBoard();
 }
-const PIECE_VALUES = { p: 10, n: 30, b: 30, r: 50, q: 90, k: 900 };
-function evaluateBoard(board) {
-let total = 0;
-for (let r = 0; r < 8; r++) {
-for (let c = 0; c < 8; c++) {
-const p = board[r][c];
-if (p) {
-const val = PIECE_VALUES[p.type];
-total += p.color === 'b' ? val : -val;
-}
-}
-}
-return total;
-}
-function minimax(depth, isMaximizing, alpha, beta) {
-if (depth === 0 || game.game_over()) return evaluateBoard(game.board());
-const moves = game.moves();
-if (isMaximizing) {
-let bestVal = -9999;
-for (let m of moves) {
-game.move(m);
-bestVal = Math.max(bestVal, minimax(depth - 1, false, alpha, beta));
-game.undo();
-alpha = Math.max(alpha, bestVal);
-if (beta <= alpha) break;
-}
-return bestVal;
-} else {
-let bestVal = 9999;
-for (let m of moves) {
-game.move(m);
-bestVal = Math.min(bestVal, minimax(depth - 1, true, alpha, beta));
-game.undo();
-beta = Math.min(beta, bestVal);
-if (beta <= alpha) break;
-}
-return bestVal;
-}
-}
 function makeAIMove() {
 if (game.game_over()) return;
 const mode = document.getElementById('game-mode').value;
 const moves = game.moves({ verbose: true });
 if (moves.length === 0) return;
 let chosenMove = null;
+let depth = 1;
 if (mode === 'ai-1') {
 chosenMove = moves[Math.floor(Math.random() * moves.length)];
 } else {
-const depth = mode === 'ai-3' ? 2 : 1;
-let bestVal = -9999;
+if (mode === 'ai-3') depth = 2;
+else if (mode === 'ai-4') depth = 3;
+else if (mode === 'ranked') {
+depth = playerElo < 900 ? 1 : (playerElo < 1500 ? 2 : 3);
+}
+let bestVal = -99999;
 moves.sort(() => Math.random() - 0.5);
 for (let m of moves) {
 game.move(m);
-const boardVal = minimax(depth, false, -10000, 10000);
+const boardVal = minimax(depth - 1, false, -100000, 100000);
 game.undo();
 if (boardVal > bestVal) {
 bestVal = boardVal;
@@ -503,17 +697,43 @@ const res = game.move(chosenMove);
 playSound(res.captured ? 'capture' : 'move');
 renderBoard();
 }
+function handleMatchResult(winner) {
+if (matchEnded) return;
+matchEnded = true;
+clearInterval(timerInterval);
+const mode = document.getElementById('game-mode').value;
+const statusEl = document.getElementById('game-status');
+if (mode === 'ranked') {
+if (winner === 'w') {
+const gain = 25;
+playerElo += gain;
+statusEl.innerText = 🏆 THẮNG RANK! (+${gain} Elo);
+statusEl.style.color = '#81b64c';
+} else if (winner === 'b') {
+const loss = 20;
+playerElo = Math.max(100, playerElo - loss);
+statusEl.innerText = 💀 THUA RANK! (-${loss} Elo);
+statusEl.style.color = '#ff5252';
+} else {
+statusEl.innerText = 🤝 HÒA RANK! (+0 Elo);
+statusEl.style.color = '#ffab00';
+}
+localStorage.setItem('chess_player_elo', playerElo);
+updateRankUI();
+}
+}
 function updateSidebar() {
 const statusEl = document.getElementById('game-status');
 const turnName = game.turn() === 'w' ? 'Trắng' : 'Đen';
 if (game.in_checkmate()) {
-statusEl.innerText = CHIẾU BÍ! ${game.turn() === 'w' ? 'Đen' : 'Trắng'} Thắng!;
+const winner = game.turn() === 'w' ? 'b' : 'w';
+statusEl.innerText = CHIẾU BÍ! ${winner === 'w' ? 'Trắng' : 'Đen'} Thắng!;
 statusEl.style.color = '#ff5252';
-clearInterval(timerInterval);
+handleMatchResult(winner);
 } else if (game.in_draw()) {
 statusEl.innerText = 'HÒA CỜ!';
 statusEl.style.color = '#ffab00';
-clearInterval(timerInterval);
+handleMatchResult('draw');
 } else {
 statusEl.innerText = game.in_check() ? CHIẾU TƯỚNG! Lượt của ${turnName} : Lượt của ${turnName};
 statusEl.style.color = game.in_check() ? '#ff5252' : '#81b64c';
@@ -539,20 +759,20 @@ return ${m}:${s};
 function startTimer() {
 clearInterval(timerInterval);
 timerInterval = setInterval(() => {
-if (game.game_over()) return;
+if (game.game_over() || matchEnded) return;
 if (game.turn() === 'w') {
 whiteTime = Math.max(0, whiteTime - 1);
 document.getElementById('white-clock').innerText = formatTime(whiteTime);
 if (whiteTime === 0) {
 document.getElementById('game-status').innerText = 'HẾT GIỜ! Đen Thắng!';
-clearInterval(timerInterval);
+handleMatchResult('b');
 }
 } else {
 blackTime = Math.max(0, blackTime - 1);
 document.getElementById('black-clock').innerText = formatTime(blackTime);
 if (blackTime === 0) {
 document.getElementById('game-status').innerText = 'HẾT GIỜ! Trắng Thắng!';
-clearInterval(timerInterval);
+handleMatchResult('w');
 }
 }
 }, 1000);
@@ -561,22 +781,50 @@ function startNewGame() {
 game.reset();
 selectedSquare = null;
 validMoves = [];
+cheatHintSquares = [];
+activeCheatTool = null;
+matchEnded = false;
+isFlipped = false;
 whiteTime = 600;
 blackTime = 600;
 document.getElementById('white-clock').innerText = '10:00';
 document.getElementById('black-clock').innerText = '10:00';
-const modeSelect = document.getElementById('game-mode');
+const mode = document.getElementById('game-mode').value;
+document.getElementById('cheat-panel').style.display = (mode === 'cheat') ? 'flex' : 'none';
+document.getElementById('auto-flip-row').style.display = (mode === 'pvp') ? 'flex' : 'none';
 const topName = document.getElementById('top-player-name');
-topName.innerText = modeSelect.value === 'pvp' ? 'Người Chơi 2 (Quân Đen)' : modeSelect.options[modeSelect.selectedIndex].text;
+const topRank = document.getElementById('top-player-rank');
+const topAvatar = document.getElementById('top-avatar');
+if (mode === 'pvp') {
+topAvatar.innerText = '🧑';
+topName.innerText = 'Người Chơi 2 (Quân Đen)';
+topRank.innerText = 'Chế độ đấu bạn bè';
+} else if (mode === 'ranked') {
+topAvatar.innerText = '🏆';
+const botElo = playerElo + Math.floor(Math.random() * 60 - 30);
+topName.innerText = Đối Thủ Rank (${botElo} Elo);
+topRank.innerText = Hạng: ${getRankName(botElo)};
+} else if (mode === 'cheat') {
+topAvatar.innerText = '🤖';
+topName.innerText = 'Bot Nạn Nhân (1500 Elo)';
+topRank.innerText = 'Sẵn sàng chịu trận';
+} else {
+topAvatar.innerText = '🤖';
+const sel = document.getElementById('game-mode');
+topName.innerText = sel.options[sel.selectedIndex].text;
+topRank.innerText = 'Đấu Luyện Tập';
+}
+updateRankUI();
 renderBoard();
 startTimer();
 }
 function undoMove() {
 const mode = document.getElementById('game-mode').value;
 game.undo();
-if (mode.startsWith('ai')) game.undo();
+if (mode !== 'pvp') game.undo();
 selectedSquare = null;
 validMoves = [];
+cheatHintSquares = [];
 renderBoard();
 }
 function flipBoard() {
