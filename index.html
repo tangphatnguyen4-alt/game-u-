@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess Web - Cờ Vua Trực Tuyến</title>
-    <!-- Tích hợp thư viện xử lý luật cờ vua chuẩn quốc tế -->
     <script src="https://cloudflare.com"></script>
     <style>
         :root {
@@ -42,7 +41,6 @@
             align-items: flex-start;
             flex-wrap: wrap;
         }
-        /* Khu vực bàn cờ và thanh thông tin người chơi */
         .board-section {
             display: flex;
             flex-direction: column;
@@ -94,7 +92,6 @@
             background: #fff;
             color: #000;
         }
-        /* Bàn cờ 8x8 */
         .chess-board {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
@@ -119,7 +116,6 @@
         .square.in-check {
             background: radial-gradient(circle, rgba(255,0,0,0.85) 0%, rgba(255,0,0,0.2) 70%) !important;
         }
-        /* Quân cờ SVG sắc nét */
         .piece {
             width: 85%;
             height: 85%;
@@ -129,7 +125,6 @@
             z-index: 2;
             transition: transform 0.1s;
         }
-        /* Gợi ý nước đi hợp lệ */
         .hint-dot {
             width: 30%;
             height: 30%;
@@ -147,7 +142,6 @@
             z-index: 3;
             pointer-events: none;
         }
-        /* Tọa độ bàn cờ */
         .coord-rank {
             position: absolute;
             top: 2px;
@@ -165,7 +159,6 @@
         .light .coord-rank, .light .coord-file { color: var(--board-dark); }
         .dark .coord-rank, .dark .coord-file { color: var(--board-light); }
 
-        /* Bảng điều khiển bên phải */
         .sidebar {
             background: var(--bg-panel);
             width: min(92vw, 360px);
@@ -262,7 +255,6 @@
 <body>
 
 <div class="main-container">
-    <!-- Bàn cờ -->
     <div class="board-section">
         <div class="player-bar">
             <div class="player-info">
@@ -289,7 +281,6 @@
         </div>
     </div>
 
-    <!-- Bảng điều khiển -->
     <div class="sidebar">
         <h2>♟️ CHESS WEB PRO</h2>
 
@@ -321,16 +312,16 @@
 
 <script>
     const game = new Chess();
-const boardEl = document.getElementById('board');
-let selectedSquare = null;
-let validMoves = [];
-let isFlipped = false;
-let whiteTime = 600;
-let blackTime = 600;
-let timerInterval = null;
-// Hình ảnh quân cờ chuẩn Wikimedia Commons (SVG)
-const PIECE_IMAGES = {
-'wP': 'wikimedia.org',
+    const boardEl = document.getElementById('board');
+    let selectedSquare = null;
+    let validMoves = [];
+    let isFlipped = false;
+    let whiteTime = 600;
+    let blackTime = 600;
+    let timerInterval = null;
+
+    const PIECE_IMAGES = {
+        'wP': 'https://wikimedia.org',
 'wR': 'wikimedia.org',
 'wN': 'wikimedia.org',
 'wB': 'wikimedia.org',
@@ -343,7 +334,6 @@ const PIECE_IMAGES = {
 'bQ': 'wikimedia.org',
 'bK': 'wikimedia.org'
 };
-// Tạo âm thanh đi quân bằng Web Audio API (không cần file mp3 bên ngoài)
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playSound(type) {
 if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -370,11 +360,11 @@ const history = game.history({ verbose: true });
 const lastMove = history.length > 0 ? history[history.length - 1] : null;
 const inCheck = game.in_check();
 const turn = game.turn();
-const rows = isFlipped ? [7,6,5,4,3,2,1,0] :;
-const cols = isFlipped ? [7,6,5,4,3,2,1,0] :;
-const files = ['a','b','c','d','e','f','g','h'];
-rows.forEach((rIdx, visualRow) => {
-cols.forEach((cIdx, visualCol) => {
+const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+for (let visualRow = 0; visualRow < 8; visualRow++) {
+for (let visualCol = 0; visualCol < 8; visualCol++) {
+const rIdx = isFlipped ? (7 - visualRow) : visualRow;
+const cIdx = isFlipped ? (7 - visualCol) : visualCol;
 const squareName = files[cIdx] + (8 - rIdx);
 const sqEl = document.createElement('div');
 const isLight = (rIdx + cIdx) % 2 === 0;
@@ -394,14 +384,12 @@ pieceEl.className = 'piece';
 pieceEl.style.backgroundImage = url('${PIECE_IMAGES[piece.color + piece.type.toUpperCase()]}');
 sqEl.appendChild(pieceEl);
 }
-// Vẽ chấm gợi ý nước đi
 const moveHint = validMoves.find(m => m.to === squareName);
 if (moveHint) {
 const hintEl = document.createElement('div');
 hintEl.className = piece ? 'hint-capture' : 'hint-dot';
 sqEl.appendChild(hintEl);
 }
-// Tọa độ hàng & cột ở viền bàn cờ
 if (visualCol === 0) {
 const rankSpan = document.createElement('span');
 rankSpan.className = 'coord-rank';
@@ -416,21 +404,20 @@ sqEl.appendChild(fileSpan);
 }
 sqEl.addEventListener('click', () => handleSquareClick(squareName));
 boardEl.appendChild(sqEl);
-});
-});
+}
+}
 updateSidebar();
 }
 function handleSquareClick(square) {
 if (game.game_over()) return;
 const mode = document.getElementById('game-mode').value;
 if (mode.startsWith('ai') && game.turn() === 'b') return;
-// Nếu đang chọn quân và bấm vào ô hợp lệ -> thực hiện nước đi
 const moveAttempt = validMoves.find(m => m.to === square);
 if (moveAttempt) {
 const moveResult = game.move({
 from: selectedSquare,
 to: square,
-promotion: 'q' // Tự động phong Hậu
+promotion: 'q'
 });
 selectedSquare = null;
 validMoves = [];
@@ -441,7 +428,6 @@ setTimeout(makeAIMove, 350);
 }
 return;
 }
-// Chọn quân cờ mới
 const piece = game.get(square);
 if (piece && piece.color === game.turn()) {
 selectedSquare = square;
@@ -452,7 +438,6 @@ validMoves = [];
 }
 renderBoard();
 }
-// Bộ não Bot AI (Đánh giá điểm quân cờ + Minimax cơ bản)
 const PIECE_VALUES = { p: 10, n: 30, b: 30, r: 50, q: 90, k: 900 };
 function evaluateBoard(board) {
 let total = 0;
@@ -503,7 +488,6 @@ chosenMove = moves[Math.floor(Math.random() * moves.length)];
 } else {
 const depth = mode === 'ai-3' ? 2 : 1;
 let bestVal = -9999;
-// Xáo trộn nước đi để Bot không lặp lại 1 kiểu khai cuộc
 moves.sort(() => Math.random() - 0.5);
 for (let m of moves) {
 game.move(m);
@@ -534,10 +518,8 @@ clearInterval(timerInterval);
 statusEl.innerText = game.in_check() ? CHIẾU TƯỚNG! Lượt của ${turnName} : Lượt của ${turnName};
 statusEl.style.color = game.in_check() ? '#ff5252' : '#81b64c';
 }
-// Cập nhật đồng hồ active
 document.getElementById('white-clock').classList.toggle('active', game.turn() === 'w');
 document.getElementById('black-clock').classList.toggle('active', game.turn() === 'b');
-// Cập nhật lịch sử nước đi
 const historyEl = document.getElementById('move-history');
 const hist = game.history();
 let html = '';
@@ -592,7 +574,7 @@ startTimer();
 function undoMove() {
 const mode = document.getElementById('game-mode').value;
 game.undo();
-if (mode.startsWith('ai')) game.undo(); // Lùi cả nước của Bot
+if (mode.startsWith('ai')) game.undo();
 selectedSquare = null;
 validMoves = [];
 renderBoard();
