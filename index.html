@@ -224,7 +224,6 @@
             color: #81b64c;
             font-size: 14px;
         }
-        /* Bảng điều khiển Ăn Gian */
         #cheat-panel {
             display: none;
             background: rgba(156, 39, 176, 0.15);
@@ -259,12 +258,6 @@
         .btn-cheat.active-tool {
             background: #ff4081;
             border-color: #fff;
-            animation: pulse 1s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
         }
         .move-history {
             background: #121110;
@@ -334,9 +327,11 @@
 
         <div class="chess-board" id="board"></div>
 
-😎
-
-Bạn (Quân Trắng)
+        <div class="player-bar">
+            <div class="player-info">
+                <div class="avatar">😎</div>
+                <div>
+                    <div class="player-name" id="bottom-player-name">Bạn (Quân Trắng)</div>
 Rank: Tập Sự
 
 
@@ -388,10 +383,8 @@ let whiteTime = 600;
 let blackTime = 600;
 let timerInterval = null;
 let matchEnded = false;
-// Hệ thống lưu trữ Elo Rank
 let playerElo = parseInt(localStorage.getItem('chess_player_elo')) || 800;
-// Biến chế độ Ăn gian
-let activeCheatTool = null; // 'queen' | 'kill' | null
+let activeCheatTool = null;
 let cheatHintSquares = [];
 const THEMES = {
 green:  { light: '#ebecd0', dark: '#739552' },
@@ -455,26 +448,6 @@ const t = THEMES[document.getElementById('board-theme').value];
 document.documentElement.style.setProperty('--board-light', t.light);
 document.documentElement.style.setProperty('--board-dark', t.dark);
 }
-// Bảng điểm vị trí giúp Bot AI thông minh hơn (ưu tiên trung tâm & phát triển quân)
-const PST_PAWN = [,
-,
-,
-[0.5,0.5,1,  2.5,2.5,1,  0.5,0.5],
-,
-[0.5,-0.5,-1,0,  0, -1, -0.5,0.5],
-[0.5,1,  1, -2, -2,  1,  1,  0.5],
-[0,  0,  0,  0,  0,  0,  0,  0]
-];
-const PST_KNIGHT = [
-[-5,-4,-3,-3,-3,-3,-4,-5],
-[-4,-2, 0, 0, 0, 0,-2,-4],
-[-3, 0, 1, 1.5,1.5,1, 0,-3],
-[-3, 0.5,1.5,2,2,1.5,0.5,-3],
-[-3, 0, 1.5,2, 2, 1.5,0,-3],
-[-3, 0.5,1, 1.5,1.5,1,0.5,-3],
-[-4,-2, 0, 0.5,0.5,0,-2,-4],
-[-5,-4,-3,-3,-3,-3,-4,-5]
-];
 const PIECE_VALUES = { p: 10, n: 32, b: 33, r: 50, q: 90, k: 900 };
 function evaluateBoard(board) {
 let total = 0;
@@ -483,8 +456,11 @@ for (let c = 0; c < 8; c++) {
 const p = board[r][c];
 if (p) {
 let val = PIECE_VALUES[p.type];
-if (p.type === 'p') val += p.color === 'b' ? PST_PAWN[7 - r][c] : PST_PAWN[r][c];
-if (p.type === 'n') val += p.color === 'b' ? PST_KNIGHT[7 - r][c] : PST_KNIGHT[r][c];
+// Thưởng điểm kiểm soát 4 ô trung tâm (cột 3,4 và hàng 3,4)
+const centerBonus = (3.5 - Math.abs(3.5 - c)) * 0.4 + (3.5 - Math.abs(3.5 - r)) * 0.4;
+if (p.type === 'p' || p.type === 'n' || p.type === 'b') {
+val += centerBonus;
+}
 total += p.color === 'b' ? val : -val;
 }
 }
@@ -496,8 +472,8 @@ if (depth === 0 || game.game_over()) return evaluateBoard(game.board());
 const moves = game.moves();
 if (isMaximizing) {
 let bestVal = -99999;
-for (let m of moves) {
-game.move(m);
+for (let i = 0; i < moves.length; i++) {
+game.move(moves[i]);
 bestVal = Math.max(bestVal, minimax(depth - 1, false, alpha, beta));
 game.undo();
 alpha = Math.max(alpha, bestVal);
@@ -506,8 +482,8 @@ if (beta <= alpha) break;
 return bestVal;
 } else {
 let bestVal = 99999;
-for (let m of moves) {
-game.move(m);
+for (let i = 0; i < moves.length; i++) {
+game.move(moves[i]);
 bestVal = Math.min(bestVal, minimax(depth - 1, true, alpha, beta));
 game.undo();
 beta = Math.min(beta, bestVal);
@@ -516,7 +492,6 @@ if (beta <= alpha) break;
 return bestVal;
 }
 }
-// Các chức năng Ăn Gian (Cheat)
 function toggleCheatTool(tool) {
 activeCheatTool = (activeCheatTool === tool) ? null : tool;
 document.getElementById('btn-cheat-queen').classList.toggle('active-tool', activeCheatTool === 'queen');
@@ -530,14 +505,14 @@ function cheatBestMove() {
 if (game.game_over() || game.turn() !== 'w') return;
 const moves = game.moves({ verbose: true });
 let bestMove = null;
-let bestVal = 99999; // Trắng muốn điểm nhỏ nhất (âm nhất)
-for (let m of moves) {
-game.move(m);
+let bestVal = 99999;
+for (let i = 0; i < moves.length; i++) {
+game.move(moves[i]);
 const val = minimax(2, true, -100000, 100000);
 game.undo();
 if (val < bestVal) {
 bestVal = val;
-bestMove = m;
+bestMove = moves[i];
 }
 }
 if (bestMove) {
@@ -550,7 +525,7 @@ renderBoard();
 function cheatExtraTurn() {
 if (game.game_over()) return;
 let fenParts = game.fen().split(' ');
-fenParts = 'w'; // Ép lượt về lại quân Trắng
+fenParts = 'w';
 fenParts = '-';
 game.load(fenParts.join(' '));
 playSound('cheat');
@@ -615,7 +590,6 @@ updateSidebar();
 function handleSquareClick(square) {
 if (game.game_over()) return;
 const mode = document.getElementById('game-mode').value;
-// Xử lý click khi đang bật công cụ Ăn Gian
 if (mode === 'cheat' && activeCheatTool) {
 const targetPiece = game.get(square);
 if (activeCheatTool === 'queen' && targetPiece && targetPiece.color === 'w' && targetPiece.type !== 'k') {
@@ -646,7 +620,6 @@ selectedSquare = null;
 validMoves = [];
 cheatHintSquares = [];
 playSound(moveResult.captured ? 'capture' : 'move');
-// Tự động xoay bàn cờ nếu đang chơi 2 người
 if (mode === 'pvp' && document.getElementById('auto-flip-check').checked) {
 isFlipped = (game.turn() === 'b');
 }
@@ -683,13 +656,13 @@ depth = playerElo < 900 ? 1 : (playerElo < 1500 ? 2 : 3);
 }
 let bestVal = -99999;
 moves.sort(() => Math.random() - 0.5);
-for (let m of moves) {
-game.move(m);
+for (let i = 0; i < moves.length; i++) {
+game.move(moves[i]);
 const boardVal = minimax(depth - 1, false, -100000, 100000);
 game.undo();
 if (boardVal > bestVal) {
 bestVal = boardVal;
-chosenMove = m;
+chosenMove = moves[i];
 }
 }
 }
