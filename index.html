@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ant Evolution - Kiến Tiến Hóa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            overflow: hidden;
+            background-color: #1a2618;
+        }
+        canvas {
+            display: block;
+        }
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .hud-panel {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid #4caf50;
+            backdrop-filter: blur(4px);
+        }
+        .hud-panel h2 {
+            font-size: 18px;
+            color: #8bc34a;
+            margin-bottom: 5px;
+        }
+        .hud-panel p {
+            font-size: 14px;
+            margin: 3px 0;
+        }
+        .progress-bar {
+            width: 180px;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        #evo-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #ffeb3b);
+            transition: width 0.2s;
+        }
+        #leaderboard {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid #ff9800;
+            min-width: 170px;
+        }
+        #leaderboard h3 {
+            font-size: 15px;
+            color: #ffb74d;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        #lb-list {
+            list-style: none;
+            font-size: 13px;
+        }
+        #lb-list li {
+            margin: 4px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        #controls-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        #game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            pointer-events: auto;
+        }
+        #game-over-screen h1 {
+            font-size: 42px;
+            color: #ff5252;
+            margin-bottom: 10px;
+        }
+        #game-over-screen p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #4caf50, #2e7d32);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            transition: transform 0.1s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="ui-layer">
+    <div class="hud-panel">
+        <h2 id="evo-title">Cấp 1: Trứng Kiến</h2>
+        <p>Kích thước: <strong id="size-display">15</strong></p>
+        <p>Năng lượng lướt: <strong id="stamina-display">100%</strong></p>
+        <div class="progress-bar"><div id="evo-progress"></div></div>
+    </div>
+
+    <div id="leaderboard">
+        <h3>BẢNG XẾP HẠNG</h3>
+        <ul id="lb-list"></ul>
+    </div>
+
+    <div id="controls-hint">Di chuyển chuột để lái • Giữ chuột trái (hoặc chạm) để LƯỚT NHANH</div>
+
+    <div id="game-over-screen">
+        <h1>BẠN ĐÃ BỊ NUỐT CHỬNG!</h1>
+        <p id="final-stats">Cấp độ đạt được: Kiến Thợ | Kích thước: 20</p>
+        <button onclick="resetGame()">CHƠI LẠI NGAY</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Thiết lập kích thước màn hình và bản đồ
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const MAP_SIZE = 3000;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    // Các mốc tiến hóa
+    const EVOLUTIONS = [
+        { minSize: 0,   name: "Cấp 1: Kiến Non", color: "#d7ccc8", wings: false, fire: false, horns: false },
+        { minSize: 30,  name: "Cấp 2: Kiến Thợ", color: "#8d6e63", wings: false, fire: false, horns: false },
+        { minSize: 60,  name: "Cấp 3: Kiến Lính", color: "#d84315", wings: false, fire: false, horns: true },
+        { minSize: 100, name: "Cấp 4: Kiến Lửa Bay", color: "#ff3d00", wings: true,  fire: true,  horns: true },
+        { minSize: 160, name: "Cấp 5: Chúa Tể Kiến", color: "#ffd600", wings: true,  fire: true,  horns: true }
+    ];
+
+    // Trạng thái điều khiển
+    let mouse = { x: width / 2, y: height / 2, isDown: false };
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mousedown', () => mouse.isDown = true);
+    window.addEventListener('mouseup', () => mouse.isDown = false);
+    window.addEventListener('touchmove', e => {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+    });
+    window.addEventListener('touchstart', e => {
+        mouse.isDown = true;
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+    });
+    window.addEventListener('touchend', () => mouse.isDown = false);
+
+    // Biến trò chơi
+    let player;
+    let foods = [];
+    let bots = [];
+    let particles = [];
+    let isGameOver = false;
+
+    const BOT_NAMES = ["Kiến Đen", "Bọ Cánh Cứng", "Kiến Chúa", "Thợ Săn", "Kiến Lửa", "Sát Thủ", "Kiến Vàng", "Hắc Kiến", "Tia Chớp", "Khổng Lồ"];
+
+    function getEvolution(size) {
+        let current = EVOLUTIONS[0];
+        let next = EVOLUTIONS[1];
+        for (let i = 0; i < EVOLUTIONS.length; i++) {
+            if (size >= EVOLUTIONS[i].minSize) {
+                current = EVOLUTIONS[i];
+                next = EVOLUTIONS[i + 1] || null;
+            }
+        }
+        return { current, next };
+    }
+
+    function createAnt(x, y, size, name, isPlayer = false) {
+        return {
+            x, y, size, name, isPlayer,
+            angle: Math.random() * Math.PI * 2,
+            speed: 3,
+            stamina: 100,
+            legPhase: 0
+        };
+    }
+
+    function spawnFood(count) {
+        const types = [
+            { color: '#ffffff', value: 1.2, radius: 5 },   // Hạt đường
+            { color: '#ff4081', value: 2.5, radius: 8 },   // Quả dâu
+            { color: '#ffab00', value: 4.5, radius: 11 }   // Mật ong / Thịt
+        ];
+        for (let i = 0; i < count; i++) {
+            const type = types[Math.floor(Math.random() * types.length)];
+            foods.push({
+                x: Math.random() * MAP_SIZE,
+                y: Math.random() * MAP_SIZE,
+                ...type
+            });
+        }
+    }
+
+    function spawnBots(count) {
+        for (let i = 0; i < count; i++) {
+            const startSize = 14 + Math.random() * 85;
+            const name = BOT_NAMES[i % BOT_NAMES.length] + " #" + (i + 1);
+            bots.push(createAnt(Math.random() * MAP_SIZE, Math.random() * MAP_SIZE, startSize, name, false));
+        }
+    }
+
+    function createParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x, y, color,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                life: 25
+            });
+        }
+    }
+
+    function resetGame() {
+        player = createAnt(MAP_SIZE / 2, MAP_SIZE / 2, 16, "BẠN", true);
+        foods = [];
+        bots = [];
+        particles = [];
+        isGameOver = false;
+        document.getElementById('game-over-screen').style.display = 'none';
+        spawnFood(350);
+        spawnBots(18);
+    }
+
+    // Vẽ con kiến chi tiết (3 đốt thân, chân cử động, sừng, cánh, hào quang)
+    function drawAnt(ant) {
+        const evo = getEvolution(ant.size).current;
+        const r = ant.size;
+
+        ctx.save();
+        ctx.translate(ant.x, ant.y);
+
+        // Hào quang lửa cho cấp cao
+        if (evo.fire) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.5, 0, Math.PI * 2);
+            const grad = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.5);
+            grad.addColorStop(0, "rgba(255, 87, 34, 0.5)");
+            grad.addColorStop(1, "rgba(255, 87, 34, 0)");
+            ctx.fillStyle = grad;
+            ctx.fill();
+        }
+
+        ctx.save();
+        ctx.rotate(ant.angle);
+
+        // Vẽ 6 chân chuyển động
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = Math.max(2, r * 0.12);
+        for (let side of [-1, 1]) {
+            for (let i = -1; i <= 1; i++) {
+                const swing = Math.sin(ant.legPhase + i) * (r * 0.35);
+                ctx.beginPath();
+                ctx.moveTo(i * r * 0.3, 0);
+ctx.lineTo(i * r * 0.4 + swing, side * r * 1.15);
+ctx.stroke();
+}
+}
+// Bụng kiến (sau)
+ctx.fillStyle = evo.color;
+ctx.beginPath();
+ctx.ellipse(-r * 0.65, 0, r * 0.55, r * 0.42, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.stroke();
+// Ngực kiến (giữa)
+ctx.beginPath();
+ctx.ellipse(0, 0, r * 0.38, r * 0.3, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.stroke();
+// Đầu kiến (trước)
+ctx.beginPath();
+ctx.arc(r * 0.55, 0, r * 0.35, 0, Math.PI * 2);
+ctx.fill();
+ctx.stroke();
+// Càng/Sừng nếu tiến hóa
+if (evo.horns) {
+ctx.strokeStyle = "#ffd54f";
+ctx.lineWidth = Math.max(2, r * 0.12);
+ctx.beginPath();
+ctx.moveTo(r * 0.8, -r * 0.15);
+ctx.quadraticCurveTo(r * 1.25, -r * 0.3, r * 1.15, -r * 0.05);
+ctx.moveTo(r * 0.8, r * 0.15);
+ctx.quadraticCurveTo(r * 1.25, r * 0.3, r * 1.15, r * 0.05);
+ctx.stroke();
+}
+// Đôi cánh nếu đạt cấp bay
+if (evo.wings) {
+ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+const wingFlap = Math.sin(ant.legPhase * 2) * 0.15;
+ctx.save();
+ctx.rotate(-0.4 + wingFlap);
+ctx.beginPath();
+ctx.ellipse(-r * 0.3, -r * 0.55, r * 0.7, r * 0.25, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+ctx.save();
+ctx.rotate(0.4 - wingFlap);
+ctx.beginPath();
+ctx.ellipse(-r * 0.3, r * 0.55, r * 0.7, r * 0.25, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+// Mắt kiến
+ctx.fillStyle = "#fff";
+ctx.beginPath();
+ctx.arc(r * 0.68, -r * 0.15, r * 0.09, 0, Math.PI * 2);
+ctx.arc(r * 0.68, r * 0.15, r * 0.09, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+// Hiển thị tên và kích thước phía trên đầu
+ctx.fillStyle = ant.isPlayer ? "#ffeb3b" : "#ffffff";
+ctx.font = bold ${Math.max(12, r * 0.4)}px sans-serif;
+ctx.textAlign = "center";
+ctx.fillText(${ant.name} (${Math.floor(ant.size)}), 0, -r * 1.3);
+ctx.restore();
+}
+function update() {
+if (isGameOver) return;
+// 1. Cập nhật người chơi
+const dx = mouse.x - width / 2;
+const dy = mouse.y - height / 2;
+player.angle = Math.atan2(dy, dx);
+let currentSpeed = Math.max(2.2, 4.8 - player.size * 0.012);
+if (mouse.isDown && player.stamina > 5) {
+currentSpeed *= 1.8;
+player.stamina -= 1.2;
+if (Math.random() < 0.4) createParticles(player.x, player.y, "#ff9800", 1);
+} else {
+player.stamina = Math.min(100, player.stamina + 0.4);
+}
+player.x += Math.cos(player.angle) * currentSpeed;
+player.y += Math.sin(player.angle) * currentSpeed;
+player.legPhase += currentSpeed * 0.12;
+// Giới hạn trong bản đồ
+player.x = Math.max(player.size, Math.min(MAP_SIZE - player.size, player.x));
+player.y = Math.max(player.size, Math.min(MAP_SIZE - player.size, player.y));
+// 2. Cập nhật Bots (AI)
+bots.forEach(bot => {
+// Tìm thức ăn hoặc mục tiêu gần nhất
+if (Math.random() < 0.03) {
+let targetFood = foods[Math.floor(Math.random() * foods.length)];
+if (targetFood) {
+bot.angle = Math.atan2(targetFood.y - bot.y, targetFood.x - bot.x);
+}
+}
+// Né người chơi nếu nhỏ hơn, đuổi theo nếu lớn hơn
+const distToPlayer = Math.hypot(player.x - bot.x, player.y - bot.y);
+if (distToPlayer < 350) {
+if (bot.size > player.size * 1.15) {
+bot.angle = Math.atan2(player.y - bot.y, player.x - bot.x);
+} else if (player.size > bot.size * 1.15) {
+bot.angle = Math.atan2(bot.y - player.y, bot.x - player.x);
+}
+}
+const botSpeed = Math.max(2.0, 4.3 - bot.size * 0.012);
+bot.x += Math.cos(bot.angle) * botSpeed;
+bot.y += Math.sin(bot.angle) * botSpeed;
+bot.legPhase += botSpeed * 0.12;
+bot.x = Math.max(bot.size, Math.min(MAP_SIZE - bot.size, bot.x));
+bot.y = Math.max(bot.size, Math.min(MAP_SIZE - bot.size, bot.y));
+});
+// 3. Kiểm tra ăn thức ăn
+const allAnts = [player, ...bots];
+allAnts.forEach(ant => {
+for (let i = foods.length - 1; i >= 0; i--) {
+const f = foods[i];
+if (Math.hypot(ant.x - f.x, ant.y - f.y) < ant.size + f.radius) {
+ant.size += f.value * (15 / ant.size); // Lớn chậm dần khi đã quá to
+createParticles(f.x, f.y, f.color, 4);
+foods.splice(i, 1);
+spawnFood(1);
+}
+}
+});
+// 4. Kiểm tra kiến nuốt nhau (PvP / PvE)
+for (let i = bots.length - 1; i >= 0; i--) {
+const bot = bots[i];
+const dist = Math.hypot(player.x - bot.x, player.y - bot.y);
+if (dist < Math.max(player.size, bot.size) * 0.85) {
+if (player.size > bot.size * 1.15) {
+// Người chơi ăn bot
+player.size += bot.size * 0.35;
+createParticles(bot.x, bot.y, "#ff5252", 15);
+bots.splice(i, 1);
+spawnBots(1);
+} else if (bot.size > player.size * 1.15) {
+// Bot ăn người chơi -> Game Over
+isGameOver = true;
+const evo = getEvolution(player.size).current;
+document.getElementById('final-stats').innerText = ${evo.name} | Kích thước tối đa: ${Math.floor(player.size)};
+document.getElementById('game-over-screen').style.display = 'flex';
+}
+}
+}
+// 5. Cập nhật hạt hiệu ứng
+for (let i = particles.length - 1; i >= 0; i--) {
+particles[i].x += particles[i].vx;
+particles[i].y += particles[i].vy;
+particles[i].life--;
+if (particles[i].life <= 0) particles.splice(i, 1);
+}
+updateUI();
+}
+function updateUI() {
+const { current, next } = getEvolution(player.size);
+document.getElementById('evo-title').innerText = current.name;
+document.getElementById('size-display').innerText = Math.floor(player.size);
+document.getElementById('stamina-display').innerText = Math.floor(player.stamina) + "%";
+if (next) {
+const progress = ((player.size - current.minSize) / (next.minSize - current.minSize)) * 100;
+document.getElementById('evo-progress').style.width = Math.min(100, Math.max(0, progress)) + "%";
+} else {
+document.getElementById('evo-progress').style.width = "100%";
+}
+// Cập nhật bảng xếp hạng Top 5
+const ranked = [player, ...bots].sort((a, b) => b.size - a.size).slice(0, 5);
+const lbList = document.getElementById('lb-list');
+lbList.innerHTML = ranked.map((ant, idx) =>
+<li style="color:${ant.isPlayer ? '#ffeb3b' : '#fff'}"> <span>#${idx + 1} ${ant.name}</span> <strong>${Math.floor(ant.size)}</strong> </li>
+).join('');
+}
+function draw() {
+ctx.clearRect(0, 0, width, height);
+ctx.save();
+// Camera theo sát người chơi
+const camX = width / 2 - player.x;
+const camY = height / 2 - player.y;
+ctx.translate(camX, camY);
+// Vẽ nền bãi cỏ và lưới tọa độ
+ctx.fillStyle = "#233320";
+ctx.fillRect(0, 0, MAP_SIZE, MAP_SIZE);
+ctx.strokeStyle = "#2e422a";
+ctx.lineWidth = 2;
+const gridSize = 100;
+for (let x = 0; x <= MAP_SIZE; x += gridSize) {
+ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, MAP_SIZE); ctx.stroke();
+}
+for (let y = 0; y <= MAP_SIZE; y += gridSize) {
+ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(MAP_SIZE, y); ctx.stroke();
+}
+// Vẽ viền bản đồ
+ctx.strokeStyle = "#ff5252";
+ctx.lineWidth = 10;
+ctx.strokeRect(0, 0, MAP_SIZE, MAP_SIZE);
+// Vẽ thức ăn
+foods.forEach(f => {
+ctx.fillStyle = f.color;
+ctx.beginPath();
+ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+ctx.fill();
+});
+// Vẽ hiệu ứng hạt
+particles.forEach(p => {
+ctx.fillStyle = p.color;
+ctx.globalAlpha = p.life / 25;
+ctx.beginPath();
+ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+ctx.fill();
+});
+ctx.globalAlpha = 1;
+// Vẽ tất cả kiến (sắp xếp kiến lớn nằm đè lên kiến nhỏ)
+const allAnts = [player, ...bots].sort((a, b) => a.size - b.size);
+allAnts.forEach(ant => drawAnt(ant));
+ctx.restore();
+}
+function loop() {
+update();
+draw();
+requestAnimationFrame(loop);
+}
+resetGame();
+loop();
