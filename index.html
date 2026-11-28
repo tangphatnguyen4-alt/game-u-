@@ -456,7 +456,6 @@ for (let c = 0; c < 8; c++) {
 const p = board[r][c];
 if (p) {
 let val = PIECE_VALUES[p.type];
-// Thưởng điểm kiểm soát 4 ô trung tâm (cột 3,4 và hàng 3,4)
 const centerBonus = (3.5 - Math.abs(3.5 - c)) * 0.4 + (3.5 - Math.abs(3.5 - r)) * 0.4;
 if (p.type === 'p' || p.type === 'n' || p.type === 'b') {
 val += centerBonus;
@@ -525,8 +524,8 @@ renderBoard();
 function cheatExtraTurn() {
 if (game.game_over()) return;
 let fenParts = game.fen().split(' ');
-fenParts = 'w';
-fenParts = '-';
+fenParts[1] = 'w';
+fenParts[3] = '-';
 game.load(fenParts.join(' '));
 playSound('cheat');
 document.getElementById('cheat-guide').innerText = "⏩ Đã kích hoạt Đi Thêm Lượt! Bạn được đi tiếp!";
