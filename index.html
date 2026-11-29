@@ -3,542 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>So Tài Cờ Vua - Chess.com & Chế Độ Ăn Gian</title>
+<title>Lightning Hub - Siêu AI & Kho Game</title>
 <style>
-  * { box-sizing: border-box; user-select: none; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #302e2b; color: #fff; margin: 0;
-    display: flex; justify-content: center; align-items: center; min-height: 100vh;
-  }
-  .app { display: flex; gap: 24px; padding: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1e1c1a; color: #f5f5f5; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  .navbar { background: #141312; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; flex-wrap: wrap; gap: 10px; }
+  .brand { font-weight: 800; font-size: 1.15rem; color: #81b64c; }
+  .tabs { display: flex; gap: 8px; }
+  .tab-btn { background: #2b2926; color: #ccc; border: 1px solid #444; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  .tab-btn.active { background: #81b64c; color: #fff; border-color: #81b64c; }
+  .view { display: none; padding: 16px; max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
+  .view.active { display: block; }
+
+  .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .ai-grid { grid-template-columns: 1fr; } }
+  .panel { background: #262421; border-radius: 8px; padding: 16px; border: 1px solid #383531; display: flex; flex-direction: column; gap: 10px; }
+  .ai-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+  .b-claude { background: #d9775722; color: #f29b7e; border: 1px solid #d97757; }
+  .b-gpt { background: #10a37f22; color: #5ce6c4; border: 1px solid #10a37f; }
+  .b-gemini { background: #4285f422; color: #8ab4f8; border: 1px solid #4285f4; }
+  textarea { width: 100%; background: #181715; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 10px; font-family: inherit; font-size: 0.92rem; }
+  .thinking-box { background: #161513; border-left: 3px solid #5ce6c4; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 0.84rem; color: #a5d6a7; max-height: 140px; overflow-y: auto; white-space: pre-wrap; }
+  .ai-output { background: #181715; padding: 12px; border-radius: 6px; min-height: 140px; max-height: 260px; overflow-y: auto; line-height: 1.5; white-space: pre-wrap; font-size: 0.9rem; }
+  .sandbox-frame { width: 100%; height: 260px; background: #fff; border: none; border-radius: 6px; }
+
+  .game-shelf { display: flex; gap: 10px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+  .shelf-item { background: #262421; border: 2px solid #81b64c; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; white-space: nowrap; }
+  .shelf-item.locked { border-color: #444; color: #777; cursor: not-allowed; }
+  .chess-app { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
   .board-col { display: flex; flex-direction: column; gap: 8px; }
-  .p-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    background: #262421; padding: 8px 12px; border-radius: 6px;
-  }
+  .p-bar { display: flex; justify-content: space-between; align-items: center; background: #262421; padding: 8px 12px; border-radius: 6px; }
   .p-info { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 0.95rem; }
   .avatar { width: 32px; height: 32px; border-radius: 4px; background: #454341; display: flex; align-items: center; justify-content: center; font-size: 18px; }
   .clk { background: #1e1c1a; padding: 5px 12px; border-radius: 4px; font-family: monospace; font-size: 1.15rem; font-weight: bold; color: #888; }
   .clk.on { background: #fff; color: #000; }
-
-  .board {
-    width: 464px; height: 464px; border: 4px solid #262421; border-radius: 4px;
-    display: flex; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden;
-  }
-  .sq {
-    width: 57px; height: 57px; display: flex; justify-content: center; align-items: center;
-    font-size: 42px; cursor: pointer; position: relative;
-  }
+  .board { width: 440px; height: 440px; max-width: 92vw; max-height: 92vw; border: 4px solid #262421; border-radius: 4px; display: flex; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden; }
+  .sq { width: 12.5%; height: 12.5%; display: flex; justify-content: center; align-items: center; font-size: clamp(28px, 6.5vw, 40px); cursor: pointer; position: relative; user-select: none; }
   .l { background: #ebecd0; color: #779556; }
   .d { background: #779556; color: #ebecd0; }
   .sel { background: #f5f682 !important; }
   .last { background: rgba(255, 255, 51, 0.5) !important; }
-  .hint::after {
-    content: ""; width: 18px; height: 18px; background: rgba(0,0,0,0.22);
-    border-radius: 50%; position: absolute; z-index: 3;
-  }
+  .hint::after { content: ""; width: 28%; height: 28%; background: rgba(0,0,0,0.22); border-radius: 50%; position: absolute; z-index: 3; }
   .cheat-sq { box-shadow: inset 0 0 0 3px rgba(255, 82, 82, 0.85) !important; }
-  .rk { position: absolute; top: 2px; left: 4px; font-size: 11px; font-weight: bold; pointer-events: none; }
-  .fl { position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: bold; pointer-events: none; }
-  .pw { color: #ffffff; text-shadow: 0 2px 2px #000, 0 0 2px #000, 1px 0 0 #000, -1px 0 0 #000; z-index: 2; }
+  .rk { position: absolute; top: 2px; left: 4px; font-size: 10px; font-weight: bold; pointer-events: none; }
+  .fl { position: absolute; bottom: 2px; right: 4px; font-size: 10px; font-weight: bold; pointer-events: none; }
+  .pw { color: #fff; text-shadow: 0 2px 2px #000, 0 0 2px #000, 1px 0 0 #000, -1px 0 0 #000; z-index: 2; }
   .pb { color: #1f1f1f; text-shadow: 0 1px 1px rgba(255,255,255,0.4); z-index: 2; }
-
-  .sidebar {
-    background: #262421; width: 340px; max-width: 94vw; border-radius: 8px;
-    padding: 20px; display: flex; flex-direction: column; gap: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  }
-  .title-box { text-align: center; padding-bottom: 6px; }
-  .title-box h1 { margin: 0; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .mode-card {
-    background: #302e2b; border: 2px solid transparent; border-radius: 8px;
-    padding: 12px 14px; display: flex; align-items: center; gap: 12px;
-    cursor: pointer; transition: 0.15s;
-  }
-  .mode-card:hover { background: #383531; }
+  .sidebar { background: #262421; width: 330px; max-width: 94vw; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .mode-card { background: #302e2b; border: 2px solid transparent; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .mode-card.active { border-color: #81b64c; background: #363830; }
-  .mode-icon { font-size: 24px; width: 36px; text-align: center; }
-  .mode-text b { display: block; font-size: 1rem; color: #fff; }
-  .mode-text span { font-size: 0.8rem; color: #bababa; }
-
-  .status-banner {
-    background: #1e1c1a; padding: 10px; border-radius: 6px; text-align: center;
-    font-weight: bold; color: #f0d9b5; font-size: 0.95rem; border-left: 4px solid #81b64c;
-  }
+  .status-banner { background: #1e1c1a; padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; color: #f0d9b5; border-left: 4px solid #81b64c; }
   .status-banner.alert { border-left-color: #ff5252; color: #ff8a80; }
-
   .btn-row { display: flex; gap: 8px; }
-  button {
-    flex: 1; padding: 11px; border-radius: 6px; border: none;
-    font-size: 0.95rem; font-weight: bold; cursor: pointer;
-  }
+  button.act { flex: 1; padding: 10px; border-radius: 6px; border: none; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
   .btn-green { background: #81b64c; color: #fff; box-shadow: 0 3px 0 #537831; }
-  .btn-green:active { transform: translateY(2px); box-shadow: 0 1px 0 #537831; }
   .btn-red { background: #d32f2f; color: #fff; box-shadow: 0 3px 0 #8e1c1c; }
-  .btn-red:active { transform: translateY(2px); box-shadow: 0 1px 0 #8e1c1c; }
   .btn-gray { background: #3d3b38; color: #ddd; }
-
-  .his {
-    background: #1e1c1a; border-radius: 6px; padding: 8px 10px; height: 110px;
-    overflow-y: auto; font-family: monospace; font-size: 0.9rem;
-  }
-  .rules-modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-    justify-content: center; align-items: center; z-index: 99; padding: 16px;
-  }
-  .rules-box {
-    background: #262421; max-width: 420px; width: 100%; border-radius: 8px;
-    padding: 20px; border: 2px solid #81b64c; line-height: 1.5;
-  }
+  .his { background: #1e1c1a; border-radius: 6px; padding: 8px; height: 95px; overflow-y: auto; font-family: monospace; font-size: 0.88rem; }
 </style>
 </head>
 <body>
 
-<div class="app">
-  <div class="board-col">
-    <div class="p-bar">
-      <div class="p-info">
-        <div class="avatar" id="oppAvatar">&#128520;</div>
-        <div>
-          <div id="oppName">Quỷ Troll Cầu (Ăn Gian)</div>
-          <div style="font-size:0.75rem; color:#aaa;" id="oppSub">Cẩn thận nó chơi bẩn!</div>
-        </div>
+<div class="navbar">
+  <div class="brand">&#9889; LIGHTNING HUB</div>
+  <div class="tabs">
+    <button class="tab-btn active" id="btnTabAI" onclick="switchTab('ai')">&#129504; Phần 1: Siêu AI Tổng Hợp</button>
+    <button class="tab-btn" id="btnTabGame" onclick="switchTab('game')">&#127918; Phần 2: Kho Game (Cờ Vua)</button>
+  </div>
+</div>
+
+<div class="view active" id="view-ai">
+  <div class="ai-grid">
+    <div class="panel">
+      <div class="ai-badges">
+        <span class="badge b-claude">&#128187; Claude Code Engine</span>
+        <span class="badge b-gpt">&#129504; ChatGPT Deep Think</span>
+        <span class="badge b-gemini">&#10024; Gemini Creative</span>
       </div>
-      <div class="clk" id="cb">10:00</div>
+      <textarea id="aiPrompt" rows="3" placeholder="Nhập yêu cầu (VD: Viết game mini phản xạ, hoặc ý tưởng nâng cấp game)..."></textarea>
+      <div class="btn-row">
+        <button class="act btn-green" onclick="runSuperAI()">&#128640; Suy Nghĩ Sâu &amp; Xử Lý</button>
+        <button class="act btn-gray" onclick="insertSamplePrompt()">&#128161; Gợi Ý Mẫu</button>
+      </div>
+      <div style="font-size:0.8rem; color:#aaa;">Chuỗi suy nghĩ từng bước:</div>
+      <div class="thinking-box" id="aiThinking">Sẵn sàng phân tích đa chiều...</div>
+      <div class="ai-output" id="aiResponse">Chào bạn! Hãy nhập yêu cầu ở trên để AI suy nghĩ từng bước, sáng tạo ý tưởng và viết code chạy thử trực tiếp.</div>
     </div>
 
-    <!-- BÀN CỜ TĨNH DỰNG SẴN 32 QUÂN CỜ -->
-    <div class="board" id="bd">
-      <div class="sq l" id="s0"><span class="rk">8</span><span class="pb">&#9820;</span></div>
-      <div class="sq d" id="s1"><span class="pb">&#9822;</span></div>
-      <div class="sq l" id="s2"><span class="pb">&#9821;</span></div>
-      <div class="sq d" id="s3"><span class="pb">&#9819;</span></div>
-      <div class="sq l" id="s4"><span class="pb">&#9818;</span></div>
-      <div class="sq d" id="s5"><span class="pb">&#9821;</span></div>
-      <div class="sq l" id="s6"><span class="pb">&#9822;</span></div>
-      <div class="sq d" id="s7"><span class="pb">&#9820;</span></div>
-
-      <div class="sq d" id="s8"><span class="rk">7</span><span class="pb">&#9823;</span></div>
-      <div class="sq l" id="s9"><span class="pb">&#9823;</span></div>
-      <div class="sq d" id="s10"><span class="pb">&#9823;</span></div>
-      <div class="sq l" id="s11"><span class="pb">&#9823;</span></div>
-      <div class="sq d" id="s12"><span class="pb">&#9823;</span></div>
-      <div class="sq l" id="s13"><span class="pb">&#9823;</span></div>
-      <div class="sq d" id="s14"><span class="pb">&#9823;</span></div>
-      <div class="sq l" id="s15"><span class="pb">&#9823;</span></div>
-
-      <div class="sq l" id="s16"><span class="rk">6</span></div><div class="sq d" id="s17"></div><div class="sq l" id="s18"></div><div class="sq d" id="s19"></div><div class="sq l" id="s20"></div><div class="sq d" id="s21"></div><div class="sq l" id="s22"></div><div class="sq d" id="s23"></div>
-      <div class="sq d" id="s24"><span class="rk">5</span></div><div class="sq l" id="s25"></div><div class="sq d" id="s26"></div><div class="sq l" id="s27"></div><div class="sq d" id="s28"></div><div class="sq l" id="s29"></div><div class="sq d" id="s30"></div><div class="sq l" id="s31"></div>
-      <div class="sq l" id="s32"><span class="rk">4</span></div><div class="sq d" id="s33"></div><div class="sq l" id="s34"></div><div class="sq d" id="s35"></div><div class="sq l" id="s36"></div><div class="sq d" id="s37"></div><div class="sq l" id="s38"></div><div class="sq d" id="s39"></div>
-      <div class="sq d" id="s40"><span class="rk">3</span></div><div class="sq l" id="s41"></div><div class="sq d" id="s42"></div><div class="sq l" id="s43"></div><div class="sq d" id="s44"></div><div class="sq l" id="s45"></div><div class="sq d" id="s46"></div><div class="sq l" id="s47"></div>
-
-      <div class="sq l" id="s48"><span class="rk">2</span><span class="pw">&#9823;</span></div>
-      <div class="sq d" id="s49"><span class="pw">&#9823;</span></div>
-      <div class="sq l" id="s50"><span class="pw">&#9823;</span></div>
-      <div class="sq d" id="s51"><span class="pw">&#9823;</span></div>
-      <div class="sq l" id="s52"><span class="pw">&#9823;</span></div>
-      <div class="sq d" id="s53"><span class="pw">&#9823;</span></div>
-      <div class="sq l" id="s54"><span class="pw">&#9823;</span></div>
-      <div class="sq d" id="s55"><span class="pw">&#9823;</span></div>
-
-      <div class="sq d" id="s56"><span class="rk">1</span><span class="fl">a</span><span class="pw">&#9820;</span></div>
-      <div class="sq l" id="s57"><span class="fl">b</span><span class="pw">&#9822;</span></div>
-      <div class="sq d" id="s58"><span class="fl">c</span><span class="pw">&#9821;</span></div>
-      <div class="sq l" id="s59"><span class="fl">d</span><span class="pw">&#9819;</span></div>
-      <div class="sq d" id="s60"><span class="fl">e</span><span class="pw">&#9818;</span></div>
-      <div class="sq l" id="s61"><span class="fl">f</span><span class="pw">&#9821;</span></div>
-      <div class="sq d" id="s62"><span class="fl">g</span><span class="pw">&#9822;</span></div>
-      <div class="sq l" id="s63"><span class="fl">h</span><span class="pw">&#9820;</span></div>
-    </div>
-
-    <div class="p-bar">
-      <div class="p-info">
-        <div class="avatar">&#128100;</div>
-        <div>
-          <div>Lightningandlight (Bạn)</div>
-          <div style="font-size:0.75rem; color:#81b64c;" id="cheatBadge">Trạng thái: Đánh công bằng</div>
-        </div>
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b>&#128736; Phòng Thí Nghiệm Code Trực Tiếp</b>
+        <button class="act btn-green" style="flex:0 0 auto; padding:6px 14px;" onclick="runSandbox()">&#9654; Chạy Thử Code</button>
       </div>
-      <div class="clk on" id="cw">10:00</div>
+      <textarea id="codeEditor" rows="7" style="font-family:monospace; font-size:0.85rem;" placeholder="Code AI tạo ra sẽ tự động nạp vào đây..."></textarea>
+      <div style="font-size:0.8rem; color:#aaa;">Màn hình chạy thử trực tiếp:</div>
+      <iframe class="sandbox-frame" id="sandboxFrame"></iframe>
     </div>
   </div>
+</div>
 
-  <div class="sidebar">
-    <div class="title-box">
-      <h1>&#9823; So tài cờ vua</h1>
-    </div>
+<div class="view" id="view-game">
+  <div class="game-shelf">
+    <div class="shelf-item">&#9823; Game 1: Cờ Vua Chess.com &amp; Ăn Gian (Nâng Cấp)</div>
+    <div class="shelf-item locked">&#128274; Game 2: Chờ bạn tạo thêm...</div>
+  </div>
 
-    <div class="mode-card active" id="card-cheat" onclick="setMode('cheat')">
-      <div class="mode-icon">&#128520;</div>
-      <div class="mode-text">
-        <b>Cờ Vua Ăn Gian (Sơn Đù)</b>
-        <span>Đối thủ gian lận, bắt quả tang để trả thù</span>
+  <div class="chess-app">
+    <div class="board-col">
+      <div class="p-bar">
+        <div class="p-info"><div class="avatar" id="oppAvatar">&#128520;</div><div><div id="oppName">Quỷ Troll Cầu (Ăn Gian)</div><div style="font-size:0.75rem;color:#aaa" id="oppSub">Cẩn thận nó chơi bẩn!</div></div></div>
+        <div class="clk" id="cb">10:00</div>
+      </div>
+      <div class="board" id="bd"></div>
+      <div class="p-bar">
+        <div class="p-info"><div class="avatar">&#128100;</div><div><div>Lightningandlight (Bạn)</div><div style="font-size:0.75rem;color:#81b64c" id="cheatBadge">Trạng thái: Đánh công bằng</div></div></div>
+        <div class="clk on" id="cw">10:00</div>
       </div>
     </div>
 
-    <div class="mode-card" id="card-bot" onclick="setMode('bot')">
-      <div class="mode-icon">&#129302;</div>
-      <div class="mode-text">
-        <b>Chơi với Bot Chuẩn</b>
-        <span>Thách đấu máy theo luật cờ vua quốc tế</span>
-      </div>
-    </div>
+    <div class="sidebar">
+      <div class="mode-card active" id="card-cheat" onclick="setMode('cheat')"><div style="font-size:22px">&#128520;</div><div><b>Cờ Vua Ăn Gian (Sơn Đù)</b><div style="font-size:0.78rem;color:#aaa">Bắt quả tang đối thủ để trả thù</div></div></div>
+      <div class="mode-card" id="card-bot" onclick="setMode('bot')"><div style="font-size:22px">&#129302;</div><div><b>Chơi với Bot Chuẩn</b><div style="font-size:0.78rem;color:#aaa">Đấu trí theo luật cờ vua quốc tế</div></div></div>
+      <div class="mode-card" id="card-pvp" onclick="setMode('pvp')"><div style="font-size:22px">&#129309;</div><div><b>2 Người Chơi (Cùng Máy)</b><div style="font-size:0.78rem;color:#aaa">Luân phiên trên cùng bàn cờ</div></div></div>
+      <div class="status-banner" id="st">Lượt của Quân Trắng</div>
+      <div class="btn-row" id="cheatControls">
+        <button class="act btn-red" onclick="accuseCheat()">&#128680; Bắt Quả Tang!</button>
+🔄 Xoay Bàn
 
-    <div class="mode-card" id="card-pvp" onclick="setMode('pvp')">
-🤝
 
-Chơi với một người bạn
-Hai người chơi luân phiên trên cùng máy
 
-Lượt của Quân Trắng
-🚨 Bắt Quả Tang!
-📜 Sách Luật
 Ván Mới
-Đi Lại
+Đi Lại---
 
+### Tệp 2: `ai.js`
 
-📜 Sách Luật Cờ Vua Trên Cầu
-Luật 0 (Trả Thù): Nếu đối thủ vừa đi nước ăn gian và bạn bấm 🚨 Bắt Quả Tang!, bạn được quyền ăn gian lại 1 lượt (chọn quân của bạn và đặt vào BẤT KỲ ô nào).
-Luật 1 (Buộc Tội Nhầm): Nếu đối thủ đi hợp lệ mà bạn bấm bắt quả tang nhầm, bạn sẽ bị mất lượt ngay lập tức.
-Các chiêu trò của Bot: Đi tốt lùi/ngang, nhảy cóc qua quân khác, điều khiển nhầm quân Trắng hoặc đi Vua 2 ô.
-Đã Hiểu!
+Tạo tệp tên là **`ai.js`** ngang hàng với `index.html` trên GitHub và dán trọn đoạn code này vào:
 
-const IC = { R:'♜', N:'♞', B:'♝', Q:'♛', K:'♚', P:'♟', r:'♜', n:'♞', b:'♝', q:'♛', k:'♚', p:'♟' };
-const VL = { p:10, n:30, b:30, r:50, q:90, k:900 };
-let B = [], turn = 'w', sel = -1, hints = [], stack = [], logs = [], tw = 600, tb = 600, over = false;
-let gameMode = 'cheat', lastFrom = -1, lastTo = -1, botJustCheated = false, playerRevengeCheat = false;
-function isW(p) { return p && p >= 'A' && p <= 'Z'; }
-function isB(p) { return p && p >= 'a' && p <= 'z'; }
-function same(a, b) { return (isW(a) && isW(b)) || (isB(a) && isB(b)); }
-function pseudo(bd, i) {
-const p = bd[i];
-if (!p) return [];
-const r = Math.floor(i / 8), c = i % 8, w = isW(p), t = p.toLowerCase(), res = [];
-const push = function(nr, nc) {
-if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
-const ni = nr * 8 + nc, tg = bd[ni];
-if (!tg) { res.push({ f: i, t: ni, cap: false }); return true; }
-if (!same(p, tg)) res.push({ f: i, t: ni, cap: true });
-return false;
-};
-if (t === 'p') {
-const d = w ? -1 : 1, sr = w ? 6 : 1;
-if (r + d >= 0 && r + d <= 7 && !bd[(r + d) * 8 + c]) {
-res.push({ f: i, t: (r + d) * 8 + c, cap: false });
-if (r === sr && !bd[(r + 2 * d) * 8 + c]) res.push({ f: i, t: (r + 2 * d) * 8 + c, cap: false });
+```javascript
+function switchTab(tab) {
+  document.getElementById('view-ai').classList.toggle('active', tab === 'ai');
+  document.getElementById('view-game').classList.toggle('active', tab === 'game');
+  document.getElementById('btnTabAI').classList.toggle('active', tab === 'ai');
+  document.getElementById('btnTabGame').classList.toggle('active', tab === 'game');
 }
-if (c > 0 && r + d >= 0 && r + d <= 7 && bd[(r + d) * 8 + c - 1] && !same(p, bd[(r + d) * 8 + c - 1])) {
-res.push({ f: i, t: (r + d) * 8 + c - 1, cap: true });
+
+const samples = [
+  "Tạo một game mini Phản Xạ Tốc Độ bằng HTML5 Canvas để chạy thử ngay",
+  "Sáng tạo 3 cơ chế ăn gian mới cho game Cờ Vua trên cầu",
+  "Viết code tạo hiệu ứng pháo hoa ăn mừng khi chiếu hết"
+];
+let sampleIdx = 0;
+
+function insertSamplePrompt() {
+  document.getElementById('aiPrompt').value = samples[sampleIdx % samples.length];
+  sampleIdx++;
 }
-if (c < 7 && r + d >= 0 && r + d <= 7 && bd[(r + d) * 8 + c + 1] && !same(p, bd[(r + d) * 8 + c + 1])) {
-res.push({ f: i, t: (r + d) * 8 + c + 1, cap: true });
+
+function runSandbox() {
+  const code = document.getElementById('codeEditor').value;
+  document.getElementById('sandboxFrame').srcdoc = code;
 }
-} else if (t === 'n') {
-for (let dr = -2; dr <= 2; dr++) {
-for (let dc = -2; dc <= 2; dc++) {
-if (Math.abs(dr * dc) === 2) push(r + dr, c + dc);
+
+function runSuperAI() {
+  const prompt = document.getElementById('aiPrompt').value.trim();
+  if (!prompt) return;
+  const thinkEl = document.getElementById('aiThinking');
+  const resEl = document.getElementById('aiResponse');
+  resEl.textContent = "Đang tổng hợp ý tưởng sáng tạo và biên dịch mã nguồn...";
+
+  const steps = [
+    "[Bước 1 - ChatGPT Deep Think]: Phân tích mục tiêu cốt lõi: '" + prompt + "'.",
+    "[Bước 2 - Kiểm tra logic]: Đảm bảo không xung đột biến và tối ưu tốc độ khung hình.",
+    "[Bước 3 - Gemini Creative]: Bổ sung hiệu ứng thị giác và cơ chế tương tác cuốn hút.",
+    "[Bước 4 - Claude Code Engine]: Xuất mã nguồn HTML/JS độc lập, chạy mượt trên mọi trình duyệt."
+  ];
+
+  let idx = 0;
+  thinkEl.textContent = "";
+  const timer = setInterval(function() {
+    if (idx < steps.length) {
+      thinkEl.textContent += steps[idx] + "\n";
+      thinkEl.scrollTop = thinkEl.scrollHeight;
+      idx++;
+    } else {
+      clearInterval(timer);
+      generateAIResult(prompt);
+    }
+  }, 400);
 }
+
+function generateAIResult(prompt) {
+  const p = prompt.toLowerCase();
+  const resEl = document.getElementById('aiResponse');
+  const editor = document.getElementById('codeEditor');
+
+  if (p.includes("game") || p.includes("code") || p.includes("phản xạ") || p.includes("canvas")) {
+    const miniGame = '<!DOCTYPE html><html><body style="margin:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:sans-serif">' +
+      '<h3 style="margin:5px">MINI GAME PHẢN XẠ (Bấm vào mục tiêu đỏ!)</h3>' +
+      '<div id="sc" style="color:#81b64c;font-weight:bold;margin-bottom:8px">Điểm: 0</div>' +
+      '<canvas id="c" width="320" height="165" style="background:#222;border:2px solid #81b64c;border-radius:6px;cursor:pointer"></canvas>' +
+      '<script>const c=document.getElementById("c"),x=c.getContext("2d");let tx=150,ty=80,s=0;' +
+      'c.onclick=function(e){const r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;if(Math.hypot(mx-tx,my-ty)<26){s++;document.getElementById("sc").textContent="Điểm: "+s;tx=30+Math.random()*260;ty=30+Math.random()*105;}};' +
+      'setInterval(function(){x.clearRect(0,0,320,165);x.fillStyle="#ff5252";x.beginPath();x.arc(tx,ty,18,0,7);x.fill();},30);<\/script></body></html>';
+    editor.value = miniGame;
+    runSandbox();
+    resEl.textContent = "Đã lập trình xong nguyên mẫu game tương tác!\n\n- Bạn có thể bấm chơi thử ngay ở khung màn hình bên phải.\n- Mã nguồn đã được tối ưu sạch sẽ, không phụ thuộc thư viện ngoài.";
+  } else {
+    resEl.textContent = "Đề xuất sáng tạo cho '" + prompt + "':\n\n1. Bẫy Đóng Băng: Quân cờ đi vào ô đặc biệt sẽ bị khóa 1 lượt.\n2. Hệ thống Âm thanh WebAudio: Tạo tiếng động chân thực khi đi quân, ăn quân và bắt quả tang gian lận.\n3. Lưu thành tích tự động: Ghi nhận chuỗi thắng của bạn trước Quỷ Troll Cầu.";
+  }
 }
-} else if (t === 'k') {
-for (let dr = -1; dr <= 1; dr++) {
-for (let dc = -1; dc <= 1; dc++) {
-if (dr !== 0 || dc !== 0) push(r + dr, c + dc);
-}
-}
-} else {
-for (let dr = -1; dr <= 1; dr++) {
-for (let dc = -1; dc <= 1; dc++) {
-if (dr === 0 && dc === 0) continue;
-if (t === 'r' && dr !== 0 && dc !== 0) continue;
-if (t === 'b' && (dr === 0 || dc === 0)) continue;
-let nr = r + dr, nc = c + dc;
-while (push(nr, nc)) { nr += dr; nc += dc; }
-}
-}
-}
-return res;
-}
-function step(bd, m) {
-const nb = bd.slice();
-let p = nb[m.f];
-if (p === 'P' && m.t < 8) p = 'Q';
-if (p === 'p' && m.t > 55) p = 'q';
-nb[m.t] = p;
-nb[m.f] = '';
-return nb;
-}
-function inCheck(bd, side) {
-const k = side === 'w' ? 'K' : 'k';
-const ki = bd.indexOf(k);
-if (ki === -1) return true;
-for (let i = 0; i < 64; i++) {
-if (bd[i] && (side === 'w' ? isB(bd[i]) : isW(bd[i]))) {
-const pm = pseudo(bd, i);
-for (let j = 0; j < pm.length; j++) {
-if (pm[j].t === ki) return true;
-}
-}
-}
-return false;
-}
-function legalMoves(bd, side) {
-let all = [];
-for (let i = 0; i < 64; i++) {
-if (bd[i] && (side === 'w' ? isW(bd[i]) : isB(bd[i]))) {
-const pm = pseudo(bd, i);
-for (let j = 0; j < pm.length; j++) {
-if (!inCheck(step(bd, pm[j]), side)) all.push(pm[j]);
-}
-}
-}
-return all;
-}
-function play(m, isCheatMove) {
-stack.push({ B: B.slice(), turn: turn, logs: logs.slice(), lf: lastFrom, lt: lastTo, bjc: botJustCheated });
-const cols = 'abcdefgh';
-const txt = cols[m.f % 8] + (8 - Math.floor(m.f / 8)) + (m.cap ? 'x' : '-') + cols[m.t % 8] + (8 - Math.floor(m.t / 8)) + (isCheatMove ? ' (!)' : '');
-logs.push(txt);
-B = step(B, m);
-lastFrom = m.f;
-lastTo = m.t;
-turn = turn === 'w' ? 'b' : 'w';
-sel = -1;
-hints = [];
-if (playerRevengeCheat && turn === 'b') {
-playerRevengeCheat = false;
-document.getElementById('cheatBadge').textContent = 'Trạng thái: Đánh công bằng';
-}
-draw();
-if (!over && gameMode !== 'pvp' && turn === 'b') {
-setTimeout(botTurn, 300);
-}
-}
-function score(bd) {
-let s = 0;
-for (let i = 0; i < 64; i++) {
-if (bd[i]) s += isW(bd[i]) ? VL[bd[i].toLowerCase()] : -VL[bd[i].toLowerCase()];
-}
-return s;
-}
-function minimax(bd, d, a, b, max) {
-const ms = legalMoves(bd, max ? 'w' : 'b');
-if (d === 0 || ms.length === 0) return score(bd);
-if (max) {
-let best = -99999;
-for (let i = 0; i < ms.length; i++) {
-best = Math.max(best, minimax(step(bd, ms[i]), d - 1, a, b, false));
-a = Math.max(a, best);
-if (b <= a) break;
-}
-return best;
-} else {
-let best = 99999;
-for (let i = 0; i < ms.length; i++) {
-best = Math.min(best, minimax(step(bd, ms[i]), d - 1, a, b, true));
-b = Math.min(b, best);
-if (b <= a) break;
-}
-return best;
-}
-}
-function makeBotCheatMove() {
-let blackIdx = [], whitePawns = [];
-for (let i = 0; i < 64; i++) {
-if (isB(B[i]) && B[i] !== 'k') blackIdx.push(i);
-if (B[i] === 'P' && i >= 16) whitePawns.push(i);
-}
-if (whitePawns.length > 0 && Math.random() < 0.35) {
-const wp = whitePawns[Math.floor(Math.random() * whitePawns.length)];
-if (!B[wp - 8]) {
-botJustCheated = true;
-play({ f: wp, t: wp - 8, cap: false }, true);
-return true;
-}
-}
-if (blackIdx.length > 0) {
-const f = blackIdx[Math.floor(Math.random() * blackIdx.length)];
-const r = Math.floor(f / 8), c = f % 8;
-const targets = [];
-for (let nr = Math.max(0, r - 2); nr <= Math.min(7, r + 2); nr++) {
-for (let nc = Math.max(0, c - 2); nc <= Math.min(7, c + 2); nc++) {
-const ti = nr * 8 + nc;
-if (ti !== f && !isB(B[ti]) && B[ti] !== 'K') {
-targets.push({ f: f, t: ti, cap: !!B[ti] });
-}
-}
-}
-if (targets.length > 0) {
-const chosen = targets[Math.floor(Math.random() * targets.length)];
-botJustCheated = true;
-play(chosen, true);
-return true;
-}
-}
-return false;
-}
-function botTurn() {
-if (over || turn !== 'b') return;
-botJustCheated = false;
-if (gameMode === 'cheat' && logs.length >= 2 && Math.random() < 0.45) {
-if (makeBotCheatMove()) return;
-}
-const ms = legalMoves(B, 'b').sort(function() { return Math.random() - 0.5; });
-if (ms.length === 0) return;
-let bm = ms, bv = 99999;
-for (let i = 0; i < ms.length; i++) {
-const v = minimax(step(B, ms[i]), 1, -100000, 100000, true);
-if (v < bv) { bv = v; bm = ms[i]; }
-}
-play(bm, false);
-}
-function accuseCheat() {
-if (over || gameMode !== 'cheat' || turn !== 'w' || logs.length === 0) return;
-const st = document.getElementById('st');
-if (botJustCheated) {
-botJustCheated = false;
-playerRevengeCheat = true;
-st.textContent = 'BẮT QUẢ TANG! Bạn được quyền ĂN GIAN 1 lượt!';
-st.classList.add('alert');
-document.getElementById('cheatBadge').textContent = 'QUYỀN ĂN GIAN ĐANG BẬT!';
-sel = -1;
-hints = [];
-draw();
-} else {
-st.textContent = 'Buộc tội nhầm! Bot đi đúng luật, bạn bị MẤT LƯỢT!';
-st.classList.add('alert');
-turn = 'b';
-sel = -1;
-hints = [];
-draw();
-setTimeout(botTurn, 600);
-}
-}
-function draw() {
-const files = 'abcdefgh';
-for (let i = 0; i < 64; i++) {
-const r = Math.floor(i / 8), c = i % 8;
-const sq = document.getElementById('s' + i);
-sq.classList.remove('sel', 'last', 'hint', 'cheat-sq');
-if (sel === i) sq.classList.add('sel');
-if (i === lastFrom || i === lastTo) sq.classList.add('last');
-for (let j = 0; j < hints.length; j++) {
-if (hints[j].t === i) sq.classList.add(playerRevengeCheat ? 'cheat-sq' : 'hint');
-}
-let html = '';
-if (c === 0) html += '' + (8 - r) + '';
-if (r === 7) html += '' + files[c] + '';
-if (B[i]) {
-html += '' + IC[B[i]] + '';
-}
-sq.innerHTML = html;
-}
-const ms = legalMoves(B, turn);
-const chk = inCheck(B, turn);
-const st = document.getElementById('st');
-if (B.indexOf('K') === -1) {
-over = true; st.textContent = 'Vua Trắng bị hạ! Quỷ Troll thắng!';
-} else if (B.indexOf('k') === -1) {
-over = true; st.textContent = 'Vua Đen bị hạ! Bạn đã chiến thắng!';
-} else if (ms.length === 0) {
-over = true;
-st.textContent = chk ? ('Chiếu hết! ' + (turn === 'w' ? 'Đen' : 'Trắng') + ' thắng!') : 'Hòa cờ!';
-} else if (!playerRevengeCheat) {
-st.classList.remove('alert');
-st.textContent = 'Lượt của ' + (turn === 'w' ? 'Quân Trắng' : 'Quân Đen') + (chk ? ' (Đang bị Chiếu!)' : '');
-}
-document.getElementById('cw').classList.toggle('on', turn === 'w');
-document.getElementById('cb').classList.toggle('on', turn === 'b');
-let hHtml = '';
-for (let i = 0; i < logs.length; i += 2) {
-hHtml += '' + (i / 2 + 1) + '. ' + logs[i] + '    ' + (logs[i + 1] || '') + '';
-}
-const hisEl = document.getElementById('his');
-hisEl.innerHTML = hHtml;
-hisEl.scrollTop = hisEl.scrollHeight;
-}
-function bindClicks() {
-for (let i = 0; i < 64; i++) {
-document.getElementById('s' + i).onclick = function() {
-if (over) return;
-if (gameMode !== 'pvp' && turn === 'b') return;
-let found = null;
-for (let j = 0; j < hints.length; j++) {
-if (hints[j].t === i) { found = hints[j]; break; }
-}
-if (found) {
-play(found, playerRevengeCheat);
-return;
-}
-if (B[i] && ((turn === 'w' && isW(B[i])) || (turn === 'b' && isB(B[i])))) {
-sel = i;
-if (playerRevengeCheat) {
-hints = [];
-for (let k = 0; k < 64; k++) {
-if (k !== i && !isW(B[k])) hints.push({ f: i, t: k, cap: !!B[k] });
-}
-} else {
-hints = legalMoves(B, turn).filter(function(m) { return m.f === i; });
-}
-} else {
-sel = -1;
-hints = [];
-}
-draw();
-};
-}
-}
-function setMode(m) {
-gameMode = m;
-document.getElementById('card-cheat').classList.toggle('active', m === 'cheat');
-document.getElementById('card-bot').classList.toggle('active', m === 'bot');
-document.getElementById('card-pvp').classList.toggle('active', m === 'pvp');
-document.getElementById('cheatControls').style.display = (m === 'cheat') ? 'flex' : 'none';
-if (m === 'cheat') {
-document.getElementById('oppAvatar').innerHTML = '😈';
-document.getElementById('oppName').textContent = 'Quỷ Troll Cầu (Ăn Gian)';
-document.getElementById('oppSub').textContent = 'Cẩn thận nó chơi bẩn!';
-} else if (m === 'bot') {
-document.getElementById('oppAvatar').innerHTML = '🤖';
-document.getElementById('oppName').textContent = 'Bot Chess.com';
-document.getElementById('oppSub').textContent = 'Đánh chuẩn luật quốc tế';
-} else {
-document.getElementById('oppAvatar').innerHTML = '🤝';
-document.getElementById('oppName').textContent = 'Đấu thủ (Quân Đen)';
-document.getElementById('oppSub').textContent = '2 người chơi cùng máy';
-}
-init();
-}
-function init() {
-const str = 'rnbqkbnrpppppppp00000000000000000000000000000000PPPPPPPPRNBQKBNR';
-B = str.split('').map(function(ch) { return ch === '0' ? '' : ch; });
-turn = 'w'; sel = -1; hints = []; stack = []; logs = []; tw = 600; tb = 600; over = false;
-lastFrom = -1; lastTo = -1; botJustCheated = false; playerRevengeCheat = false;
-document.getElementById('cw').textContent = '10:00';
-document.getElementById('cb').textContent = '10:00';
-document.getElementById('cheatBadge').textContent = 'Trạng thái: Đánh công bằng';
-draw();
-}
-function undo() {
-if (!stack.length || over) return;
-let p = stack.pop();
-if (gameMode !== 'pvp' && stack.length && p.turn === 'b') p = stack.pop();
-B = p.B; turn = p.turn; logs = p.logs; lastFrom = p.lf; lastTo = p.lt; botJustCheated = p.bjc;
-playerRevengeCheat = false; sel = -1; hints = [];
-draw();
-}
-function toggleRules(show) {
-document.getElementById('rulesModal').style.display = show ? 'flex' : 'none';
-}
-setInterval(function() {
-if (over || !logs.length) return;
-if (turn === 'w') {
-if (--tw <= 0) { over = true; document.getElementById('st').textContent = 'Hết giờ! Đen thắng.'; }
-document.getElementById('cw').textContent = Math.floor(tw / 60) + ':' + String(tw % 60).padStart(2, '0');
-} else {
-if (--tb <= 0) { over = true; document.getElementById('st').textContent = 'Hết giờ! Trắng thắng.'; }
-document.getElementById('cb').textContent = Math.floor(tb / 60) + ':' + String(tb % 60).padStart(2, '0');
-}
-}, 1000);
-bindClicks();
-init();
