@@ -4,13 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lightningandlight</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1a1917">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="lightningandlight">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a1917"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lightningandlight">
 <style>
 :root{--bg:#1a1917;--pn:#24221f;--pn2:#2e2b27;--gr:#81b64c;--tx:#e8e6e1;--mu:#9a968e;--rd:#d9534f}
 *{box-sizing:border-box}
@@ -77,37 +71,22 @@ button.b{border-radius:10px;transition:filter .15s}button.b:hover{filter:brightn
 .pk:hover{transform:translateY(-3px)}.pk.on{outline:2px solid var(--gr)}.pk b{font-size:17px;display:block}
 .mod .in.dlg{width:min(92vw,400px);border-radius:16px}
 .fl{display:block;color:var(--mu);font-size:13px;margin-bottom:10px}
-.sg{display:grid;grid-template-columns:210px 1fr;gap:14px}
-@media(max-width:700px){.sg{grid-template-columns:1fr}}
-#sm button{display:block;width:100%;margin-bottom:6px;text-align:left}
-#sm button.on{outline:2px solid var(--gr)}
+.sg{display:grid;grid-template-columns:210px 1fr;gap:14px}@media(max-width:700px){.sg{grid-template-columns:1fr}}
+#sm button{display:block;width:100%;margin-bottom:6px;text-align:left}#sm button.on{outline:2px solid var(--gr)}
 .si{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff12}
 .si input,.si select{width:auto;margin:0}
 .av.on{outline:2px solid var(--gr)}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--pn2);border:1px solid var(--gr);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 #toast.on{opacity:1;transform:translateX(-50%)}
-body.rm *{transition:none!important;animation:none!important}
-body.nohl .sq.lst{box-shadow:none}
-body[data-bd=wood] .sq.l{background:#f0d9b5}
-body[data-bd=wood] .sq.d{background:#b58863}
-body[data-bd=gray] .sq.l{background:#e4e4e4}
-body[data-bd=gray] .sq.d{background:#8a8a8a}
-body[data-bd=blue] .sq.l{background:#dee3e6}
-body[data-bd=blue] .sq.d{background:#8ca2ad}
+body.rm *{transition:none!important;animation:none!important}body.nohl .sq.lst{box-shadow:none}
+body[data-bd=wood] .sq.l{background:#f0d9b5}body[data-bd=wood] .sq.d{background:#b58863}
+body[data-bd=gray] .sq.l{background:#e4e4e4}body[data-bd=gray] .sq.d{background:#8a8a8a}
+body[data-bd=blue] .sq.l{background:#dee3e6}body[data-bd=blue] .sq.d{background:#8ca2ad}
 #dnote{white-space:pre-wrap}
 </style>
 </head>
 <body>
-<header>
-<h1>⚡ lightningandlight</h1>
-<div class="row">
-<input id="hs" placeholder="🔍 Tìm game..." style="width:150px;margin:0">
-<div id="wallet">0 L-Coins</div>
-<button class="b s" id="pchip">🙂 Khách</button>
-<button class="b s" id="lg">Đăng nhập</button>
-</div>
-</header>
-
+<header><h1>⚡ lightningandlight</h1><div class="row"><input id="hs" placeholder="🔍 Tìm game..." style="width:150px;margin:0"><div id="wallet">0 L-Coins</div><button class="b s" id="pchip">🙂 Khách</button><button class="b s" id="lg">Đăng nhập</button></div></header>
 <nav id="nav">
 <button data-t="t1" class="on">1 · AI Chat &amp; Tạo Game</button>
 <button data-t="t2">2 · Kho Game &amp; Cờ Vua</button>
@@ -117,114 +96,47 @@ body[data-bd=blue] .sq.d{background:#8ca2ad}
 <button data-t="t6">6 · Hồ sơ &amp; Cài đặt</button>
 <button data-t="t5" id="n5" style="display:none">7 · Quản trị</button>
 </nav>
-
 <main>
+
 <section class="tab on" id="t1">
 <div class="grid">
 <div class="card">
 <h3>Chat với lightningandlight</h3>
 <input id="key" type="password" placeholder="API Key (mgk_live_...)" autocomplete="off">
 <input id="ep" placeholder="Endpoint chat completions">
-<input id="model" list="ml" value="gpt-4o-mini" placeholder="Tên model">
-<datalist id="ml">
-<option>gpt-4o-mini</option>
-<option>gpt-4o</option>
-<option>claude-3-5-sonnet</option>
-<option>gemini-2.0-flash</option>
-</datalist>
+<input id="model" list="ml" value="gpt-4o-mini" placeholder="Tên model"><datalist id="ml"><option>gpt-4o-mini</option><option>gpt-4o</option><option>claude-3-5-sonnet</option><option>gemini-2.0-flash</option></datalist>
 <div id="log"></div>
 <textarea id="msg" rows="3" placeholder="Ví dụ: Tạo game rắn săn mồi bằng HTML/JS"></textarea>
-<div class="row">
-<button class="b" id="send">Gửi</button>
-<button class="b s" id="clr">Xóa chat</button>
-<button class="b s" id="ping">Kiểm tra kết nối</button>
-<button class="b s" id="mic">🎤 Nói</button>
-<label class="hint"><input type="checkbox" id="tts" style="width:auto;margin:0 4px 0 0">AI đọc to</label>
-</div>
+<div class="row"><button class="b" id="send">Gửi</button><button class="b s" id="clr">Xóa chat</button><button class="b s" id="ping">Kiểm tra kết nối</button><button class="b s" id="mic">🎤 Nói</button><label class="hint"><input type="checkbox" id="tts" style="width:auto;margin:0 4px 0 0">AI đọc to</label></div>
 <p class="hint">API key chỉ giữ trong phiên trang hiện tại, không lưu vào localStorage. Với website công khai, nên dùng backend proxy để bảo vệ key.</p>
 </div>
-
 <div class="card">
 <h3>Chạy thử</h3>
 <iframe class="pv" id="pv" sandbox="allow-scripts allow-modals allow-pointer-lock" srcdoc="<body style='background:#1a1917;color:#9a968e;font-family:sans-serif;padding:20px'>Game do AI tạo sẽ hiện ở đây.</body>"></iframe>
-<div class="row" style="margin-top:8px">
-<input id="gname" placeholder="Tên game" style="flex:1;margin:0">
-<select id="gcat" style="width:auto;margin:0">
-<option>Hành động</option><option>Giải đố</option><option>Chiến thuật</option><option>Khác</option>
-</select>
-<button class="b" id="post">Đăng Game</button>
-</div>
-<div class="row" style="margin-top:8px">
-<label class="hint"><input type="checkbox" id="sfxOn" checked style="width:auto;margin:0 6px 0 0">Chèn thư viện âm thanh SFX</label>
-<button class="b s" id="run">Chạy thử</button>
-<button class="b s" id="sfxSug">Gợi ý âm thanh</button>
-<button class="b s" id="sfxAI">Nhờ AI thêm âm thanh</button>
-</div>
-<div id="sfxBox" class="hint" style="margin-top:8px"></div>
+<div class="row" style="margin-top:8px"><input id="gname" placeholder="Tên game" style="flex:1;margin:0"><select id="gcat" style="width:auto;margin:0"><option>Hành động</option><option>Giải đố</option><option>Chiến thuật</option><option>Khác</option></select><button class="b" id="post">Đăng Game</button></div>
+<div class="row" style="margin-top:8px"><label class="hint"><input type="checkbox" id="sfxOn" checked style="width:auto;margin:0 6px 0 0">Chèn thư viện âm thanh SFX</label><button class="b s" id="run">Chạy thử</button><button class="b s" id="sfxSug">Gợi ý âm thanh</button><button class="b s" id="sfxAI">Nhờ AI thêm âm thanh</button></div><div id="sfxBox" class="hint" style="margin-top:8px"></div>
 </div>
 </div>
 </section>
 
 <section class="tab" id="t2">
-<div class="card">
-<h3>🎮 Khám phá game</h3>
-<div class="row" style="margin-bottom:10px">
-<input id="gq" placeholder="Tìm game..." style="flex:1;min-width:160px;margin:0">
-<select id="gs" style="width:auto;margin:0">
-<option value="ft">Nổi bật</option><option value="nw">Mới nhất</option><option value="pl">Nhiều lượt chơi</option><option value="lk">Được thích nhất</option>
-</select>
-<select id="gc" style="width:auto;margin:0">
-<option value="">Mọi thể loại</option><option>Hành động</option><option>Giải đố</option><option>Chiến thuật</option><option>Khác</option>
-</select>
-</div>
-<div class="row" style="margin-bottom:10px">
-<button class="b s" id="gup">Tải game .html lên</button>
-<button class="b s" id="gimp">Nhập mã game</button>
-<input type="file" id="gf" accept=".html,text/html" style="display:none">
-</div>
-<div class="glist" id="glist"></div>
-</div>
-
-<div class="card" id="playCard" style="display:none">
-<div class="row" style="justify-content:space-between">
-<h3 id="playTitle"></h3>
-<button class="b s" id="closePlay">Đóng</button>
-</div>
-<iframe class="pv" id="playFrame" sandbox="allow-scripts allow-modals allow-pointer-lock"></iframe>
-</div>
-
+<div class="card"><h3>🎮 Khám phá game</h3>
+<div class="row" style="margin-bottom:10px"><input id="gq" placeholder="Tìm game hoặc tác giả..." style="flex:1;min-width:160px;margin:0"><select id="gs" style="width:auto;margin:0"><option value="ft">Nổi bật</option><option value="nw">Mới nhất</option><option value="pl">Nhiều lượt chơi</option><option value="lk">Được thích nhất</option></select><select id="gc" style="width:auto;margin:0"><option value="">Mọi thể loại</option><option>Hành động</option><option>Giải đố</option><option>Chiến thuật</option><option>Khác</option></select></div>
+<div class="row" style="margin-bottom:10px"><button class="b s" id="gup">Tải game .html lên</button><button class="b s" id="gimp">Nhập mã game</button><input type="file" id="gf" accept=".html,text/html" style="display:none"></div>
+<div class="glist" id="glist"></div></div>
+<div class="card" id="playCard" style="display:none"><div class="row" style="justify-content:space-between"><h3 id="playTitle"></h3><button class="b s" id="closePlay">Đóng</button></div><iframe class="pv" id="playFrame" sandbox="allow-scripts allow-modals allow-pointer-lock"></iframe></div>
 <div class="card" id="chessCard">
 <div id="chessWrap">
 <div id="bd"></div>
 <div id="side">
 <h3>Cờ Vua 8x8</h3>
-<select id="mode">
-<option value="bot">Đấu Bot Chuẩn</option>
-<option value="two">Chơi với một người bạn (cùng máy)</option>
-<option value="online">Chơi online (2 thiết bị)</option>
-<option value="cheat">Cờ Vua Ăn Gian</option>
-</select>
-<select id="lvl">
-<option value="1">Dễ (nghĩ 1 nước)</option>
-<option value="2">Vừa (nghĩ 2 nước)</option>
-<option value="3" selected>Khó (nghĩ 3 nước)</option>
-<option value="4">Siêu khó (nghĩ 4 nước)</option>
-</select>
-<label id="afw" class="hint" style="display:none">
-<input type="checkbox" id="af" style="width:auto;margin:0 6px 0 0">Tự xoay bàn cờ mỗi lượt
-</label>
-<div id="status"></div>
-<div id="think" class="hint" style="min-height:20px"></div>
-<div id="onl" style="display:none">
-<div class="row">
-<button class="b s" id="ohost">Tạo phòng</button>
-<button class="b s" id="ojoin">Vào phòng</button>
-<button class="b s" id="ook">Kết nối</button>
-</div>
-<textarea id="oc" rows="3" readonly placeholder="Mã của bạn hiện ở đây, gửi cho bạn bè"></textarea>
-<button class="b s" id="ocp" style="margin-bottom:8px">Sao chép mã</button>
-<textarea id="op" rows="3" placeholder="Dán mã của bạn bè vào đây"></textarea>
-</div>
+<select id="mode"><option value="bot">Đấu Bot Chuẩn</option><option value="two">Chơi với một người bạn (cùng máy)</option><option value="online">Chơi online (2 thiết bị)</option><option value="cheat">Cờ Vua Ăn Gian</option></select>
+<select id="lvl"><option value="1">Dễ (nghĩ 1 nước)</option><option value="2">Vừa (nghĩ 2 nước)</option><option value="3" selected>Khó (nghĩ 3 nước)</option><option value="4">Siêu khó (nghĩ 4 nước)</option></select>
+<label id="afw" class="hint" style="display:none"><input type="checkbox" id="af" style="width:auto;margin:0 6px 0 0">Tự xoay bàn cờ mỗi lượt</label>
+<div id="status"></div><div id="think" class="hint" style="min-height:20px"></div>
+<div id="onl" style="display:none"><div class="row"><button class="b s" id="ohost">Tạo phòng</button><button class="b s" id="ojoin">Vào phòng</button><button class="b s" id="ook">Kết nối</button></div>
+<textarea id="oc" rows="3" readonly placeholder="Mã của bạn hiện ở đây, gửi cho bạn bè" style="margin-top:8px"></textarea><button class="b s" id="ocp" style="margin-bottom:8px">Sao chép mã</button>
+<textarea id="op" rows="3" placeholder="Dán mã của bạn bè vào đây"></textarea></div>
 <div class="row">
 <button class="b" id="newg">Ván mới</button>
 <button class="b s" id="undo">Đi lại</button>
@@ -232,2432 +144,963 @@ body[data-bd=blue] .sq.d{background:#8ca2ad}
 <button class="b r" id="catch" style="display:none">Bắt Quả Tang!</button>
 <button class="b s" id="vip" style="display:none">Ăn gian VIP: tắt</button>
 </div>
-<div class="row" style="margin-top:8px">
-<button class="b s" id="bh">Gợi ý (10 xu)</button>
-<button class="b s" id="bp">Xem tương lai (15 xu)</button>
-<button class="b s" id="ctog">Huấn luyện viên: bật</button>
-<button class="b s" id="cv">🎤 Ra lệnh</button>
-<button class="b s" id="sndt">🔊 Âm thanh: bật</button>
-</div>
-<div id="opn" class="hint" style="margin-top:8px"></div>
-<div id="cm" style="margin-top:6px;min-height:40px"></div>
+<div class="row" style="margin-top:8px"><button class="b s" id="bh">Gợi ý (10 xu)</button><button class="b s" id="bp">Xem tương lai (15 xu)</button><button class="b s" id="ctog">Huấn luyện viên: bật</button><button class="b s" id="cv">🎤 Ra lệnh</button><button class="b s" id="sndt">🔊 Âm thanh: bật</button></div>
+<div id="opn" class="hint" style="margin-top:8px"></div><div id="cm" style="margin-top:6px;min-height:40px"></div>
 <p class="hint" id="mh">Bạn cầm quân Trắng. Ở chế độ Ăn Gian, bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.</p>
 </div>
 </div>
 </div>
-</section><section class="tab" id="t3">
-<div class="grid">
-<div class="card">
-<h3>🪙 Ví L-Coins</h3>
-<div class="th">🪙</div>
-<h2 id="coinBalance">0 L-Coins</h2>
-<p class="hint">Xu dùng để mở khóa tính năng và ủng hộ nhà phát triển.</p>
-<button class="b" id="daily">🎁 Nhận xu hằng ngày</button>
-<button class="b s" id="coinHistory">Lịch sử giao dịch</button>
-</div>
+</section>
 
-<div class="card">
-<h3>🏪 Cửa hàng</h3>
-<div class="glist">
-<div class="pk">
-<b>VIP 7 ngày</b>
-<p class="price">500 L-Coins</p>
-<p class="hint">Mở khóa tính năng VIP trong ứng dụng.</p>
-<button class="b buy" data-item="vip7" data-price="500">Mua</button>
-</div>
-<div class="pk">
-<b>VIP 30 ngày</b>
-<p class="price">1500 L-Coins</p>
-<p class="hint">Gói VIP dài hạn.</p>
-<button class="b buy" data-item="vip30" data-price="1500">Mua</button>
-</div>
-<div class="pk">
-<b>Hỗ trợ dự án</b>
-<p class="price">100 L-Coins</p>
-<p class="hint">Ủng hộ dự án lightningandlight.</p>
-<button class="b buy" data-item="support" data-price="100">Mua</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h3>💳 Nạp L-Coins</h3>
-<p class="hint">Chọn gói xu muốn nạp. Đây là giao diện mô phỏng; giao dịch thật cần máy chủ xác minh thanh toán.</p>
-<div class="glist">
-<div class="pk">
-<b>Gói nhỏ</b><p class="price">100 xu</p>
-<button class="b topup" data-coins="100">Chọn</button>
-</div>
-<div class="pk">
-<b>Gói vừa</b><p class="price">500 xu</p>
-<button class="b topup" data-coins="500">Chọn</button>
-</div>
-<div class="pk">
-<b>Gói lớn</b><p class="price">1500 xu</p>
-<button class="b topup" data-coins="1500">Chọn</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h3>🎟️ Mã đổi thưởng</h3>
-<input id="redeem" placeholder="Nhập mã đổi thưởng">
-<button class="b" id="redeemBtn">Đổi mã</button>
-<p class="hint">Mỗi mã chỉ được sử dụng một lần trên thiết bị này.</p>
-</div>
-</div>
+<section class="tab" id="t3">
+<div class="card"><h3>Cửa Hàng Gamepass</h3><div class="glist" id="shop"></div></div>
+<div class="card"><h3>💳 Nạp L-Coins</h3><p class="hint">Chọn gói, chuyển khoản theo mã QR rồi nhận mã nạp từ quản trị viên.</p>
+<div class="glist" id="pks"></div>
+<div id="payBox" class="gc" style="display:none;margin-top:14px"><div class="row" style="align-items:flex-start;gap:16px"><img id="qr" src="qr.png" alt="QR" style="display:none;width:200px;max-width:44vw;border-radius:10px;background:#fff;padding:6px" onload="this.style.display='block'"><div style="flex:1;min-width:200px"><b id="payT"></b><p class="hint" id="payI"></p><div class="row"><input id="payC" readonly style="flex:1;margin:0"><button class="b s" id="payCp">Sao chép</button></div><p class="hint">Gửi ảnh biên lai cho quản trị viên qua <a href="https://www.tiktok.com/@phatroblox23082013" target="_blank" rel="noopener" style="color:var(--gr)">TikTok @phatroblox23082013</a> để nhận mã nạp. Trang web không tự xác nhận chuyển khoản.</p></div></div></div>
+<div class="row" style="margin-top:14px"><input id="rc" placeholder="Nhập mã nạp (LL-XXXXXX)" style="flex:1;margin:0"><button class="b" id="rb">Nạp mã</button></div></div>
 </section>
 
 <section class="tab" id="t4">
 <div class="grid">
 <div class="card">
-<h3>📢 Quảng bá YouTube</h3>
-<input id="ytName" placeholder="Tên kênh YouTube">
-<input id="ytUrl" placeholder="Đường dẫn kênh">
-<textarea id="ytDesc" rows="3" placeholder="Giới thiệu kênh"></textarea>
-<button class="b" id="ytPost">Đăng quảng bá</button>
+<h3>Quảng bá video YouTube / website</h3>
+<input id="yurl" placeholder="Dán link YouTube hoặc website (https://...)">
+<button class="b" id="yadd">Đăng quảng cáo (−100 Xu)</button>
+<p class="hint" id="ycount"></p>
 </div>
 <div class="card">
-<h3>🌐 Quảng bá website</h3>
-<input id="webName" placeholder="Tên website">
-<input id="webUrl" placeholder="https://example.com">
-<textarea id="webDesc" rows="3" placeholder="Mô tả website"></textarea>
-<button class="b" id="webPost">Đăng website</button>
-</div>
-<div class="card">
-<h3>📋 Danh sách quảng bá</h3>
-<div id="adsList"></div>
-</div>
-<div class="card">
-<h3>💡 Quy định</h3>
-<p class="hint">Chỉ đăng liên kết an toàn, nội dung phù hợp và không giả mạo thương hiệu. Quảng cáo không tự động tạo doanh thu nếu chưa tích hợp hệ thống quảng cáo thực.</p>
+<h3>Xem quảng cáo kiếm xu</h3>
+<p>Xem trọn 10 giây để nhận 150 L-Coins.</p>
+<button class="b" id="ywatch">Xem Quảng Cáo (+150 Xu)</button>
 </div>
 </div>
 </section>
-
-<section class="tab" id="t7">
-<div class="grid">
-<div class="card">
-<h3>👥 Bạn bè</h3>
-<input id="friendName" placeholder="Tên hoặc ID người dùng">
-<button class="b" id="addFriend">Thêm bạn</button>
-<div id="friendList" style="margin-top:12px"></div>
-</div>
-
-<div class="card">
-<h3>💸 Chuyển L-Coins</h3>
-<input id="transferTo" placeholder="ID người nhận">
-<input id="transferAmount" type="number" min="1" placeholder="Số xu muốn chuyển">
-<p class="hint">Phí chuyển khoản: 5%. Người nhận nhận được số xu sau khi trừ phí.</p>
-<button class="b" id="transfer">Chuyển xu</button>
-</div>
-
-<div class="card">
-<h3>📨 Lời mời kết bạn</h3>
-<div id="friendRequests" class="hint">Chưa có lời mời.</div>
-</div>
-
-<div class="card">
-<h3>📊 Thống kê hoạt động</h3>
-<p id="friendStats" class="hint">Bạn chưa có hoạt động chuyển xu.</p>
-</div>
-</div>
-</section>
-
-<section class="tab" id="t6">
-<div class="card">
-<h3>🙂 Hồ sơ người dùng</h3>
-<div class="row">
-<div style="font-size:54px">👤</div>
-<div style="flex:1">
-<h2 id="profileName">Khách</h2>
-<p class="hint" id="profileId">ID: guest</p>
-</div>
-</div>
-<input id="newName" placeholder="Tên hiển thị mới">
-<button class="b" id="saveName">Lưu tên</button>
-</div>
-
-<div class="sg">
-<div class="card" id="sm">
-<button class="b s on" data-settings="general">⚙️ Chung</button>
-<button class="b s" data-settings="appearance">🎨 Giao diện</button>
-<button class="b s" data-settings="privacy">🔒 Riêng tư</button>
-<button class="b s" data-settings="audio">🔊 Âm thanh</button>
-<button class="b s" data-settings="data">💾 Dữ liệu</button>
-<button class="b s" data-settings="about">ℹ️ Giới thiệu</button>
-</div>
-
-<div class="card" id="settingsContent">
-<div id="set-general">
-<h3>Cài đặt chung</h3>
-<div class="si"><span>Ngôn ngữ</span>
-<select id="language">
-<option value="vi">Tiếng Việt</option>
-<option value="en">English</option>
-<option value="ru">Русский</option>
-</select></div>
-<div class="si"><span>Giảm hiệu ứng</span><input type="checkbox" id="reduceMotion"></div>
-<div class="si"><span>Thông báo</span><input type="checkbox" id="notifications" checked></div>
-<div class="si"><span>Tự động lưu</span><input type="checkbox" id="autosave" checked></div>
-</div>
-
-<div id="set-appearance" style="display:none">
-<h3>Giao diện</h3>
-<div class="si"><span>Chủ đề</span>
-<select id="theme">
-<option value="dark">Dark</option>
-<option value="slate">Slate</option>
-<option value="light">Light</option>
-</select></div>
-<div class="si"><span>Màu bàn cờ</span>
-<select id="boardTheme">
-<option value="green">Green</option>
-<option value="wood">Wood</option>
-<option value="gray">Gray</option>
-<option value="blue">Blue</option>
-</select></div>
-<div class="si"><span>Ẩn hiệu ứng nước đi</span><input type="checkbox" id="hideHighlights"></div>
-</div>
-
-<div id="set-privacy" style="display:none">
-<h3>Riêng tư và bảo mật</h3>
-<div class="si"><span>Ẩn ID trên hồ sơ</span><input type="checkbox" id="hideId"></div>
-<div class="si"><span>Hỏi trước khi xóa dữ liệu</span><input type="checkbox" id="confirmDelete" checked></div>
-<p class="hint">Không nhập mật khẩu hoặc thông tin thanh toán vào ứng dụng nếu chưa có máy chủ bảo mật.</p>
-</div>
-
-<div id="set-audio" style="display:none">
-<h3>Âm thanh</h3>
-<div class="si"><span>Âm thanh giao diện</span><input type="checkbox" id="uiSound" checked></div>
-<div class="si"><span>Âm thanh cờ vua</span><input type="checkbox" id="chessSound" checked></div>
-<div class="si"><span>Giọng đọc AI</span><input type="checkbox" id="voiceAI"></div>
-<button class="b s" id="testSound">Thử âm thanh</button>
-</div>
-
-<div id="set-data" style="display:none">
-<h3>Sao lưu và khôi phục</h3>
-<p class="hint">Sao lưu dữ liệu cục bộ trên trình duyệt này.</p>
-<div class="row">
-<button class="b" id="exportData">Xuất bản sao lưu</button>
-<button class="b s" id="importData">Khôi phục</button>
-<input type="file" id="backupFile" accept=".json,application/json" style="display:none">
-</div>
-<button class="b r" id="resetData" style="margin-top:12px">Xóa dữ liệu cục bộ</button>
-</div>
-
-<div id="set-about" style="display:none">
-<h3>Về lightningandlight</h3>
-<p>Phiên bản ứng dụng: 5.2.0</p>
-<p class="hint">Nền tảng giải trí, sáng tạo game và chơi cờ vua.</p>
-<p class="hint">Tác giả: lightningandlight</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="tab" id="t5">
-<div class="card">
-<h3>🔐 Trung tâm quản trị</h3>
-<input id="adminPass" type="password" placeholder="Mật khẩu quản trị">
-<button class="b" id="adminLogin">Đăng nhập quản trị</button>
-<p class="hint">Quản trị viên chính được cấu hình trong máy chủ. Không đặt mật khẩu quản trị thật trong mã HTML công khai.</p>
-</div>
-<div id="adminPanel" style="display:none">
-<div class="grid">
-<div class="card">
-<h3>📊 Tổng quan</h3>
-<div id="adminStats"></div>
-</div>
-<div class="card">
-<h3>🛠️ Quản lý ứng dụng</h3>
-<button class="b s" id="adminExport">Xuất dữ liệu</button>
-<button class="b s" id="adminRefresh">Làm mới thống kê</button>
-</div>
-<div class="card">
-<h3>📢 Quản lý quảng cáo</h3>
-<div id="adminAds"></div>
-</div>
-<div class="card">
-<h3>🎮 Quản lý game</h3>
-<div id="adminGames"></div>
-</div>
-</div>
-</div>
-</section>
-
+<section class="tab" id="t7"><div class="grid"><div class="card"><h3>👥 Bạn bè</h3><div class="row"><input id="fe" placeholder="Email Gmail của bạn bè" style="flex:1;margin:0"><button class="b" id="fadd">Kết bạn</button></div><p class="hint" id="fnote"></p><div id="rq"></div><div id="fl"></div></div>
+<div class="card"><h3>💸 Chuyển coin</h3><input id="te" placeholder="Email người nhận (Gmail)"><input id="ta" type="number" min="20" placeholder="Số xu (tối thiểu 20)"><button class="b" id="tsend">Chuyển coin</button><p class="hint">Phí nền tảng 5% mỗi giao dịch, người nhận được 95%.</p><h3 style="margin-top:14px">Lịch sử giao dịch</h3><div id="txl" class="hint" style="white-space:pre-wrap"></div></div></div></section>
+<section class="tab" id="t6"><div class="grid"><div class="card"><h3>Hồ sơ</h3><div class="row" id="avs" style="margin-bottom:8px"></div><input id="pn" placeholder="Tên hiển thị" maxlength="24"><textarea id="pb" rows="2" maxlength="120" placeholder="Giới thiệu ngắn"></textarea><button class="b" id="psave">Lưu hồ sơ</button><p class="hint" id="pstat"></p></div>
+<div class="card" id="secCard" style="display:none"><h3>🔐 Bảo mật quản trị</h3><p class="hint" id="bioS"></p><div class="row"><button class="b s" id="bioOn">Bật vân tay / khuôn mặt</button><button class="b s" id="bioOff">Tắt</button><button class="b s" id="pwch">Đổi mật khẩu</button></div><p class="hint">Khóa 15 phút sau 5 lần sai, tự đăng xuất sau 15 phút không hoạt động, hỏi lại mật khẩu khi làm thao tác quản trị.</p></div></div>
+<div class="card"><h3>⚙ Cài đặt</h3><div class="sg"><div id="sm"></div><div id="sc"></div></div><input type="file" id="rf" accept="application/json" style="display:none"></div></section>
+<section class="tab" id="t5"><div class="card"><h3>Bảng quản trị</h3><p class="hint" id="ainfo"></p>
+<div id="aA"><input id="ae" placeholder="Email Gmail của người cần thao tác"><div class="row"><button class="b" id="adep">Bổ nhiệm phó QTV</button><button class="b s" id="adel">Bãi nhiệm</button><button class="b s" id="agive">Tặng 1000 xu</button><button class="b s" id="acode">Tạo mã nạp</button><button class="b s" id="aexp">Xuất games.json</button></div></div>
+<div class="row" style="margin-top:8px"><button class="b r" id="aad">Xóa toàn bộ quảng cáo</button></div>
+<p class="hint" id="alist"></p><p class="hint">Lưu ý: tài khoản chạy hoàn toàn trong trình duyệt (localStorage), chưa có máy chủ xác thực Google thật.</p></div></section>
 </main>
-
-<div class="mod" id="modal">
-<div class="in dlg">
-<div class="row" style="justify-content:space-between">
-<h3 id="modalTitle">Thông báo</h3>
-<button class="b s" id="modalClose">✕</button>
-</div>
-<div id="modalBody"></div>
-</div>
-</div>
+<footer style="text-align:center;padding:24px;color:var(--mu)">⚡ lightningandlight · <a href="https://www.tiktok.com/@phatroblox23082013" target="_blank" rel="noopener" style="color:var(--gr)">TikTok @phatroblox23082013</a></footer>
 
 <div id="toast"></div>
+<div class="mod" id="dm"><div class="in dlg"><h3 id="dt"></h3><p class="hint" id="dnote"></p><div id="dx" class="row" style="margin-bottom:10px"></div><div id="df"></div><div class="row" style="justify-content:flex-end"><button class="b s" id="dno">Hủy</button><button class="b" id="dok">Tiếp tục</button></div></div></div>
+<div class="mod" id="mod"><div class="in">
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="cd">10</b><button class="b s" id="mclose">Đóng</button></div>
+<a id="wl" class="b" target="_blank" rel="noopener" style="display:none;text-decoration:none;margin-bottom:8px">Mở trang web đối tác (bắt buộc để nhận xu)</a>
+<iframe id="yf" allow="autoplay;encrypted-media" allowfullscreen></iframe>
+</div></div>
 
-<script>"use strict";
-
-/* =========================================
-   LIGHTNINGANDLIGHT CORE v5.2
-========================================= */
-
-const $ = id => document.getElementById(id);
-
-const DB = {
-  get(key, fallback) {
-    try {
-      const value = localStorage.getItem("ll_" + key);
-      return value === null ? fallback : JSON.parse(value);
-    } catch {
-      return fallback;
-    }
-  },
-
-  set(key, value) {
-    try {
-      localStorage.setItem("ll_" + key, JSON.stringify(value));
-      return true;
-    } catch {
-      toast("Không thể lưu dữ liệu!");
-      return false;
-    }
-  },
-
-  remove(key) {
-    localStorage.removeItem("ll_" + key);
-  }
-};
-
-const STATE = {
-  user: DB.get("user", null),
-  coins: DB.get("coins", 200),
-  games: DB.get("games", []),
-  friends: DB.get("friends", []),
-  ads: DB.get("ads", []),
-  history: [],
-  settings: DB.get("settings", {
-    theme: "dark",
-    language: "vi",
-    reduceMotion: false,
-    notifications: true,
-    autosave: true,
-    uiSound: true,
-    chessSound: true,
-    voiceAI: false
-  })
-};
-
-let lastCode = "";
-let aiBusy = false;
-let aiController = null;
-let recognition = null;
-let currentGame = null;
-let toastTimer = null;
-
-/* =========================================
-   THÔNG BÁO
-========================================= */
-
-function toast(message) {
-  const box = $("toast");
-  if (!box) return;
-
-  box.textContent = message;
-  box.classList.add("on");
-
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    box.classList.remove("on");
-  }, 2600);
-}
-
-/* =========================================
-   MODAL
-========================================= */
-
-function modal(title, content) {
-  $("modalTitle").textContent = title;
-  $("modalBody").innerHTML = content;
-  $("modal").classList.add("on");
-}
-
-$("modalClose").onclick = () => {
-  $("modal").classList.remove("on");
-};
-
-$("modal").onclick = event => {
-  if (event.target === $("modal")) {
-    $("modal").classList.remove("on");
-  }
-};
-
-/* =========================================
-   ĐIỀU HƯỚNG TAB
-========================================= */
-
-function openTab(id) {
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.toggle("on", tab.id === id);
-  });
-
-  document.querySelectorAll("#nav button").forEach(button => {
-    button.classList.toggle(
-      "on",
-      button.dataset.t === id
-    );
-  });
-
-  DB.set("lastTab", id);
-}
-
-document.querySelectorAll("#nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    openTab(button.dataset.t);
-  });
-});
-
-/* =========================================
-   HỒ SƠ
-========================================= */
-
-function userId() {
-  if (!STATE.user) return "guest";
-
-  return STATE.user.id;
-}
-
-function displayName() {
-  return STATE.user?.name || "Khách";
-}
-
-function updateProfile() {
-  $("profileName").textContent = displayName();
-  $("profileId").textContent = "ID: " + userId();
-  $("pchip").textContent = "🙂 " + displayName();
-  $("newName").value = displayName();
-}
-
-$("saveName").onclick = () => {
-  const name = $("newName").value.trim();
-
-  if (!name) {
-    toast("Hãy nhập tên mới.");
-    return;
-  }
-
-  if (!STATE.user) {
-    STATE.user = {
-      id: "user_" + Math.random().toString(36).slice(2, 10),
-      name
-    };
-  } else {
-    STATE.user.name = name;
-  }
-
-  DB.set("user", STATE.user);
-  updateProfile();
-  toast("Đã cập nhật hồ sơ.");
-};
-
-/* =========================================
-   VÍ L-COINS
-========================================= */
-
-function updateWallet() {
-  $("wallet").textContent =
-    STATE.coins.toLocaleString("vi-VN") + " L-Coins";
-
-  $("coinBalance").textContent =
-    STATE.coins.toLocaleString("vi-VN") + " L-Coins";
-
-  DB.set("coins", STATE.coins);
-}
-
-function addCoins(amount, reason) {
-  amount = Math.floor(Number(amount));
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return false;
-  }
-
-  STATE.coins += amount;
-
-  const history = DB.get("coinHistory", []);
-
-  history.unshift({
-    amount,
-    reason,
-    time: new Date().toLocaleString("vi-VN")
-  });
-
-  DB.set("coinHistory", history.slice(0, 100));
-  updateWallet();
-
-  return true;
-}
-
-function spendCoins(amount, reason) {
-  amount = Math.floor(Number(amount));
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return false;
-  }
-
-  if (STATE.coins < amount) {
-    toast("Bạn không đủ L-Coins.");
-    return false;
-  }
-
-  STATE.coins -= amount;
-
-  const history = DB.get("coinHistory", []);
-
-  history.unshift({
-    amount: -amount,
-    reason,
-    time: new Date().toLocaleString("vi-VN")
-  });
-
-  DB.set("coinHistory", history.slice(0, 100));
-  updateWallet();
-
-  return true;
-}
-
-$("daily").onclick = () => {
-  const today = new Date().toISOString().slice(0, 10);
-  const claimed = DB.get("dailyClaim", "");
-
-  if (claimed === today) {
-    toast("Bạn đã nhận xu hôm nay rồi.");
-    return;
-  }
-
-  DB.set("dailyClaim", today);
-  addCoins(50, "Thưởng đăng nhập hằng ngày");
-
-  toast("Bạn nhận được 50 L-Coins!");
-};
-
-$("coinHistory").onclick = () => {
-  const history = DB.get("coinHistory", []);
-
-  const html = history.length
-    ? history.map(item => `
-      <div class="si">
-        <span>${escapeHTML(item.reason)}</span>
-        <b class="${item.amount > 0 ? "price" : ""}">
-          ${item.amount > 0 ? "+" : ""}
-          ${item.amount}
-        </b>
-      </div>
-      <small class="hint">${escapeHTML(item.time)}</small>
-    `).join("")
-    : "<p>Chưa có giao dịch.</p>";
-
-  modal("Lịch sử L-Coins", html);
-};
-
-/* =========================================
-   BẢO VỆ HIỂN THỊ HTML
-========================================= */
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-/* =========================================
-   CÀI ĐẶT GIAO DIỆN
-========================================= */
-
-function applySettings() {
-  document.body.dataset.th = STATE.settings.theme || "dark";
-
-  document.body.classList.toggle(
-    "rm",
-    !!STATE.settings.reduceMotion
-  );
-
-  $("theme").value = STATE.settings.theme || "dark";
-  $("language").value = STATE.settings.language || "vi";
-  $("reduceMotion").checked = !!STATE.settings.reduceMotion;
-  $("notifications").checked = STATE.settings.notifications !== false;
-  $("autosave").checked = STATE.settings.autosave !== false;
-  $("uiSound").checked = STATE.settings.uiSound !== false;
-  $("chessSound").checked = STATE.settings.chessSound !== false;
-  $("voiceAI").checked = !!STATE.settings.voiceAI;
-}
-
-function saveSettings() {
-  STATE.settings.theme = $("theme").value;
-  STATE.settings.language = $("language").value;
-  STATE.settings.reduceMotion = $("reduceMotion").checked;
-  STATE.settings.notifications = $("notifications").checked;
-  STATE.settings.autosave = $("autosave").checked;
-  STATE.settings.uiSound = $("uiSound").checked;
-  STATE.settings.chessSound = $("chessSound").checked;
-  STATE.settings.voiceAI = $("voiceAI").checked;
-
-  DB.set("settings", STATE.settings);
-  applySettings();
-}
-
-[
-  "theme",
-  "language",
-  "reduceMotion",
-  "notifications",
-  "autosave",
-  "uiSound",
-  "chessSound",
-  "voiceAI"
-].forEach(id => {
-  $(id).addEventListener("change", saveSettings);
-});
-
-/* =========================================
-   MENU CÀI ĐẶT
-========================================= */
-
-document.querySelectorAll("#sm button").forEach(button => {
-  button.onclick = () => {
-    const name = button.dataset.settings;
-
-    document.querySelectorAll("#sm button").forEach(item => {
-      item.classList.toggle("on", item === button);
-    });
-
-    document.querySelectorAll(
-      "#settingsContent > div"
-    ).forEach(panel => {
-      panel.style.display =
-        panel.id === "set-" + name ? "" : "none";
-    });
-  };
-});
-
-/* =========================================
-   AI CORE
-========================================= */
-
-const AI_CONFIG = {
-  endpoint: "https://ai.megallm.io/v1/chat/completions",
-  timeout: 60000,
-  maxHistory: 16
-};
-
-const AI_SYSTEM = `
-Bạn là lightningandlight AI.
-
-Nhiệm vụ:
-- Trả lời bằng tiếng Việt rõ ràng.
-- Hỗ trợ lập trình HTML, CSS, JavaScript.
-- Hỗ trợ tạo trò chơi web.
-- Giải thích kiến thức công nghệ.
-- Hỗ trợ người dùng sử dụng nền tảng.
-- Không bịa rằng đã thực hiện hành động khi chưa thực hiện.
-- Khi tạo game, ưu tiên một file HTML hoàn chỉnh.
-- Không tiết lộ API key.
-- Không yêu cầu người dùng gửi mật khẩu hoặc thông tin bí mật.
-`;
-
-function addMessage(role, text) {
-  const item = document.createElement("div");
-
-  item.className = "m " + (role === "user" ? "u" : "a");
-  item.textContent = text;
-
-  $("log").appendChild(item);
-  $("log").scrollTop = $("log").scrollHeight;
-
-  return item;
-}
-
-function trimHistory() {
-  if (STATE.history.length > AI_CONFIG.maxHistory) {
-    STATE.history = STATE.history.slice(
-      -AI_CONFIG.maxHistory
-    );
-  }
-}
-
-function extractGameCode(text) {
-  const match = text.match(
-    /```html\s*([\s\S]*?)```/i
-  );
-
-  if (!match) return null;
-
-  return match[1].trim();
-}
-
-function setAIBusy(value) {
-  aiBusy = value;
-
-  $("send").disabled = value;
-  $("send").textContent = value ? "Đang trả lời..." : "Gửi";
-  $("ping").disabled = value;
-}
-
-async function callAI(message) {
-  const key = $("key").value.trim();
-
-  if (!key) {
-    toast("Hãy nhập API Key MegaLLM.");
-    return null;
-  }
-
-  const endpoint =
-    $("ep").value.trim() || AI_CONFIG.endpoint;
-
-  if (!endpoint.startsWith("https://")) {
-    toast("Endpoint phải sử dụng HTTPS.");
-    return null;
-  }
-
-  const model =
-    $("model").value.trim() || "gpt-4o-mini";
-
-  const messages = [
-    { role: "system", content: AI_SYSTEM },
-    ...STATE.history,
-    { role: "user", content: message }
-  ];
-
-  aiController = new AbortController();
-
-  const timeout = setTimeout(() => {
-    aiController?.abort();
-  }, AI_CONFIG.timeout);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + key
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: 0.7,
-        max_tokens: 4000
-      }),
-      signal: aiController.signal
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.error?.message ||
-        "API Error " + response.status
-      );
-    }
-
-    const answer =
-      data.choices?.[0]?.message?.content;
-
-    if (!answer) {
-      throw new Error("AI không trả về nội dung.");
-    }
-
-    STATE.history.push(
-      { role: "user", content: message },
-      { role: "assistant", content: answer }
-    );
-
-    trimHistory();
-
-    return answer;
-
-  } catch (error) {
-    if (error.name === "AbortError") {
-      return "Yêu cầu đã bị hủy hoặc quá thời gian chờ.";
-    }
-
-    return "Lỗi kết nối AI: " + error.message;
-
-  } finally {
-    clearTimeout(timeout);
-    aiController = null;
-  }
-}
-
-/* =========================================
-   GỬI TIN NHẮN
-========================================= */
-
-async function sendAI() {
-  if (aiBusy) return;
-
-  const message = $("msg").value.trim();
-
-  if (!message) return;
-
-  $("msg").value = "";
-  addMessage("user", message);
-
-  setAIBusy(true);
-
-  const loading = addMessage(
-    "assistant",
-    "lightningandlight đang xử lý..."
-  );
-
-  try {
-    const answer = await callAI(message);
-
-    loading.textContent = answer || "Không có câu trả lời.";
-
-    const code = extractGameCode(answer || "");
-
-    if (code) {
-      lastCode = code;
-
-      $("pv").srcdoc = code;
-      $("gname").value = "Game mới từ AI";
-
-      toast("Đã nhận mã game từ AI.");
-    }
-
-    if ($("tts").checked || STATE.settings.voiceAI) {
-      speakAI(answer || "");
-    }
-
-  } finally {
-    setAIBusy(false);
-  }
-}
-
-$("send").onclick = sendAI;
-
-$("msg").addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendAI();
-  }
-});
-
-/* =========================================
-   DỪNG AI
-========================================= */
-
-function stopAI() {
-  if (aiController) {
-    aiController.abort();
-    aiController = null;
-  }
-
-  setAIBusy(false);
-  toast("Đã gửi yêu cầu dừng AI.");
-}
-
-/* =========================================
-   KIỂM TRA KẾT NỐI
-========================================= */
-
-$("ping").onclick = async () => {
-  if (aiBusy) return;
-
-  setAIBusy(true);
-
-  const result = await callAI(
-    "Hãy trả lời ngắn gọn: Kết nối lightningandlight thành công."
-  );
-
-  setAIBusy(false);
-
-  if (result) {
-    addMessage("assistant", result);
-    toast("Đã nhận phản hồi từ AI.");
-  }
-};
-
-/* =========================================
-   XÓA LỊCH SỬ CHAT
-========================================= */
-
-$("clr").onclick = () => {
-  if (!confirm("Xóa toàn bộ lịch sử trò chuyện?")) {
-    return;
-  }
-
-  STATE.history = [];
-  $("log").innerHTML = "";
-
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-
-  toast("Đã xóa lịch sử chat.");
-};
-
-/* =========================================
-   ĐỌC CÂU TRẢ LỜI AI
-========================================= */
-
-function speakAI(text) {
-  if (!("speechSynthesis" in window)) {
-    toast("Trình duyệt không hỗ trợ đọc văn bản.");
-    return;
-  }
-
-  speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-
-  utterance.lang = "vi-VN";
-  utterance.rate = 1;
-  utterance.pitch = 1;
-
-  speechSynthesis.speak(utterance);
-}
-
-function readLastAI() {
-  const messages = $("log").querySelectorAll(".m.a");
-
-  if (!messages.length) {
-    toast("Chưa có câu trả lời để đọc.");
-    return;
-  }
-
-  speakAI(messages[messages.length - 1].textContent);
-}
-
-function stopReading() {
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-}
-
-/* =========================================
-   NHẬN DIỆN GIỌNG NÓI
-========================================= */
-
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-function startVoiceInput() {
-  if (!SpeechRecognition) {
-    toast("Hãy sử dụng Chrome hoặc Edge để nói.");
-    return;
-  }
-
-  if (recognition) {
-    recognition.stop();
-    recognition = null;
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "vi-VN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  $("mic").textContent = "🎙 Đang nghe...";
-
-  recognition.onresult = event => {
-    const text = event.results[0][0].transcript;
-
-    $("msg").value = text;
-    toast("Đã nhận giọng nói.");
-  };
-
-  recognition.onerror = () => {
-    toast("Không nhận diện được giọng nói.");
-  };
-
-  recognition.onend = () => {
-    $("mic").textContent = "🎤 Nói";
-    recognition = null;
-  };
-
-  recognition.start();
-}
-
-$("mic").onclick = startVoiceInput;
-
-/* =========================================
-   NÚT ĐỌC VÀ DỪNG
-========================================= */
-
-const voiceRow = document.createElement("div");
-
-voiceRow.className = "row";
-voiceRow.style.marginTop = "8px";
-
-voiceRow.innerHTML = `
-  <button class="b s" id="readAI">🔊 Đọc câu trả lời</button>
-  <button class="b s" id="stopRead">⏹ Dừng đọc</button>
-  <button class="b r" id="stopAI">⏹ Dừng AI</button>
-`;
-
-$("log").parentElement.appendChild(voiceRow);
-
-$("readAI").onclick = readLastAI;
-$("stopRead").onclick = stopReading;
-$("stopAI").onclick = stopAI;
-
-/* =========================================
-   XUẤT LỊCH SỬ CHAT
-========================================= */
-
-function downloadFile(filename, content, type) {
-  const blob = new Blob([content], {
-    type: type || "text/plain;charset=utf-8"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = filename;
-  link.click();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-const exportChat = document.createElement("button");
-
-exportChat.className = "b s";
-exportChat.textContent = "📄 Xuất chat TXT";
-
-voiceRow.appendChild(exportChat);
-
-exportChat.onclick = () => {
-  const content = Array.from(
-    $("log").querySelectorAll(".m")
-  ).map(item => {
-    return (
-      (item.classList.contains("u") ? "Bạn: " : "AI: ") +
-      item.textContent
-    );
-  }).join("\n\n");
-
-  downloadFile(
-    "lightningandlight-chat.txt",
-    content
-  );
-
-  toast("Đã xuất lịch sử chat.");
-};
-
-/* =========================================
-   KẾT THÚC PHẦN 3
-========================================= *//* =========================================
-   GAME PLATFORM
-========================================= */
-
-const SYSTEM_GAMES = [
-  {
-    id: "snake",
-    name: "Rắn săn mồi",
-    cat: "Hành động",
-    bn: "lightningandlight",
-    html: `
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rắn săn mồi</title>
-<style>
-body{margin:0;background:#151a16;color:white;font-family:Arial;text-align:center}
-canvas{background:#222;border:3px solid #81b64c;max-width:95vw}
-button{padding:12px;background:#81b64c;border:0;border-radius:8px;font-weight:bold}
-</style>
-</head>
-<body>
-<h2>🐍 Rắn săn mồi</h2>
-<p>Điểm: <span id="score">0</span></p>
-<canvas id="game" width="400" height="400"></canvas>
-<p><button onclick="start()">Chơi lại</button></p>
-<p>Dùng phím mũi tên hoặc WASD để di chuyển.</p>
 <script>
-const c=document.getElementById("game");
-const x=c.getContext("2d");
-let snake,food,dx,dy,score,loop,dead;
-function start(){
-clearInterval(loop);
-snake=[{x:200,y:200},{x:180,y:200},{x:160,y:200}];
-dx=20;dy=0;score=0;dead=false;
-food={x:100,y:100};
-document.getElementById("score").textContent=0;
-loop=setInterval(tick,110);
-}
-function tick(){
-if(dead)return;
-let h={x:snake[0].x+dx,y:snake[0].y+dy};
-if(h.x<0||h.x>=400||h.y<0||h.y>=400||
-snake.some(p=>p.x===h.x&&p.y===h.y)){
-dead=true;clearInterval(loop);alert("Game Over! Điểm: "+score);return;
-}
-snake.unshift(h);
-if(h.x===food.x&&h.y===food.y){
-score+=10;document.getElementById("score").textContent=score;
-food={x:Math.floor(Math.random()*20)*20,y:Math.floor(Math.random()*20)*20};
-}else snake.pop();
-x.clearRect(0,0,400,400);
-x.fillStyle="#e74c3c";x.fillRect(food.x,food.y,18,18);
-x.fillStyle="#81b64c";
-snake.forEach(p=>x.fillRect(p.x,p.y,18,18));
-}
-document.addEventListener("keydown",e=>{
-let k=e.key.toLowerCase();
-if((k==="arrowup"||k==="w")&&dy===0){dx=0;dy=-20}
-if((k==="arrowdown"||k==="s")&&dy===0){dx=0;dy=20}
-if((k==="arrowleft"||k==="a")&&dx===0){dx=-20;dy=0}
-if((k==="arrowright"||k==="d")&&dx===0){dx=20;dy=0}
-});
-start();
-<\/script>
-</body>
-</html>`
-  },
-
-  {
-    id: "click",
-    name: "Bắt mục tiêu",
-    cat: "Hành động",
-    bn: "lightningandlight",
-    html: `
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bắt mục tiêu</title>
-<style>
-body{background:#151a16;color:white;font-family:Arial;text-align:center}
-#target{position:absolute;font-size:42px;cursor:pointer;touch-action:manipulation}
-</style>
-</head>
-<body>
-<h2>🎯 Bắt mục tiêu</h2>
-<p>Điểm: <span id="score">0</span></p>
-<p>Thời gian: <span id="time">30</span></p>
-<div id="target">🎯</div>
-<script>
-let score=0,time=30,playing=true;
-const target=document.getElementById("target");
-function move(){
-target.style.left=Math.random()*(innerWidth-65)+"px";
-target.style.top=(100+Math.random()*(innerHeight-160))+"px";
-}
-target.onclick=()=>{
-if(!playing)return;
-score++;
-document.getElementById("score").textContent=score;
-move();
-};
-move();
-const timer=setInterval(()=>{
-if(!playing)return;
-time--;
-document.getElementById("time").textContent=time;
-if(time<=0){
-playing=false;clearInterval(timer);
-alert("Kết thúc! Điểm: "+score);
-target.remove();
-}
-},1000);
-<\/script>
-</body>
-</html>`
-  }
-];
-
-let games = DB.get("games", []);
-let cloud = [];
-
-function allGames() {
-  return SYSTEM_GAMES.concat(cloud, games);
-}
-
-function getGameStats(id) {
-  const stats = DB.get("gameStats", {});
-  return stats[id] || { plays: 0, likes: [] };
-}
-
-function saveGameStats(id, stats) {
-  const all = DB.get("gameStats", {});
-  all[id] = stats;
-  DB.set("gameStats", all);
-}
-
-function createGameCard(game) {
-  const card = document.createElement("div");
-  card.className = "gc";
-
-  const colors = [
-    "#314b2d", "#253f52", "#553b65",
-    "#65442d", "#3e4659"
-  ];
-
-  const index = Math.abs(
-    String(game.id).split("").reduce(
-      (a, c) => a + c.charCodeAt(0), 0
-    )
-  ) % colors.length;
-
-  const cover = document.createElement("div");
-  cover.className = "th";
-  cover.style.background = colors[index];
-  cover.textContent = ({
-    "Hành động": "⚔️",
-    "Giải đố": "🧩",
-    "Chiến thuật": "♟️",
-    "Khác": "🎮"
-  })[game.cat] || "🎮";
-
-  const title = document.createElement("b");
-  title.textContent = game.name;
-
-  const author = document.createElement("p");
-  author.className = "hint";
-  author.textContent = "👤 " + (game.bn || "Ẩn danh");
-
-  const stats = getGameStats(game.id);
-
-  const info = document.createElement("p");
-  info.className = "hint";
-  info.textContent =
-    "▶ " + stats.plays +
-    " lượt chơi · ❤ " + stats.likes.length;
-
-  const buttons = document.createElement("div");
-  buttons.className = "row";
-
-  function addButton(label, callback, style = "") {
-    const button = document.createElement("button");
-    button.className = "b " + style;
-    button.textContent = label;
-    button.onclick = callback;
-    buttons.appendChild(button);
-  }
-
-  addButton("Chơi", () => playGame(game.id));
-
-  addButton(
-    stats.likes.includes(userId()) ? "💔 Bỏ thích" : "❤ Thích",
-    () => {
-      const updated = getGameStats(game.id);
-      const index = updated.likes.indexOf(userId());
-
-      if (index >= 0) updated.likes.splice(index, 1);
-      else updated.likes.push(userId());
-
-      saveGameStats(game.id, updated);
-      renderGames();
-    },
-    "s"
-  );
-
-  if (game.html) {
-    addButton("Tải về", () => {
-      downloadFile(
-        game.name.replace(/[^a-z0-9_-]/gi, "_") + ".html",
-        game.html,
-        "text/html"
-      );
-    }, "s");
-  }
-
-  if (!game.system) {
-    addButton("Xóa", () => {
-      if (!confirm("Xóa game này khỏi thiết bị?")) return;
-
-      games = games.filter(item => item.id !== game.id);
-      DB.set("games", games);
-      renderGames();
-    }, "r");
-  }
-
-  card.append(cover, title, author, info, buttons);
-
-  return card;
-}
-
-function renderGames() {
-  const container = $("glist");
-  container.innerHTML = "";
-
-  let list = allGames();
-
-  const query = $("gq").value.toLowerCase().trim();
-  const category = $("gc").value;
-  const sort = $("gs").value;
-
-  list = list.filter(game => {
-    const matchesName = game.name.toLowerCase().includes(query);
-    const matchesCategory = !category || game.cat === category;
-
-    return matchesName && matchesCategory;
-  });
-
-  if (sort === "nw") {
-    list.reverse();
-  }
-
-  if (sort === "pl") {
-    list.sort((a, b) =>
-      getGameStats(b.id).plays -
-      getGameStats(a.id).plays
-    );
-  }
-
-  if (sort === "lk") {
-    list.sort((a, b) =>
-      getGameStats(b.id).likes.length -
-      getGameStats(a.id).likes.length
-    );
-  }
-
-  list.forEach(game => {
-    container.appendChild(createGameCard(game));
-  });
-
-  if (!list.length) {
-    container.textContent = "Không tìm thấy game.";
-  }
-}
-
-$("gq").oninput = renderGames;
-$("gs").onchange = renderGames;
-$("gc").onchange = renderGames;
-
-function playGame(id) {
-  const game = allGames().find(item => item.id === id);
-
-  if (!game || !game.html) {
-    toast("Không tìm thấy game.");
-    return;
-  }
-
-  currentGame = game;
-
-  $("playTitle").textContent = game.name;
-  $("playFrame").srcdoc = game.html;
-  $("playCard").style.display = "block";
-
-  const stats = getGameStats(id);
-  stats.plays++;
-
-  saveGameStats(id, stats);
-
-  $("playCard").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-  renderGames();
-}
-
-$("closePlay").onclick = () => {
-  $("playFrame").srcdoc = "";
-  $("playCard").style.display = "none";
-};
-
-/* =========================================
-   ĐĂNG GAME AI
-========================================= */
-
-$("run").onclick = () => {
-  if (!lastCode) {
-    toast("Chưa có mã game.");
-    return;
-  }
-
-  $("pv").srcdoc = lastCode;
-};
-
-$("post").onclick = () => {
-  const name = $("gname").value.trim();
-
-  if (!lastCode) {
-    toast("Hãy tạo game bằng AI trước.");
-    return;
-  }
-
-  if (!name) {
-    toast("Hãy nhập tên game.");
-    return;
-  }
-
-  const game = {
-    id: "game_" + Date.now(),
-    name,
-    cat: $("gcat").value,
-    bn: displayName(),
-    html: lastCode,
-    created: Date.now()
-  };
-
-  games.unshift(game);
-
-  DB.set("games", games);
-
-  renderGames();
-  toast("Đã đăng game trên thiết bị này.");
-};
-
-/* =========================================
-   TẢI GAME HTML LÊN
-========================================= */
-
-$("gup").onclick = () => $("gf").click();
-
-$("gf").onchange = async event => {
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  if (file.size > 2 * 1024 * 1024) {
-    toast("File quá lớn. Giới hạn 2 MB.");
-    return;
-  }
-
-  const html = await file.text();
-
-  if (!/<html|<!doctype/i.test(html)) {
-    toast("File không phải HTML hợp lệ.");
-    return;
-  }
-
-  const name = file.name.replace(/\.html?$/i, "");
-
-  games.unshift({
-    id: "upload_" + Date.now(),
-    name,
-    cat: "Khác",
-    bn: displayName(),
-    html,
-    created: Date.now()
-  });
-
-  DB.set("games", games);
-
-  renderGames();
-  toast("Đã thêm game.");
-
-  event.target.value = "";
-};
-
-/* =========================================
-   CHIA SẺ VÀ NHẬP MÃ GAME
-========================================= */
-
-$("gimp").onclick = () => {
-  modal("Nhập mã game", `
-    <textarea id="gameCodeInput" rows="5"
-      placeholder="Dán mã game vào đây"></textarea>
-    <button class="b" id="gameImportConfirm">Nhập game</button>
-  `);
-
-  $("gameImportConfirm").onclick = () => {
-    try {
-      const raw = $("gameCodeInput").value.trim();
-      const data = JSON.parse(
-        decodeURIComponent(escape(atob(raw)))
-      );
-
-      if (!data.n || !data.h || !/<html|<!doctype/i.test(data.h)) {
-        throw new Error("Dữ liệu không hợp lệ.");
-      }
-
-      games.unshift({
-        id: "import_" + Date.now(),
-        name: data.n,
-        cat: data.c || "Khác",
-        bn: data.b || "Người dùng",
-        html: data.h,
-        created: Date.now()
-      });
-
-      DB.set("games", games);
-      $("modal").classList.remove("on");
-
-      renderGames();
-      toast("Đã nhập game.");
-
-    } catch {
-      toast("Mã game không hợp lệ.");
-    }
-  };
-};
-
-/* =========================================
-   LƯU GAME VÀO MÁY
-========================================= */
-
-function exportGames() {
-  downloadFile(
-    "lightningandlight-games.json",
-    JSON.stringify(games, null, 2),
-    "application/json"
-  );
-}
-
-/* =========================================
-   CỬA HÀNG
-========================================= */
-
-document.querySelectorAll(".buy").forEach(button => {
-  button.onclick = () => {
-    const price = Number(button.dataset.price);
-    const item = button.dataset.item;
-
-    if (!spendCoins(price, "Mua " + item)) return;
-
-    DB.set("purchase_" + item, Date.now());
-
-    toast("Đã mua " + item + " trên thiết bị này.");
-  };
-});
-
-document.querySelectorAll(".topup").forEach(button => {
-  button.onclick = () => {
-    const amount = Number(button.dataset.coins);
-
-    modal("Nạp L-Coins", `
-      <p>Bạn đã chọn gói ${amount} L-Coins.</p>
-      <p class="hint">
-        Đây là bản giao diện thử nghiệm. Không thể tự xác nhận
-        thanh toán thật khi chưa có backend.
-      </p>
-      <button class="b" id="confirmTopup">Xác nhận mô phỏng</button>
-    `);
-
-    $("confirmTopup").onclick = () => {
-      $("modal").classList.remove("on");
-      toast("Nạp xu thật cần tích hợp thanh toán máy chủ.");
-    };
-  };
-});
-
-/* =========================================
-   MÃ ĐỔI THƯỞNG
-========================================= */
-
-$("redeemBtn").onclick = () => {
-  const code = $("redeem").value.trim().toUpperCase();
-
-  const codes = {
-    "LIGHTNING50": 50,
-    "WELCOME100": 100,
-    "LL2026": 200
-  };
-
-  const used = DB.get("usedCodes", []);
-
-  if (!codes[code]) {
-    toast("Mã không hợp lệ.");
-    return;
-  }
-
-  if (used.includes(code)) {
-    toast("Mã này đã được sử dụng.");
-    return;
-  }
-
-  used.push(code);
-  DB.set("usedCodes", used);
-
-  addCoins(codes[code], "Đổi mã " + code);
-
-  $("redeem").value = "";
-  toast("Đổi mã thành công!");
-};
-
-/* =========================================
-   BẠN BÈ
-========================================= */
-
-function renderFriends() {
-  const container = $("friendList");
-  container.innerHTML = "";
-
-  STATE.friends.forEach(friend => {
-    const item = document.createElement("div");
-    item.className = "si";
-
-    const name = document.createElement("b");
-    name.textContent = friend.name;
-
-    const id = document.createElement("small");
-    id.className = "hint";
-    id.textContent = friend.id;
-
-    const remove = document.createElement("button");
-    remove.className = "b r";
-    remove.textContent = "Xóa";
-
-    remove.onclick = () => {
-      STATE.friends = STATE.friends.filter(
-        f => f.id !== friend.id
-      );
-
-      DB.set("friends", STATE.friends);
-      renderFriends();
-    };
-
-    const info = document.createElement("div");
-    info.append(name, document.createElement("br"), id);
-
-    item.append(info, remove);
-    container.appendChild(item);
-  });
-
-  if (!STATE.friends.length) {
-    container.textContent = "Chưa có bạn bè.";
-  }
-}
-
-$("addFriend").onclick = () => {
-  const name = $("friendName").value.trim();
-
-  if (!name) {
-    toast("Hãy nhập tên bạn.");
-    return;
-  }
-
-  if (STATE.friends.some(f => f.name === name)) {
-    toast("Người này đã có trong danh sách.");
-    return;
-  }
-
-  STATE.friends.push({
-    id: "friend_" + Date.now(),
-    name
-  });
-
-  DB.set("friends", STATE.friends);
-
-  $("friendName").value = "";
-  renderFriends();
-
-  toast("Đã thêm bạn trên thiết bị này.");
-};
-
-/* =========================================
-   CHUYỂN XU MÔ PHỎNG
-========================================= */
-
-$("transfer").onclick = () => {
-  const receiver = $("transferTo").value.trim();
-  const amount = Math.floor(
-    Number($("transferAmount").value)
-  );
-
-  if (!receiver || !Number.isFinite(amount) || amount <= 0) {
-    toast("Thông tin chuyển xu không hợp lệ.");
-    return;
-  }
-
-  const fee = Math.ceil(amount * 0.05);
-  const total = amount + fee;
-
-  if (STATE.coins < total) {
-    toast("Không đủ xu để trả cả phí.");
-    return;
-  }
-
-  modal("Xác nhận chuyển xu", `
-    <p>Người nhận: ${escapeHTML(receiver)}</p>
-    <p>Số xu gửi: ${amount}</p>
-    <p>Phí 5%: ${fee}</p>
-    <p>Tổng trừ: <b>${total} L-Coins</b></p>
-    <p class="hint">
-      Chế độ hiện tại chỉ mô phỏng giao dịch trên thiết bị.
-      Chuyển xu giữa tài khoản thật cần backend.
-    </p>
-    <button class="b" id="confirmTransfer">Xác nhận</button>
-  `);
-
-  $("confirmTransfer").onclick = () => {
-    if (!spendCoins(total, "Chuyển xu mô phỏng đến " + receiver)) {
-      $("modal").classList.remove("on");
-      return;
-    }
-
-    $("modal").classList.remove("on");
-    $("transferAmount").value = "";
-
-    $("friendStats").textContent =
-      "Đã mô phỏng chuyển " + amount +
-      " xu đến " + receiver + ".";
-
-    toast("Đã trừ xu trên thiết bị này.");
-  };
-};
-
-/* =========================================
-   QUẢNG CÁO
-========================================= */
-
-function renderAds() {
-  const container = $("adsList");
-  container.innerHTML = "";
-
-  STATE.ads.forEach(ad => {
-    const item = document.createElement("div");
-    item.className = "si";
-
-    const title = document.createElement("b");
-    title.textContent = ad.name;
-
-    const link = document.createElement("a");
-    link.href = ad.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Mở liên kết";
-
-    const desc = document.createElement("p");
-    desc.className = "hint";
-    desc.textContent = ad.desc;
-
-    item.append(title, desc, link);
-    container.appendChild(item);
-  });
-
-  if (!STATE.ads.length) {
-    container.textContent = "Chưa có quảng cáo.";
-  }
-}
-
-function addAd(name, url, desc, type) {
-  if (!name || !url) {
-    toast("Hãy nhập tên và đường dẫn.");
-    return;
-  }
-
-  try {
-    const parsed = new URL(url);
-
-    if (parsed.protocol !== "https:") {
-      toast("Đường dẫn quảng cáo phải dùng HTTPS.");
-      return;
-    }
-
-    STATE.ads.unshift({
-      id: "ad_" + Date.now(),
-      name,
-      url: parsed.href,
-      desc,
-      type,
-      created: Date.now()
-    });
-
-    DB.set("ads", STATE.ads);
-    renderAds();
-
-    toast("Đã thêm quảng cáo trên thiết bị.");
-  } catch {
-    toast("Đường dẫn không hợp lệ.");
-  }
-}
-
-$("ytPost").onclick = () => {
-  addAd(
-    $("ytName").value.trim(),
-    $("ytUrl").value.trim(),
-    $("ytDesc").value.trim(),
-    "youtube"
-  );
-};
-
-$("webPost").onclick = () => {
-  addAd(
-    $("webName").value.trim(),
-    $("webUrl").value.trim(),
-    $("webDesc").value.trim(),
-    "website"
-  );
-};
-
-/* =========================================
-   QUẢN TRỊ GIAO DIỆN
-========================================= */
-
-const ADMIN_EMAIL = "tangphatnguyen4@gmail.com";
-
-$("adminLogin").onclick = () => {
-  toast(
-    "Đăng nhập quản trị thật cần xác thực từ backend."
-  );
-};
-
-function renderAdmin() {
-  $("adminStats").textContent =
-    "Game: " + allGames().length +
-    " | Quảng cáo: " + STATE.ads.length +
-    " | Bạn bè: " + STATE.friends.length +
-    " | L-Coins thiết bị: " + STATE.coins;
-
-  $("adminAds").textContent =
-    STATE.ads.length + " mục quảng bá cục bộ.";
-
-  $("adminGames").textContent =
-    allGames().length + " game đang hiển thị.";
-}
-
-$("adminRefresh").onclick = renderAdmin;
-
-$("adminExport").onclick = () => {
-  const data = {
-    user: STATE.user,
-    coins: STATE.coins,
-    games,
-    friends: STATE.friends,
-    ads: STATE.ads,
-    settings: STATE.settings
-  };
-
-  downloadFile(
-    "lightningandlight-admin-export.json",
-    JSON.stringify(data, null, 2),
-    "application/json"
-  );
-};
-
-/* =========================================
-   KẾT THÚC PHẦN 4
-========================================= *//* =========================================
-   KHỞI TẠO DỮ LIỆU BỔ SUNG
-========================================= */
-
-var currentGame = null;
-var lastCode = "";
-
-STATE.friends = STATE.friends || DB.get("friends", []);
-STATE.ads = STATE.ads || DB.get("ads", []);
-STATE.coins = Number(STATE.coins) || 200;
-
-DB.set("friends", STATE.friends);
-DB.set("ads", STATE.ads);
-
-/* =========================================
-   CỜ VUA - LIGHTNING CHESS
-========================================= */
-
-const CHESS_START = [
-  ["r","n","b","q","k","b","n","r"],
-  ["p","p","p","p","p","p","p","p"],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["P","P","P","P","P","P","P","P"],
-  ["R","N","B","Q","K","B","N","R"]
-];
-
-const CHESS_SYMBOLS = {
-  K:"♔", Q:"♕", R:"♖", B:"♗", N:"♘", P:"♙",
-  k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟"
-};
-
-let chessBoard = CHESS_START.map(row => [...row]);
-let chessTurn = "white";
-let chessSelected = null;
-let chessLegalMoves = [];
-let chessHistory = [];
-let chessFlipped = false;
-let chessGameOver = false;
-
-function chessCopy(board) {
-  return board.map(row => [...row]);
-}
-
-function chessColor(piece) {
-  if (!piece) return null;
-  return piece === piece.toUpperCase() ? "white" : "black";
-}
-
-function chessInside(r,c) {
-  return r >= 0 && r < 8 && c >= 0 && c < 8;
-}
-
-function chessPathClear(board, r1,c1,r2,c2) {
-  const dr = Math.sign(r2-r1);
-  const dc = Math.sign(c2-c1);
-
-  let r = r1 + dr;
-  let c = c1 + dc;
-
-  while (r !== r2 || c !== c2) {
-    if (board[r][c]) return false;
-    r += dr;
-    c += dc;
-  }
-
-  return true;
-}
-
-function chessPseudoMove(board,r1,c1,r2,c2) {
-  if (!chessInside(r2,c2)) return false;
-
-  const piece = board[r1][c1];
-  const target = board[r2][c2];
-
-  if (!piece || chessColor(piece) === chessColor(target)) {
-    return false;
-  }
-
-  const type = piece.toLowerCase();
-  const dr = r2-r1;
-  const dc = c2-c1;
-  const ar = Math.abs(dr);
-  const ac = Math.abs(dc);
-
-  if (type === "p") {
-    const direction = chessColor(piece) === "white" ? -1 : 1;
-    const startRow = chessColor(piece) === "white" ? 6 : 1;
-
-    if (dc === 0 && dr === direction && !target) return true;
-
-    if (
-      dc === 0 &&
-      dr === direction*2 &&
-      r1 === startRow &&
-      !target &&
-      !board[r1+direction][c1]
-    ) return true;
-
-    if (
-      ac === 1 &&
-      dr === direction &&
-      target
-    ) return true;
-
-    return false;
-  }
-
-  if (type === "n") {
-    return (ar === 2 && ac === 1) ||
-           (ar === 1 && ac === 2);
-  }
-
-  if (type === "k") {
-    return ar <= 1 && ac <= 1 && (ar+ac > 0);
-  }
-
-  if (type === "r") {
-    return (dr === 0 || dc === 0) &&
-      chessPathClear(board,r1,c1,r2,c2);
-  }
-
-  if (type === "b") {
-    return ar === ac &&
-      chessPathClear(board,r1,c1,r2,c2);
-  }
-
-  if (type === "q") {
-    return (
-      dr === 0 ||
-      dc === 0 ||
-      ar === ac
-    ) && chessPathClear(board,r1,c1,r2,c2);
-  }
-
-  return false;
-}
-
-function chessFindKing(board,color) {
-  const king = color === "white" ? "K" : "k";
-
-  for (let r=0;r<8;r++) {
-    for (let c=0;c<8;c++) {
-      if (board[r][c] === king) return [r,c];
-    }
-  }
-
-  return null;
-}
-
-function chessIsAttacked(board,r,c,byColor) {
-  for (let sr=0;sr<8;sr++) {
-    for (let sc=0;sc<8;sc++) {
-      const piece = board[sr][sc];
-
-      if (!piece || chessColor(piece) !== byColor) continue;
-
-      const type = piece.toLowerCase();
-      const dr = r-sr;
-      const dc = c-sc;
-
-      if (type === "p") {
-        const direction = byColor === "white" ? -1 : 1;
-        if (dr === direction && Math.abs(dc) === 1) return true;
-        continue;
-      }
-
-      if (chessPseudoMove(board,sr,sc,r,c)) return true;
-    }
-  }
-
-  return false;
-}
-
-function chessInCheck(board,color) {
-  const king = chessFindKing(board,color);
-  if (!king) return true;
-
-  return chessIsAttacked(
-    board,
-    king[0],
-    king[1],
-    color === "white" ? "black" : "white"
-  );
-}
-
-function chessTryMove(board,r1,c1,r2,c2,color) {
-  if (!chessPseudoMove(board,r1,c1,r2,c2)) return false;
-
-  const next = chessCopy(board);
-  let piece = next[r1][c1];
-
-  next[r1][c1] = "";
-  next[r2][c2] = piece;
-
-  if (piece.toLowerCase() === "p" && (r2 === 0 || r2 === 7)) {
-    piece = color === "white" ? "Q" : "q";
-    next[r2][c2] = piece;
-  }
-
-  return !chessInCheck(next,color);
-}
-
-function chessGetMoves(r,c) {
-  const moves = [];
-
-  for (let r2=0;r2<8;r2++) {
-    for (let c2=0;c2<8;c2++) {
-      if (chessTryMove(chessBoard,r,c,r2,c2,chessTurn)) {
-        moves.push([r2,c2]);
-      }
-    }
-  }
-
-  return moves;
-}
-
-function chessHasMoves(color) {
-  const previousTurn = chessTurn;
-  chessTurn = color;
-
-  let found = false;
-
-  for (let r=0;r<8 && !found;r++) {
-    for (let c=0;c<8 && !found;c++) {
-      if (chessColor(chessBoard[r][c]) !== color) continue;
-
-      if (chessGetMoves(r,c).length) {
-        found = true;
-      }
-    }
-  }
-
-  chessTurn = previousTurn;
-  return found;
-}
-
-function chessRender() {
-  const boardElement = $("bd");
-  if (!boardElement) return;
-
-  boardElement.innerHTML = "";
-
-  for (let viewR=0;viewR<8;viewR++) {
-    for (let viewC=0;viewC<8;viewC++) {
-      const r = chessFlipped ? 7-viewR : viewR;
-      const c = chessFlipped ? 7-viewC : viewC;
-
-      const square = document.createElement("button");
-      square.type = "button";
-      square.className =
-        "chess-square " +
-        ((r+c)%2 ? "dark" : "light");
-
-      square.dataset.row = r;
-      square.dataset.col = c;
-
-      const piece = chessBoard[r][c];
-
-      square.textContent = CHESS_SYMBOLS[piece] || "";
-
-      if (chessSelected &&
-          chessSelected[0] === r &&
-          chessSelected[1] === c) {
-        square.classList.add("selected");
-      }
-
-      if (chessLegalMoves.some(
-        move => move[0] === r && move[1] === c
-      )) {
-        square.classList.add("legal");
-      }
-
-      square.onclick = () => chessClick(r,c);
-
-      boardElement.appendChild(square);
-    }
-  }
-
-  const status = $("status");
-
-  if (status) {
-    if (chessGameOver) {
-      status.textContent = "Ván đấu đã kết thúc.";
-    } else {
-      status.textContent =
-        chessTurn === "white"
-          ? "Lượt Trắng"
-          : "Lượt Đen";
-    }
-  }
-
-  const think = $("think");
-  if (think) think.textContent = "";
-}
-
-function chessClick(r,c) {
-  if (chessGameOver) return;
-
-  const piece = chessBoard[r][c];
-
-  if (!chessSelected) {
-    if (!piece || chessColor(piece) !== chessTurn) return;
-
-    chessSelected = [r,c];
-    chessLegalMoves = chessGetMoves(r,c);
-    chessRender();
-    return;
-  }
-
-  const [r1,c1] = chessSelected;
-
-  if (r1 === r && c1 === c) {
-    chessSelected = null;
-    chessLegalMoves = [];
-    chessRender();
-    return;
-  }
-
-  if (piece && chessColor(piece) === chessTurn) {
-    chessSelected = [r,c];
-    chessLegalMoves = chessGetMoves(r,c);
-    chessRender();
-    return;
-  }
-
-  if (!chessLegalMoves.some(
-    move => move[0] === r && move[1] === c
-  )) {
-    return;
-  }
-
-  chessHistory.push({
-    board: chessCopy(chessBoard),
-    turn: chessTurn
-  });
-
-  chessBoard[r][c] = chessBoard[r1][c1];
-  chessBoard[r1][c1] = "";
-
-  if (
-    chessBoard[r][c] === "P" && r === 0
-  ) chessBoard[r][c] = "Q";
-
-  if (
-    chessBoard[r][c] === "p" && r === 7
-  ) chessBoard[r][c] = "q";
-
-  chessSelected = null;
-  chessLegalMoves = [];
-
-  chessTurn = chessTurn === "white" ? "black" : "white";
-
-  if (chessInCheck(chessBoard,chessTurn)) {
-    if (!chessHasMoves(chessTurn)) {
-      chessGameOver = true;
-      toast(
-        "Chiếu hết! " +
-        (chessTurn === "white" ? "Đen" : "Trắng") +
-        " thắng."
-      );
-    } else {
-      toast("Chiếu!");
-    }
-  } else if (!chessHasMoves(chessTurn)) {
-    chessGameOver = true;
-    toast("Hòa cờ!");
-  }
-
-  chessRender();
-}
-
-function chessNewGame() {
-  chessBoard = chessCopy(CHESS_START);
-  chessTurn = "white";
-  chessSelected = null;
-  chessLegalMoves = [];
-  chessHistory = [];
-  chessGameOver = false;
-
-  chessRender();
-}
-
-function chessUndo() {
-  if (!chessHistory.length) {
-    toast("Không có nước đi để hoàn tác.");
-    return;
-  }
-
-  const previous = chessHistory.pop();
-
-  chessBoard = previous.board;
-  chessTurn = previous.turn;
-  chessGameOver = false;
-  chessSelected = null;
-  chessLegalMoves = [];
-
-  chessRender();
-}
-
-if ($("newg")) $("newg").onclick = chessNewGame;
-if ($("undo")) $("undo").onclick = chessUndo;
-
-if ($("flip")) {
-  $("flip").onclick = () => {
-    chessFlipped = !chessFlipped;
-    chessRender();
-  };
-}
-
-if ($("mode")) {
-  $("mode").onchange = () => {
-    toast("Chế độ hiện tại: chơi hai người trên cùng thiết bị.");
-  };
-}
-
-if ($("lvl")) {
-  $("lvl").onchange = () => {
-    toast("Độ khó AI sẽ được bổ sung khi tích hợp máy chủ.");
-  };
-}
-
-if ($("onl")) {
-  $("onl").onclick = () => {
-    toast("Chơi trực tuyến cần máy chủ và hệ thống ghép trận.");
-  };
-}
-
-if ($("ohost")) {
-  $("ohost").onclick = () => {
-    toast("Tạo phòng trực tuyến cần backend.");
-  };
-}
-
-if ($("ojoin")) {
-  $("ojoin").onclick = () => {
-    toast("Tham gia phòng trực tuyến cần backend.");
-  };
-}
-
-if ($("ook")) {
-  $("ook").onclick = () => {
-    toast("Tính năng phòng trực tuyến chưa được kết nối.");
-  };
-}
-
-if ($("catch")) {
-  $("catch").onclick = () => {
-    toast("Chế độ bắt quân chưa được hỗ trợ.");
-  };
-}
-
-/* =========================================
-   BACKUP VÀ KHÔI PHỤC
-========================================= */
-
-function createBackup() {
-  const backup = {
-    version: 1,
-    created: new Date().toISOString(),
-    data: {
-      user: STATE.user,
-      coins: STATE.coins,
-      settings: STATE.settings,
-      friends: STATE.friends,
-      ads: STATE.ads,
-      games,
-      gameStats: DB.get("gameStats", {})
-    }
-  };
-
-  downloadFile(
-    "lightningandlight-backup.json",
-    JSON.stringify(backup,null,2),
-    "application/json"
-  );
-}
-
-function restoreBackup(file) {
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    try {
-      const backup = JSON.parse(reader.result);
-
-      if (
-        backup.version !== 1 ||
-        !backup.data ||
-        !Array.isArray(backup.data.games)
-      ) {
-        throw new Error("Backup không hợp lệ.");
-      }
-
-      const data = backup.data;
-
-      if (!confirm("Khôi phục dữ liệu sẽ ghi đè dữ liệu hiện tại. Tiếp tục?")) {
-        return;
-      }
-
-      DB.set("games",data.games);
-      DB.set("friends",Array.isArray(data.friends) ? data.friends : []);
-      DB.set("ads",Array.isArray(data.ads) ? data.ads : []);
-      DB.set("gameStats",data.gameStats || {});
-
-      toast("Đã khôi phục dữ liệu. Hãy tải lại trang.");
-    } catch {
-      toast("Không thể đọc file backup.");
-    }
-  };
-
-  reader.readAsText(file);
-}
-
-/* =========================================
-   NÚT BACKUP
-========================================= */
-
-const backupButton = $("backup");
-if (backupButton) backupButton.onclick = createBackup;
-
-const restoreInput = $("restoreFile");
-if (restoreInput) {
-  restoreInput.onchange = event => {
-    const file = event.target.files[0];
-    if (file) restoreBackup(file);
-    event.target.value = "";
-  };
-}
-
-/* =========================================
-   GIAO DIỆN CỜ VUA
-========================================= */
-
-const chessStyle = document.createElement("style");
-
-chessStyle.textContent = `
-#bd {
-  display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  width:min(92vw,520px);
-  aspect-ratio:1;
-  margin:15px auto;
-  border:4px solid #303b30;
-  border-radius:8px;
-  overflow:hidden;
-}
-
-.chess-square {
-  border:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:clamp(22px,5vw,48px);
-  cursor:pointer;
-  padding:0;
-  min-width:0;
-  aspect-ratio:1;
-}
-
-.chess-square.light { background:#e7e2ce; color:#222; }
-.chess-square.dark { background:#75966b; color:#fff; }
-.chess-square.selected { outline:4px solid #f4cf45; outline-offset:-4px; }
-.chess-square.legal { box-shadow:inset 0 0 0 4px #36b96b; }
-
-@media(max-width:500px) {
-  .chess-square { font-size:clamp(19px,8vw,38px); }
-}
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var coins=ld('lc',200),games=ld('games',[]),pass=ld('pass',{}),ads=ld('ads',[]);
+function wal(){$('wallet').textContent=(isA()?'∞':coins)+' L-Coins'+(me?' · '+(isA()?'Quản trị viên':isD()?'Phó QTV':me.split('@')[0]):'');
+if(me){acc[me].c=coins;acc[me].p=pass;sv('acc',acc)}else{sv('lc',coins);sv('pass',pass)}
+$('lg').textContent=me?'Đăng xuất':'Đăng nhập';
+document.body.classList.toggle('royal',!!pass.royal);document.body.dataset.bd=pass.royal?'x':SET.board;$('pchip').textContent=(prof().av||'🙂')+' '+dn()}
+function spend(n){if(isA())return true;
+if(+SET.lim&&spt()+n>+SET.lim){alert('Vượt giới hạn chi tiêu hôm nay (cài đặt phụ huynh).');return false}
+if(coins<n){alert('Không đủ L-Coins!');return false}
+coins-=n;var p=prof();p.sd=new Date().toDateString();p.sn=spt()+n;sPf();wal();return true}
+function spt(){var p=prof();return p.sd===new Date().toDateString()?(p.sn||0):0}
+
+var ADMIN='tangphatnguyen4@gmail.com',acc=ld('acc',{}),deps=ld('deps',[]),me='',mute=ld('mute',false),AC=null,wclk=false;
+function isA(){return me===ADMIN}
+function isD(){return deps.indexOf(me)>=0}
+function fee(n){return isA()||isD()||spend(n)}
+function sh(x){var h=5381;x='ll:'+x;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return ''+h}
+function snd(k){
+if(mute)return;
+try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+var T={mv:[[520,.07]],cap:[[220,.1],[160,.12]],chk:[[700,.1],[900,.12]],coin:[[880,.08],[1320,.14]],win:[[523,.12],[659,.12],[784,.22]]}[k],t=AC.currentTime;
+T.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=k==='cap'?'square':'sine';o.frequency.value=n[0];g.gain.setValueAtTime(Math.max(.0002,.15*(SET.vol/100)),t);g.gain.exponentialRampToValueAtTime(.001,t+n[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+n[1]);t+=n[1]*.8})}catch(e){}}
+function say(t){try{if($('tts').checked){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=SET.vl||'vi-VN';u.rate=(+SET.vr||10)/10;speechSynthesis.speak(u)}}catch(e){}}
+function cmsg(t){$('cm').textContent='HLV lightningandlight: '+t;say(t)}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(cb,btn){
+if(!SR){alert('Trình duyệt chưa hỗ trợ nhận giọng nói (hãy dùng Chrome hoặc Edge).');return}
+var r=new SR(),old=btn.textContent;r.lang=SET.vl||'vi-VN';btn.textContent='🎙 Đang nghe...';
+r.onresult=function(e){cb(e.results[0][0].transcript)};
+r.onend=function(){btn.textContent=old};r.start()}
+function loadU(){
+if(me){var a=acc[me];coins=a.c;pass=a.p;SET=Object.assign({},DEF,a.set||{})}else{coins=ld('lc',200);pass=ld('pass',{});SET=Object.assign({},DEF,ld('set',{}))}
+if(isA())ITEMS.forEach(function(i){pass[i.id]=true});
+if(isA()||isD())pass.cheat=true;
+applySet();wal();admUI();shop();listGames();newGame();setUI();frUI();
+if(me&&(acc[me].rq||[]).length)nt('Bạn có '+acc[me].rq.length+' lời mời kết bạn mới')}
+function admUI(){
+var ok=isA()||isD();
+$('n5').style.display=ok?'':'none';$('aA').style.display=isA()?'':'none';
+$('ainfo').textContent=isA()?'Quản trị viên: xu vô hạn, mở mọi gamepass, bổ nhiệm phó QTV, tặng xu, tạo mã nạp VIP, xóa game và quảng cáo, dùng huấn luyện viên và xem tương lai miễn phí.':'Phó quản trị viên: ăn gian vô hạn, huấn luyện viên và xem tương lai miễn phí, xóa game và quảng cáo.';
+$('alist').textContent='Phó QTV hiện có: '+(deps.join(', ')||'(chưa có)')}
+
+function gm(){var e=$('ae').value.trim().toLowerCase();if(!EM.test(e)){alert('Nhập email @gmail.com hợp lệ.');return ''}return e}
+$('adep').onclick=function(){var e=gm();if(!e||e===ADMIN)return;if(deps.indexOf(e)<0)deps.push(e);sv('deps',deps);admUI();alert('Đã bổ nhiệm '+e+' làm phó quản trị viên.')};
+$('adel').onclick=function(){var e=gm();if(!e)return;deps=deps.filter(function(x){return x!==e});sv('deps',deps);admUI()};
+$('agive').onclick=function(){var e=gm();if(!e)return;if(!acc[e])acc[e]={c:200,p:{}};acc[e].c+=1000;sv('acc',acc);alert('Đã tặng 1000 xu cho '+e)};
+$('acode').onclick=function(){var c='VIP-'+Math.random().toString(36).slice(2,8).toUpperCase(),cs=ld('codes',[]);cs.push(c);sv('codes',cs);prompt('Mã nạp VIP (hãy sao chép):',c)};
+$('aad').onclick=function(){ads=[];sv('ads',ads);adInfo()};
+$('rb').onclick=function(){var c=$('rc').value.trim().toUpperCase(),cs=ld('codes',[]),k=cs.indexOf(c);if(k<0){alert('Mã không hợp lệ hoặc đã dùng.');return}cs.splice(k,1);sv('codes',cs);coins+=500;pass.vip=true;wal();snd('coin');shop();$('rc').value='';alert('Nạp thành công: +500 xu và thẻ VIP!')};
+$('sndt').onclick=function(){SET.snd=SET.snd?0:1;sSet();applySet()};
+$('mic').onclick=function(){listen(function(t){$('msg').value=t;$('send').click()},$('mic'))};
+/* ===== lightningandlight v5 ===== */
+var EM=/^[a-z0-9._+-]+@gmail\.com$/,LK=ld('lk',{n:0,t:0}),lastAuth=0,idleT=Date.now(),cloud=[],ST=ld('gst',{}),PF=ld('pf',{});
+var DEF={snd:ld('mute',false)?0:1,vol:70,sfxG:1,lvl:'3',coach:1,autoRun:1,board:'green',hlm:1,th:'dark',ac:'#81b64c',fs:'15',rm:0,tts:0,vl:'vi-VN',vr:10,temp:4,pfr:'all',prx:'all',hideE:0,nt:1,pin:'',lim:'0',cf:1};
+var SET=Object.assign({},DEF,ld('set',{}));
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function prof(){return me?(acc[me].pf=acc[me].pf||{}):PF}
+function profOf(e){return(acc[e]&&acc[e].pf)||{}}
+function sPf(){if(me)sv('acc',acc);else sv('pf',PF)}
+function sSet(){if(me){acc[me].set=SET;sv('acc',acc)}else sv('set',SET)}
+function dn(){return prof().name||(me?me.split('@')[0]:'Khách')}
+function gid(){return me||'guest'}
+function gs(id){var s=ST[id]||(ST[id]={pl:0,lk:[]});if(!s.lk)s.lk=[];return s}
+function nt(t){if(!+SET.nt)return;var d=$('toast');d.textContent=t;d.classList.add('on');clearTimeout(nt.t);nt.t=setTimeout(function(){d.classList.remove('on')},3500)}
+function fn(n){return(n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_')||'game')+'.html'}
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/html'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)}
+function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function go(n){var b=document.querySelector('#nav button[data-t="t'+n+'"]');if(b)b.click()}
+
+/* ---- hộp thoại hiện đại ---- */
+function dlg(title,F,ok,note,x){return new Promise(function(res){
+var m=$('dm');$('dt').textContent=title;$('dnote').textContent=note||'';
+var h='';F.forEach(function(f,i){h+='<label class="fl">'+f.l+(f.t==='area'?'<textarea id="di'+i+'" rows="4"></textarea>':'<input id="di'+i+'" type="'+(f.t||'text')+'" autocomplete="off">')+'</label>'});
+$('df').innerHTML=h;F.forEach(function(f,i){if(f.v)$('di'+i).value=f.v});
+$('dx').innerHTML='';if(x)x($('dx'));
+$('dok').textContent=ok||'Tiếp tục';m.classList.add('on');
+if(F.length)setTimeout(function(){$('di0').focus()},50);
+function done(v){m.classList.remove('on');$('dok').onclick=$('dno').onclick=m.onkeydown=null;res(v)}
+$('dok').onclick=function(){done(F.map(function(f,i){return $('di'+i).value}))};
+$('dno').onclick=function(){done(null)};
+m.onkeydown=function(e){if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA')$('dok').click();if(e.key==='Escape')done(null)}})}
+
+/* ---- bảo mật quản trị ---- */
+async function pbk(pw,salt){var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256))}
+function bioOK(){return !!(window.PublicKeyCredential&&navigator.credentials)}
+async function bioReg(email){var c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'lightningandlight'},user:{id:new TextEncoder().encode(email),name:email,displayName:email},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});return b64(c.rawId)}
+async function bioAuth(cid){await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(cid)}],userVerification:'required',timeout:60000}});return true}
+async function verifyAdmin(re){
+var a=acc[ADMIN]||(acc[ADMIN]={c:200,p:{}});
+if(Date.now()<LK.t){alert('Tài khoản bị khóa tạm thời. Thử lại sau '+Math.ceil((LK.t-Date.now())/60000)+' phút.');return false}
+if(!a.h){
+var v=await dlg('Thiết lập bảo mật quản trị',[{l:'Mật khẩu mới (tối thiểu 8 ký tự)',t:'password'},{l:'Nhập lại mật khẩu',t:'password'}],'Lưu mật khẩu','Mật khẩu được băm bằng PBKDF2 và chỉ lưu trên trình duyệt này.');
+if(!v)return false;
+if(v[0].length<8||v[0]!==v[1]){alert('Mật khẩu phải từ 8 ký tự và hai ô phải giống nhau.');return false}
+a.s=b64(crypto.getRandomValues(new Uint8Array(16)));a.h=await pbk(v[0],a.s);sv('acc',acc);
+if(bioOK()&&await dlg('Bật vân tay / khuôn mặt?',[],'Bật ngay','Dùng mở khóa sinh trắc học của thiết bị làm lớp bảo mật thứ hai.')){try{a.b=await bioReg(ADMIN);sv('acc',acc)}catch(e){alert('Không bật được sinh trắc học: '+e.message)}}
+lastAuth=Date.now();return true}
+var v2=await dlg(re?'Xác nhận lại quyền quản trị':'Đăng nhập quản trị viên',[{l:'Mật khẩu quản trị',t:'password'}],'Xác minh');
+if(!v2)return false;
+var ok=a.s?(await pbk(v2[0],a.s))===a.h:sh(v2[0])===a.h;
+if(!ok){LK.n++;if(LK.n>=5){LK.t=Date.now()+9e5;LK.n=0}sv('lk',LK);alert('Sai mật khẩu.');return false}
+if(!a.s){a.s=b64(crypto.getRandomValues(new Uint8Array(16)));a.h=await pbk(v2[0],a.s);sv('acc',acc)}
+if(a.b){try{await bioAuth(a.b)}catch(e){alert('Xác minh vân tay/khuôn mặt thất bại.');return false}}
+LK.n=0;sv('lk',LK);lastAuth=Date.now();return true}
+async function reauth(){return Date.now()-lastAuth<3e5||await verifyAdmin(true)}
+async function login(){
+if(me){wal();me='';sv('me','');loadU();return}
+var v=await dlg('Đăng nhập',[{l:'Email Gmail',t:'email'}],'Tiếp tục','Chọn tài khoản gần đây hoặc nhập email Gmail của bạn.',function(x){Object.keys(acc).slice(0,4).forEach(function(e){var b=el('button','b s',e);b.onclick=function(){$('di0').value=e;$('dok').click()};x.append(b)})});
+if(!v)return;
+var e=v[0].trim().toLowerCase();
+if(!EM.test(e)){alert('Hãy nhập địa chỉ @gmail.com hợp lệ.');return}
+if(!acc[e])acc[e]={c:200,p:{},j:Date.now()};
+if(e===ADMIN&&!await verifyAdmin(false))return;
+wal();me=e;sv('me',e===ADMIN?'':e);sv('acc',acc);loadU()}
+$('lg').onclick=login;
+$('pchip').onclick=function(){go(6)};
+['adep','adel','agive','acode','aad'].forEach(function(i){});
+document.addEventListener('click',function(){idleT=Date.now()});document.addEventListener('keydown',function(){idleT=Date.now()});
+setInterval(function(){if(isA()&&Date.now()-idleT>9e5){wal();me='';sv('me','');loadU();alert('Đã tự đăng xuất quản trị viên do không hoạt động 15 phút.')}},30000);
+
+/* ---- cài đặt kiểu Roblox ---- */
+var SCH=[
+['🎮 Trò chơi',[['lvl','s','Độ khó cờ vua mặc định',[['1','Dễ'],['2','Vừa'],['3','Khó'],['4','Siêu khó']]],['coach','t','Huấn luyện viên tự nhận xét nước đi'],['autoRun','t','Tự chạy game AI vừa tạo'],['board','s','Màu bàn cờ',[['green','Xanh lá'],['wood','Gỗ'],['gray','Xám'],['blue','Xanh dương']]],['hlm','t','Làm nổi bật nước đi cuối']]],
+['🔊 Âm thanh',[['snd','t','Bật âm thanh'],['vol','r','Âm lượng tổng',[0,100,5]],['sfxG','t','Chèn thư viện SFX vào game mới']]],
+['🎨 Giao diện',[['th','s','Chủ đề',[['dark','Tối'],['slate','Xanh đá'],['light','Sáng']]],['ac','s','Màu nhấn',[['#81b64c','Xanh lá'],['#4aa3ff','Xanh dương'],['#ff9f43','Cam'],['#b57bff','Tím'],['#ff6b81','Hồng']]],['fs','s','Cỡ chữ',[['14','Nhỏ'],['15','Vừa'],['17','Lớn'],['19','Rất lớn']]],['rm','t','Giảm hiệu ứng chuyển động']]],
+['🤖 AI & giọng nói',[['tts','t','AI đọc to câu trả lời'],['vl','s','Ngôn ngữ giọng nói',[['vi-VN','Tiếng Việt'],['en-US','English']]],['vr','r','Tốc độ đọc',[5,15,1]],['temp','r','Độ sáng tạo của AI',[0,10,1]]]],
+['🔒 Quyền riêng tư',[['pfr','s','Ai được gửi lời mời kết bạn',[['all','Mọi người'],['none','Không ai']]],['prx','s','Ai được chuyển coin cho tôi',[['all','Mọi người'],['friends','Chỉ bạn bè'],['none','Không ai']]],['hideE','t','Ẩn email với người khác']]],
+['🔔 Thông báo',[['nt','t','Hiện thông báo (lời mời, nhận coin)']]],
+['👨‍👩‍👧 Phụ huynh',[['pin','b','Đặt / đổi mã PIN','pin'],['lim','s','Giới hạn chi tiêu mỗi ngày',[['0','Không giới hạn'],['100','100 xu'],['500','500 xu'],['1000','1000 xu']]],['cf','t','Xác nhận trước khi chuyển coin']]],
+['💾 Dữ liệu & Offline',[['dl','b','Tải toàn bộ nền tảng về máy (chơi offline)','offline'],['bk','b','Sao lưu dữ liệu','backup'],['rs','b','Khôi phục từ tệp sao lưu','restore'],['cl','b','Xóa toàn bộ dữ liệu','clear']]],
+['📲 Ứng dụng & Hệ thống',[['ins','b','Cài ứng dụng vào thiết bị','install'],['apk','b','Hướng dẫn tạo APK / ứng dụng máy tính','apk'],['upd','b','Kiểm tra cập nhật','update'],['shr','b','Chia sẻ / sao chép link ứng dụng','share'],['sto','b','Xem dung lượng lưu trữ','storage'],['per','b','Yêu cầu giữ dữ liệu lâu dài','persist']]],
+['ℹ Giới thiệu',[['tk','b','Mở TikTok @phatroblox23082013','tiktok']]]];
+var ACT={
+pin:async function(){
+if(SET.pin&&!await askPin()){alert('Sai PIN.');return}
+var v=await dlg('Đặt mã PIN phụ huynh',[{l:'PIN mới (4 chữ số)',t:'password'}],'Lưu');
+if(!v)return;if(!/^\d{4}$/.test(v[0])){alert('PIN gồm đúng 4 chữ số.');return}
+SET.pin=sh(v[0]);sSet();nt('Đã đặt PIN phụ huynh.')},
+offline:async function(){
+var t;try{var r=await fetch(location.href);if(!r.ok)throw 0;t=await r.text()}catch(e){t='<!DOCTYPE html>\n'+document.documentElement.outerHTML}
+var seed=JSON.stringify(JSON.stringify({games:games})).replace(/</g,'\\u003c');
+t=t.replace('</head>',function(){return '<script>window.__SEED='+seed+';<\/script></head>'});
+dl('lightningandlight-offline.html',t);nt('Đã tải bản offline. Mở tệp này bằng trình duyệt, không cần mạng.')},
+backup:function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o[k]=localStorage.getItem(k)}dl('lightningandlight-backup.json',JSON.stringify(o),'application/json')},
+restore:function(){$('rf').click()},
+clear:function(){if(confirm('Xóa toàn bộ dữ liệu? Không thể hoàn tác.')){localStorage.clear();location.reload()}},
+tiktok:function(){window.open('https://www.tiktok.com/@phatroblox23082013','_blank','noopener')},
+install:async function(){
+if(DIP){DIP.prompt();await DIP.userChoice;DIP=null;return}
+await dlg('Cài ứng dụng vào thiết bị',[],'Đã hiểu','Android (Chrome): menu ⋮ → "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".\niPhone/iPad (Safari): nút Chia sẻ → "Thêm vào Màn hình chính".\nWindows/Mac/Linux (Chrome, Edge): biểu tượng cài đặt ở thanh địa chỉ.\nCần mở trang bằng HTTPS (GitHub Pages) và để các tệp manifest.webmanifest, sw.js, icon-192.png, icon-512.png cạnh index.html.')},
+apk:function(){return dlg('Tạo APK và ứng dụng máy tính',[],'Đã hiểu','Cách 1 (dễ nhất): vào pwabuilder.com, dán link GitHub Pages của bạn, chọn Package for Android rồi tải APK.\nCách 2 (tự động): đưa toàn bộ gói lên GitHub, vào tab Actions, chạy "Build APK", tải tệp lightningandlight-apk ở phần Artifacts.\nMáy tính: cài PWA từ Chrome hoặc Edge. iPhone: Thêm vào Màn hình chính (tệp IPA cần tài khoản Apple Developer).\nTrong APK, nút Tải về có thể không lưu được tệp; dùng Chia sẻ để gửi game.')},
+update:async function(){
+try{var r=await fetch(location.pathname,{cache:'no-store'}),t=await r.text(),m=t.match(/APPV='([\d.]+)'/);
+nt(m&&m[1]!==APPV?'Có bản mới '+m[1]+' (bạn đang dùng '+APPV+'). Tải lại trang để cập nhật.':'Bạn đang dùng bản mới nhất ('+APPV+').');
+if('serviceWorker' in navigator){var g=await navigator.serviceWorker.getRegistration();if(g)g.update()}}
+catch(e){nt('Không kiểm tra được (đang offline?). Phiên bản hiện tại '+APPV)}},
+share:async function(){var u=location.href.split('#')[0];
+try{if(navigator.share){await navigator.share({title:'lightningandlight',text:'Chơi cờ vua và game cùng mình!',url:u});return}}catch(e){}
+try{await navigator.clipboard.writeText(u);nt('Đã sao chép link ứng dụng.')}catch(e){prompt('Link ứng dụng:',u)}},
+storage:async function(){var s=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null,n=0;
+for(var i=0;i<localStorage.length;i++)n+=(localStorage.getItem(localStorage.key(i))||'').length;
+nt('Dữ liệu game và tài khoản: '+(n/1024).toFixed(0)+' KB'+(s?' · đã dùng '+(s.usage/1048576).toFixed(1)+' / '+(s.quota/1048576).toFixed(0)+' MB':'')+' · bản '+APPV)},
+persist:async function(){var ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;nt(ok?'Trình duyệt sẽ giữ dữ liệu lâu dài.':'Trình duyệt chưa cho phép giữ dữ liệu lâu dài.')}};
+async function askPin(){var v=await dlg('Nhập mã PIN phụ huynh',[{l:'PIN 4 chữ số',t:'password'}],'Xác nhận');return !!v&&sh(v[0])===SET.pin}
+$('rf').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;try{var o=JSON.parse(await f.text());Object.keys(o).forEach(function(k){localStorage.setItem(k,String(o[k]))});location.reload()}catch(e){alert('Tệp sao lưu không hợp lệ.')}};
+var curS=0;
+function setUI(){
+var m=$('sm'),c=$('sc');m.innerHTML='';c.innerHTML='';
+SCH.forEach(function(s,i){var b=el('button','b s'+(i===curS?' on':''),s[0]);b.onclick=function(){curS=i;setUI()};m.append(b)});
+SCH[curS][1].forEach(function(it){
+var k=it[0],ty=it[1],r=el('div','si',null),x;
+r.textContent='';r.append(el('span','',it[2]));
+if(ty==='t'){x=el('input');x.type='checkbox';x.checked=!!+SET[k];x.onchange=function(){SET[k]=x.checked?1:0;sSet();applySet()}}
+else if(ty==='s'){x=el('select');it[3].forEach(function(o){var p=el('option','',o[1]);p.value=o[0];x.append(p)});x.value=String(SET[k]);
+x.onchange=async function(){if(k==='lim'&&SET.pin&&!await askPin()){x.value=String(SET[k]);return}SET[k]=x.value;sSet();applySet()}}
+else if(ty==='r'){x=el('input');x.type='range';x.min=it[3][0];x.max=it[3][1];x.step=it[3][2];x.value=SET[k];x.onchange=function(){SET[k]=+x.value;sSet();applySet()}}
+else{x=el('button','b s','Mở');x.onclick=function(){ACT[it[3]]()}}
+r.append(x);c.append(r)})}
+function applySet(){
+mute=!+SET.snd;$('tts').checked=!!+SET.tts;coachOn=!!+SET.coach;
+$('ctog').textContent='Huấn luyện viên: '+(coachOn?'bật':'tắt');
+$('lvl').value=SET.lvl;$('sndt').textContent='🔊 Âm thanh: '+(mute?'tắt':'bật');
+var d=document.body;d.dataset.bd=pass.royal?'x':SET.board;d.dataset.th=SET.th;
+d.classList.toggle('rm',!!+SET.rm);d.classList.toggle('nohl',!+SET.hlm);
+document.documentElement.style.setProperty('--gr',SET.ac);d.style.fontSize=SET.fs+'px';
+$('sfxOn').checked=!!+SET.sfxG}
+$('tts').onchange=function(){SET.tts=this.checked?1:0;sSet()};
+
+/* ---- hồ sơ ---- */
+var AVS=['🙂','😎','🦊','🐼','🚀','⚡','👑','🎮'];
+function pfUI(){
+var p=prof();$('avs').innerHTML='';
+AVS.forEach(function(a){var b=el('button','b s av'+((p.av||'🙂')===a?' on':''),a);b.onclick=function(){p.av=a;sPf();pfUI();wal()};$('avs').append(b)});
+$('pn').value=p.name||'';$('pb').value=p.bio||'';
+var my=games.filter(function(g){return g.by===gid()}),pl=0,lk=0;
+my.forEach(function(g){pl+=gs(g.id).pl;lk+=gs(g.id).lk.length});
+$('pstat').textContent=(me||'Khách (chưa đăng nhập)')+' · '+(isA()?'Quản trị viên':isD()?'Phó QTV':'Người chơi')+' · Game đã đăng: '+my.length+' · Lượt chơi: '+pl+' · Lượt thích: '+lk;
+$('secCard').style.display=isA()?'':'none';
+$('bioS').textContent='Vân tay/khuôn mặt: '+((acc[ADMIN]&&acc[ADMIN].b)?'đang bật':'đang tắt');
+setUI()}
+$('psave').onclick=function(){var p=prof();p.name=$('pn').value.trim().slice(0,24);p.bio=$('pb').value.trim().slice(0,120);sPf();wal();nt('Đã lưu hồ sơ.')};
+$('bioOn').onclick=async function(){if(!isA()||!await reauth())return;if(!bioOK()){alert('Thiết bị hoặc trình duyệt này không hỗ trợ sinh trắc học (cần HTTPS).');return}try{acc[ADMIN].b=await bioReg(ADMIN);sv('acc',acc);pfUI();nt('Đã bật vân tay/khuôn mặt.')}catch(e){alert('Không bật được: '+e.message)}};
+$('bioOff').onclick=async function(){if(!isA()||!await reauth())return;delete acc[ADMIN].b;sv('acc',acc);pfUI()};
+$('pwch').onclick=async function(){if(!isA()||!await reauth())return;var v=await dlg('Đổi mật khẩu quản trị',[{l:'Mật khẩu mới (≥ 8 ký tự)',t:'password'},{l:'Nhập lại',t:'password'}],'Đổi mật khẩu');if(!v)return;if(v[0].length<8||v[0]!==v[1]){alert('Mật khẩu không hợp lệ hoặc hai ô không khớp.');return}var a=acc[ADMIN];a.s=b64(crypto.getRandomValues(new Uint8Array(16)));a.h=await pbk(v[0],a.s);sv('acc',acc);nt('Đã đổi mật khẩu.')};
+
+/* ---- game mẫu + âm thanh game ---- */
+var SNAKE=`<body style="margin:0;background:#1a1917;color:#e8e6e1;font:16px sans-serif;text-align:center"><canvas id="c" width="400" height="400" style="background:#24221f;margin-top:8px;max-width:96vw;touch-action:none"></canvas><div id="s">Điểm: 0 · phím mũi tên hoặc vuốt</div><script>var c=document.getElementById('c').getContext('2d'),S=[{x:10,y:10}],d={x:1,y:0},f={x:5,y:5},sc=0,T,tx,ty;function r(){f={x:Math.random()*20|0,y:Math.random()*20|0}}function say(t){document.getElementById('s').textContent=t}function step(){var h={x:S[0].x+d.x,y:S[0].y+d.y};if(h.x<0||h.y<0||h.x>19||h.y>19||S.some(function(p){return p.x==h.x&&p.y==h.y})){clearInterval(T);if(window.SFX)SFX.play('lose');say('Thua! Điểm: '+sc+' · bấm vào khung để chơi lại');document.getElementById('c').onclick=function(){location.reload()};return}S.unshift(h);if(h.x==f.x&&h.y==f.y){sc++;if(window.SFX)SFX.play('coin');r();say('Điểm: '+sc)}else S.pop();c.clearRect(0,0,400,400);c.fillStyle='#e74c3c';c.fillRect(f.x*20,f.y*20,18,18);c.fillStyle='#81b64c';S.forEach(function(p){c.fillRect(p.x*20,p.y*20,18,18)})}function go(x,y){if(!(x==-d.x&&y==-d.y))d={x:x,y:y}}onkeydown=function(e){var m={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[e.keyCode];if(m){go(m[0],m[1]);e.preventDefault()}};ontouchstart=function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY};ontouchend=function(e){var a=e.changedTouches[0].clientX-tx,b=e.changedTouches[0].clientY-ty;if(Math.abs(a)>Math.abs(b))go(a>0?1:-1,0);else go(0,b>0?1:-1)};T=setInterval(step,110)<\/script></body>`;
+var CLICK=`<body style="margin:0;background:#1a1917;color:#e8e6e1;font:16px sans-serif;text-align:center"><p id="i">Bấm vào vòng tròn xanh!</p><div id="a" style="position:relative;width:min(92vw,420px);height:360px;margin:auto;background:#24221f;border-radius:8px;overflow:hidden"><div id="t" onclick="hit()" style="position:absolute;width:48px;height:48px;border-radius:50%;background:#81b64c;cursor:pointer"></div></div><script>var sc=0,tm=20,t=document.getElementById('t'),a=document.getElementById('a'),i=document.getElementById('i');function mv(){t.style.left=Math.random()*(a.clientWidth-48)+'px';t.style.top=Math.random()*(a.clientHeight-48)+'px'}function hit(){if(tm>0){sc++;if(window.SFX)SFX.play('click');mv();up()}}function up(){i.textContent='Điểm: '+sc+' · Thời gian: '+tm}mv();up();var T=setInterval(function(){tm--;up();if(tm<=0){clearInterval(T);if(window.SFX)SFX.play('win');i.textContent='Hết giờ! Điểm: '+sc}},1000)<\/script></body>`;
+var SFXJS=`<script>window.SFX={c:null,play:function(n){try{var a=this.c=this.c||new (window.AudioContext||window.webkitAudioContext)(),P={coin:[[880,.07,'sine'],[1320,.12,'sine']],jump:[[300,.08,'square'],[600,.1,'square']],hit:[[150,.12,'sawtooth']],shoot:[[900,.05,'square'],[300,.1,'square']],win:[[523,.1,'sine'],[659,.1,'sine'],[784,.2,'sine']],lose:[[300,.15,'sawtooth'],[200,.2,'sawtooth'],[120,.3,'sawtooth']],click:[[500,.04,'triangle']],power:[[400,.06,'triangle'],[600,.06,'triangle'],[900,.1,'triangle']]}[n]||[],t=a.currentTime;P.forEach(function(x){var o=a.createOscillator(),g=a.createGain();o.type=x[2];o.frequency.value=x[0];g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+x[1]);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+x[1]);t+=x[1]*.8})}catch(e){}}};<\/script>`;
+function withSfx(h,f){if(!f&&!$('sfxOn').checked)return h;if(/window\.SFX=/.test(h))return h;return /<body[^>]*>/i.test(h)?h.replace(/<body[^>]*>/i,function(m){return m+SFXJS}):SFXJS+h}
+function previewSfx(n){if(!window.SFX)Function(SFXJS.slice(8,-9))();SFX.play(n)}
+var SR2=[[/score|điểm|ăn|eat|coin|xu\b/i,'coin','khi ghi điểm hoặc ăn mồi'],[/jump|nhảy|gravity|trọng lực/i,'jump','khi nhảy'],[/shoot|bắn|bullet|đạn/i,'shoot','khi bắn'],[/collide|va chạm|hit|damage|máu|health/i,'hit','khi va chạm hoặc mất máu'],[/game.?over|thua|lose|chết|dead/i,'lose','khi thua'],[/win|thắng|level|màn/i,'win','khi thắng hoặc qua màn'],[/click|button|nút|bấm/i,'click','khi bấm nút'],[/power|bonus|item|vật phẩm/i,'power','khi nhặt vật phẩm']];
+$('sfxSug').onclick=function(){
+var src=lastCode||hist.map(function(m){return m.content}).join(' ')||$('gname').value,b=$('sfxBox');b.innerHTML='';
+var L=SR2.filter(function(r){return r[0].test(src)});if(!L.length)L=[SR2[6],SR2[5],SR2[4]];
+b.append(el('div','','Gợi ý âm thanh cho game (gọi bằng SFX.play("tên")):'));
+L.forEach(function(r){var d=el('div','row');d.append(el('span','','• '+r[1]+' — '+r[2]));var p=el('button','b s','▶ Nghe thử');p.onclick=function(){previewSfx(r[1])};d.append(p);b.append(d)})};
+$('sfxAI').onclick=function(){if(!lastCode){alert('Hãy nhờ AI tạo game trước.');return}$('msg').value='Hãy thêm âm thanh cho game này bằng SFX.play("coin"|"jump"|"shoot"|"hit"|"lose"|"win"|"click"|"power") vào đúng chỗ (thư viện SFX đã có sẵn, không cần viết lại). Trả về toàn bộ mã game. Mã hiện tại:\n'+lastCode;$('send').click()};
+$('run').onclick=function(){if(lastCode)$('pv').srcdoc=withSfx(lastCode);else alert('Chưa có game để chạy.')};
+
+/* ---- nền tảng game ---- */
+var ICON={'Hành động':'⚔️','Giải đố':'🧩','Chiến thuật':'♟️','Khác':'🎮'};
+var SYSG=[{id:'chess',name:'Cờ Vua 8x8',cat:'Chiến thuật',bn:'Hệ thống',sys:1,at:1},{id:'s1',name:'Rắn săn mồi',cat:'Hành động',bn:'Hệ thống',sys:1,at:2,html:SNAKE},{id:'s2',name:'Bắt mục tiêu',cat:'Hành động',bn:'Hệ thống',sys:1,at:3,html:CLICK}];
+function allG(){return SYSG.concat(cloud,games)}
+function card(g){
+var c=el('div','gc'),th=el('div','th',ICON[g.cat]||'🎮'),h=hue(g.name),s=gs(g.id),u=gid();
+th.style.background='linear-gradient(135deg,hsl('+h+',55%,38%),hsl('+((h+50)%360)+',60%,22%))';
+c.append(th,el('b','',g.name),el('div','hint','👤 '+(g.bn||'Ẩn danh')+' · '+(g.cat||'Khác')),el('div','hint','▶ '+s.pl+' lượt chơi · ❤ '+s.lk.length));
+var r=el('div','row');c.append(r);
+function bt(t,cl,f){var b=el('button','b '+cl,t);b.onclick=f;r.append(b)}
+bt('Chơi','',function(){playG(g.id)});
+bt(s.lk.indexOf(u)>=0?'💔':'❤','s',function(){var i=s.lk.indexOf(u);if(i>=0)s.lk.splice(i,1);else s.lk.push(u);sv('gst',ST);listGames()});
+if(g.html)bt('Tải về','s',function(){dl(fn(g.name),withSfx(g.html,1));nt('Đã tải game về máy, chơi được cả khi không có mạng.')});
+if(g.html&&!g.sys)bt('Chia sẻ','s',function(){var code=btoa(unescape(encodeURIComponent(JSON.stringify({n:g.name,c:g.cat,h:g.html,b:g.bn}))));try{navigator.clipboard.writeText(code);alert('Đã sao chép mã game! Gửi cho bạn bè để họ chọn "Nhập mã game".')}catch(e){prompt('Sao chép mã game:',code)}});
+if(!g.sys&&g.by!==u)bt('Ủng hộ 50 xu','s',function(){if(!spend(50))return;if(g.by&&acc[g.by]&&g.by!==me){acc[g.by].c+=50;sv('acc',acc)}snd('coin');nt('Cảm ơn bạn đã ủng hộ '+(g.bn||'tác giả')+'!')});
+if(games.indexOf(g)>=0&&(g.by===u||isA()||isD()))bt('Xóa','r',function(){if(confirm('Xóa game này?')){games.splice(games.indexOf(g),1);sv('games',games);listGames()}});
+return c}
+function listGames(){
+var q=$('gq').value.toLowerCase(),so=$('gs').value,ct=$('gc').value;
+var L=allG().filter(function(g){return(!ct||g.cat===ct)&&(!q||(g.name+' '+(g.bn||'')).toLowerCase().indexOf(q)>=0)});
+function sc(g){var s=gs(g.id);return so==='nw'?(g.at||0):so==='pl'?s.pl:so==='lk'?s.lk.length:(g.sys?1e9:0)+s.pl+s.lk.length*5}
+L.sort(function(a,b){return sc(b)-sc(a)});
+var box=$('glist');box.innerHTML='';
+if(!L.length)box.append(el('p','hint','Không tìm thấy game phù hợp.'));
+L.forEach(function(g){box.append(card(g))})}
+function playG(id){
+var g=allG().filter(function(x){return x.id===id})[0];if(!g)return;
+gs(id).pl++;sv('gst',ST);
+if(id==='chess'){$('playCard').style.display='none';$('chessCard').style.display='block';$('chessCard').scrollIntoView()}
+else{$('playTitle').textContent=g.name+' · '+(g.bn||'Ẩn danh');$('playFrame').srcdoc=withSfx(g.html,1);$('playCard').style.display='block';$('playCard').scrollIntoView()}
+listGames()}
+function pub(n,c,h,by,bn){
+if(h.length>900000){alert('Game quá lớn (tối đa khoảng 900KB).');return false}
+games.push({id:'g'+Date.now()+Math.random().toString(36).slice(2,5),name:n,cat:ICON[c]?c:'Khác',html:h,by:by||gid(),bn:bn||dn(),at:Date.now()});
+try{localStorage.setItem('games',JSON.stringify(games))}catch(e){games.pop();alert('Bộ nhớ trình duyệt đã đầy, hãy xóa bớt game.');return false}
+listGames();return true}
+['gq','gs','gc'].forEach(function(i){$(i).oninput=listGames});
+$('hs').oninput=function(){$('gq').value=this.value;go(2);listGames()};
+$('gup').onclick=function(){$('gf').click()};
+$('gf').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;
+var h=await f.text(),v=await dlg('Đăng game lên nền tảng',[{l:'Tên game',v:f.name.replace(/\.html?$/i,'')}],'Đăng game','Game chạy trong khung an toàn (sandbox).');
+if(v&&v[0].trim()&&pub(v[0].trim().slice(0,60),'Khác',h))nt('Đã đăng game!')};
+$('gimp').onclick=async function(){
+var v=await dlg('Nhập mã game',[{l:'Dán mã game',t:'area'}],'Nhập');if(!v)return;
+try{var o=JSON.parse(decodeURIComponent(escape(atob(v[0].trim()))));if(!o.n||!o.h)throw 0;if(pub(String(o.n).slice(0,60),o.c,String(o.h),'import',String(o.b||'Ẩn danh').slice(0,24)))nt('Đã nhập game "'+o.n+'"!')}catch(e){alert('Mã game không hợp lệ.')}};
+$('aexp').onclick=function(){dl('games.json',JSON.stringify(games.map(function(g){return{id:g.id,name:g.name,cat:g.cat,html:g.html,bn:g.bn,at:g.at}}),null,1),'application/json');nt('Đặt games.json cạnh index.html trên GitHub để mọi người cùng thấy.')};
+fetch('games.json').then(function(r){return r.ok?r.json():[]}).then(function(a){cloud=(Array.isArray(a)?a:[]).filter(function(g){return g&&g.id&&g.name&&g.html}).map(function(g){g.sys=0;return g});listGames()}).catch(function(){});
+
+/* ---- lightningandlight AI Core v2.0 ---- */
+var AI_CONFIG={timeoutMs:60000,maxHistory:18,maxMessageChars:24000,maxHistoryChars:72000};
+var AI_BUSY=false,AI_ABORT=null;
+var SYS2=`
+Bạn là lightningandlight AI, trợ lý chính của nền tảng lightningandlight.
+NGUYÊN TẮC:
+- Trả lời bằng tiếng Việt tự nhiên, đúng trọng tâm; nếu thiếu dữ kiện quan trọng thì hỏi đúng một câu.
+- Không bịa rằng đã chạy, kiểm tra, lưu, đăng hoặc thay đổi thứ gì nếu ứng dụng chưa xác nhận.
+- Không tiết lộ hướng suy luận nội bộ; chỉ đưa kết luận và giải thích ngắn gọn có thể kiểm chứng.
+- Khi viết code, đưa bản hoàn chỉnh có thể dùng, nêu rõ vị trí đặt và cách chạy. Không tự ý đổi công nghệ hoặc phá chức năng hiện có.
+- Khi tạo game cho nền tảng này, ưu tiên một tệp HTML hoàn chỉnh, HTML/CSS/JS thuần, không phụ thuộc CDN; hỗ trợ bàn phím và cảm ứng, có mục tiêu/điểm số, nút chơi lại và trạng thái thắng/thua.
+- Nếu dùng âm thanh tích hợp, chỉ gọi SFX.play với một trong các tên: coin, jump, shoot, hit, lose, win, click, power.
+- Mã game phải nằm trong đúng một khối ${String.fromCharCode(96).repeat(3)}html ... ${String.fromCharCode(96).repeat(3)} để ứng dụng có thể nhận diện. Không đặt giải thích bên trong khối code.
+- Với câu hỏi về cờ vua, hãy căn cứ trạng thái ván cờ được cung cấp; nếu không có đủ dữ liệu thì nói rõ.
+- Không yêu cầu người dùng gửi API key trong chat. Không đưa bí mật hoặc thông tin nhạy cảm vào mã nguồn phía trình duyệt.
 `;
+function ctx(){
+ var tab=document.querySelector('#nav button.on');
+ var page=tab?tab.textContent.trim():'không xác định';
+ var recent=Array.isArray(mh)?mh.slice(-24).join(' '):'';
+ var opening='';try{opening=bm()[0]?bm()[0].n:''}catch(e){}
+ var gamesBrief=Array.isArray(games)?games.slice(-8).map(function(g){return g.name}).filter(Boolean).join(', '):'';
+ return '\n[NGỮ CẢNH ỨNG DỤNG]\nTên hiển thị: '+String(dn()).slice(0,40)+
+ '\nTab đang mở: '+page+
+ '\nSố game đã đăng trên thiết bị: '+(games.length||0)+
+ '\nTên game gần đây: '+(gamesBrief||'chưa có')+
+ '\nCờ vua: '+(over?'ván đã kết thúc':'ván đang diễn ra')+', lượt '+(turn==='w'?'Trắng':'Đen')+
+ ', số nước: '+(mh.length||0)+', khai cuộc: '+(opening||'chưa xác định')+
+ '\nCác nước gần đây (UCI): '+(recent||'chưa có')+
+ '\nGame hiện có trong khung chạy thử: '+(lastCode?'có':'chưa có')+'.';
+}
+function trimAIHistory(){
+ var out=[],total=0;
+ for(var i=hist.length-1;i>=0&&out.length<AI_CONFIG.maxHistory;i--){
+  var m=hist[i];if(!m||!(m.role==='user'||m.role==='assistant')||typeof m.content!=='string')continue;
+  var c=m.content.slice(-AI_CONFIG.maxMessageChars),cost=c.length;
+  if(total+cost>AI_CONFIG.maxHistoryChars){if(!out.length)c=c.slice(-AI_CONFIG.maxHistoryChars);else break;cost=c.length}
+  out.unshift({role:m.role,content:c});total+=cost;
+ }
+ hist=out;
+}
+function offlineAI(q){
+ var t=String(q||'').toLowerCase();
+ if(/rắn|săn mồi|snake/.test(t))return 'Mình có thể tạo game Rắn săn mồi. Hiện bạn chưa kết nối mô hình AI nên đây là phản hồi offline; hãy nhập API key trong ô kết nối để tạo mã tùy chỉnh.';
+ if(/bắt mục tiêu|click|bấm|tốc độ/.test(t))return 'Mình nhận diện yêu cầu game Bắt mục tiêu. Để tạo và nạp mã game theo yêu cầu, hãy kết nối mô hình AI.';
+ if(/khai cuộc|nhập thành|chiếu|cờ vua|thế cờ|mẹo/.test(t))return 'Một số nguyên tắc cờ vua: kiểm soát trung tâm, phát triển mã và tượng, đưa vua vào vị trí an toàn, và kiểm tra các nước chiếu/ăn quân trước khi đi. Trạng thái ván hiện tại được ứng dụng cung cấp khi AI trực tuyến.';
+ if(/xu|kiếm|vip|nạp|coin/.test(t))return 'Bạn có thể xem các mục Cửa Hàng & Nạp và Quảng Cáo để biết những tính năng xu hiện có. Hãy kiểm tra điều kiện hiển thị trong ứng dụng trước khi thực hiện giao dịch.';
+ if(/đăng|chia sẻ|nền tảng|tải/.test(t))return 'Bạn có thể kiểm tra game trong khung Chạy thử, nhập tên và chọn Đăng Game. Lưu ý dữ liệu hiện tại được lưu theo cơ chế mà ứng dụng đang triển khai trên thiết bị.';
+ if(/chào|hello|^hi\b/.test(t))return 'Xin chào! Mình là lightningandlight AI. Mình có thể hỗ trợ lập trình, tạo game và giải đáp về các tính năng trong nền tảng.';
+ if(/bạn là ai|tên bạn/.test(t))return 'Mình là lightningandlight AI, trợ lý của nền tảng lightningandlight.';
+ return 'Mình đang ở chế độ offline nên chưa thể xử lý yêu cầu tự do hoặc tạo mã tùy chỉnh. Hãy kết nối API tương thích Chat Completions để bật AI đầy đủ.';
+}
+function runCmd(t,f){
+ t=t.toLowerCase();if(!f&&t.length>30)return '';
+ var m=t.match(/mở (?:tab )?(chat|kho game|khám phá|cờ vua|cửa hàng|nạp|quảng cáo|quản trị|hồ sơ|cài đặt|bạn bè)/);
+ if(m){go({'chat':1,'kho game':2,'khám phá':2,'cờ vua':2,'cửa hàng':3,'nạp':3,'quảng cáo':4,'bạn bè':7,'hồ sơ':6,'cài đặt':6,'quản trị':5}[m[1]]);return 'Đã mở '+m[1]+'.'}
+ var C=[[/ván mới|chơi lại/,'newg'],[/gợi ý|huấn luyện/,'bh'],[/tương lai/,'bp'],[/xoay/,'flip'],[/đi lại/,'undo']];
+ for(var i=0;i<C.length;i++)if(C[i][0].test(t)){go(2);$(C[i][1]).click();return 'OK'}
+ return '';
+}
+function extractAIText(j){
+ var c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+ if(typeof c==='string')return c.trim();
+ if(Array.isArray(c))return c.map(function(x){return typeof x==='string'?x:(x&&typeof x.text==='string'?x.text:'')}).join('\n').trim();
+ if(j&&typeof j.output_text==='string')return j.output_text.trim();
+ throw new Error('Máy chủ trả về dữ liệu không đúng định dạng Chat Completions.');
+}
+async function callAI(ep,key){
+ if(!/^https:\/\//i.test(ep))throw new Error('Endpoint phải bắt đầu bằng https:// để bảo vệ kết nối.');
+ if(!key)throw new Error('Bạn chưa nhập API key.');
+ if(!String($('model').value||'').trim())throw new Error('Hãy nhập tên model.');
+ AI_ABORT=new AbortController();
+ var timer=setTimeout(function(){AI_ABORT&&AI_ABORT.abort()},AI_CONFIG.timeoutMs);
+ try{
+  var messages=[{role:'system',content:SYS+SYS2+ctx()}].concat(hist);
+  var r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:$('model').value.trim(),temperature:Math.max(0,Math.min(1,(+SET.temp||5)/10)),messages:messages}),signal:AI_ABORT.signal});
+  var j=await r.json().catch(function(){return {}});
+  if(!r.ok){var em=j&&j.error&&(j.error.message||j.error);throw new Error(typeof em==='string'?em:'HTTP '+r.status+(r.status===401?' — API key không hợp lệ.':r.status===404?' — kiểm tra endpoint hoặc model.':''));}
+  return extractAIText(j);
+ }catch(e){if(e.name==='AbortError')throw new Error('Hết thời gian chờ 60 giây.');throw e}
+ finally{clearTimeout(timer);AI_ABORT=null}
+}
+function extractGameCode(answer){
+ var m=String(answer||'').match(/```(?:html|htm)?\s*([\s\S]*?)```/i);
+ if(m&&/<(?:!doctype|html|head|body|canvas|script|style)/i.test(m[1]))return m[1].trim();
+ if(/<!doctype\s+html|<html[\s>]/i.test(answer||''))return String(answer).trim();
+ return '';
+}
+$('send').onclick=async function(){
+ if(AI_BUSY)return;
+ var t=$('msg').value.trim();if(!t)return;
+ $('msg').value='';addMsg(t,'u');
+ var rc=runCmd(t);if(rc){rc=rc==='OK'?'Đã thực hiện lệnh ở tab Cờ Vua.':rc;addMsg('lightningandlight: '+rc,'a');say(rc);return}
+ var key=$('key').value.trim(),ep=$('ep').value.trim(),note='',a='';
+ hist.push({role:'user',content:t});trimAIHistory();
+ var w=addMsg('lightningandlight đang suy nghĩ...','a');AI_BUSY=true;$('send').disabled=true;
+ try{
+  if(key&&ep){a=await callAI(ep,key);if(!a)throw new Error('AI trả về nội dung trống.');}
+  else{note='ℹ Chưa kết nối mô hình AI. Phản hồi offline.\n';a=offlineAI(t)}
+ }catch(e){note='⚠ '+e.message+'\n';a=offlineAI(t)}
+ hist.push({role:'assistant',content:a});trimAIHistory();
+ var code=extractGameCode(a);
+ if(code){lastCode=code;if(+SET.autoRun){$('pv').srcdoc=withSfx(code);}}
+ var shown=a.replace(/```[\s\S]*?```/g,code?'[Mã HTML đã được nhận diện và nạp vào khung Chạy thử]':'[Đã ẩn khối mã trong phần chat]');
+ w.textContent=note+'lightningandlight: '+shown;$('log').scrollTop=1e9;say(shown);
+ AI_BUSY=false;$('send').disabled=false;
+};
+$('ping').onclick=async function(){
+ if(AI_BUSY)return;
+ var key=$('key').value.trim(),ep=$('ep').value.trim();
+ if(!key||!ep){addMsg('Nhập API key và endpoint trước.','a');return}
+ var old=$('ping').textContent;$('ping').disabled=true;$('ping').textContent='Đang kiểm tra...';
+ try{var out=await callAI(ep,key);addMsg(out?'Kết nối API thành công ✅':'Máy chủ phản hồi nhưng không có nội dung.','a')}
+ catch(e){addMsg('Kiểm tra thất bại: '+e.message,'a')}
+ finally{$('ping').disabled=false;$('ping').textContent=old}
+};
+/* ---- nạp tiền hiện đại ---- */
+var PACKS=[{v:20000,c:200,t:'Gói Khởi Đầu'},{v:50000,c:560,t:'Gói Phổ Biến',h:'+12%'},{v:100000,c:1200,t:'Gói Cao Thủ',h:'+20%'},{v:200000,c:2600,t:'Gói Huyền Thoại',h:'+30%',vip:1}];
+function pk(){
+var b=$('pks');b.innerHTML='';
+PACKS.forEach(function(p){
+var d=el('div','pk');
+d.append(el('b','',p.t),el('div','',p.c.toLocaleString('vi-VN')+' xu'),el('div','price',p.v.toLocaleString('vi-VN')+'đ'));
+if(p.h)d.append(el('div','hint','Tặng thêm '+p.h));
+if(p.vip)d.append(el('div','hint','Kèm thẻ VIP ×2'));
+d.onclick=function(){document.querySelectorAll('.pk').forEach(function(x){x.classList.remove('on')});d.classList.add('on');
+$('payBox').style.display='block';$('payT').textContent=p.t+' · '+p.v.toLocaleString('vi-VN')+'đ';
+$('payI').textContent='Chuyển khoản đúng số tiền và ghi nội dung bên dưới. Bạn nhận '+p.c+' xu'+(p.vip?' và thẻ VIP':'')+'.';
+$('payC').value='LL '+(me?me.split('@')[0]:'khach')+' '+p.v};
+b.append(d)})}
+$('payCp').onclick=function(){$('payC').select();try{navigator.clipboard.writeText($('payC').value);nt('Đã sao chép nội dung chuyển khoản.')}catch(e){}};
+$('acode').onclick=async function(){
+var v=await dlg('Tạo mã nạp',[{l:'Số xu',v:'500'},{l:'Kèm thẻ VIP? (1 = có, 0 = không)',v:'1'}],'Tạo mã');if(!v)return;
+var c=Math.max(1,Math.floor(+v[0]||0)),k='LL-'+Math.random().toString(36).slice(2,8).toUpperCase(),cs=ld('codes2',[]);
+cs.push({k:k,c:c,v:v[1]==='1'?1:0});sv('codes2',cs);prompt('Mã nạp (hãy sao chép và gửi cho người chơi):',k)};
+$('rb').onclick=function(){
+var k=$('rc').value.trim().toUpperCase(),cs=ld('codes2',[]),i=cs.findIndex(function(x){return x.k===k});
+if(i<0){alert('Mã không hợp lệ hoặc đã dùng.');return}
+var x=cs.splice(i,1)[0];sv('codes2',cs);coins+=x.c;if(x.v)pass.vip=true;wal();snd('coin');shop();$('rc').value='';nt('Nạp thành công +'+x.c+' xu'+(x.v?' và thẻ VIP!':'!'))};
+['adep','adel','agive','acode','aad'].forEach(function(i){var f=$(i).onclick;$(i).onclick=async function(){if(isA()&&!await reauth())return;f.call(this)}});
 
-document.head.appendChild(chessStyle);
+/* ---- bạn bè & chuyển coin ---- */
+function lbl(e){var a=acc[e]||{},n=profOf(e).name;return(n||e.split('@')[0])+((a.set&&a.set.hideE)?'':' ('+e+')')}
+function frUI(){
+if(!me){$('fnote').textContent='Hãy đăng nhập Gmail để dùng bạn bè và chuyển coin.';$('rq').innerHTML='';$('fl').innerHTML='';$('txl').textContent='';return}
+$('fnote').textContent='Hoạt động giữa các tài khoản đã đăng nhập trên trình duyệt này (chưa có máy chủ).';
+var a=acc[me];a.fr=a.fr||[];a.rq=a.rq||[];a.tx=a.tx||[];
+$('rq').innerHTML='';$('fl').innerHTML='';
+a.rq.forEach(function(e){
+var r=el('div','row');r.style.marginBottom='8px';r.append(el('span','',lbl(e)+' muốn kết bạn'));
+var y=el('button','b','Chấp nhận'),n=el('button','b s','Từ chối');
+y.onclick=function(){a.rq=a.rq.filter(function(x){return x!==e});if(a.fr.indexOf(e)<0)a.fr.push(e);var o=acc[e];o.fr=o.fr||[];if(o.fr.indexOf(me)<0)o.fr.push(me);sv('acc',acc);frUI()};
+n.onclick=function(){a.rq=a.rq.filter(function(x){return x!==e});sv('acc',acc);frUI()};
+r.append(y,n);$('rq').append(r)});
+a.fr.forEach(function(e){
+var r=el('div','row');r.style.marginBottom='8px';r.append(el('span','',(profOf(e).av||'🙂')+' '+lbl(e)));
+var t=el('button','b s','Chuyển coin'),d=el('button','b r','Hủy kết bạn');
+t.onclick=function(){$('te').value=e;$('ta').focus()};
+d.onclick=function(){a.fr=a.fr.filter(function(x){return x!==e});var o=acc[e];if(o)o.fr=(o.fr||[]).filter(function(x){return x!==me});sv('acc',acc);frUI()};
+r.append(t,d);$('fl').append(r)});
+if(!a.fr.length&&!a.rq.length)$('fl').append(el('p','hint','Chưa có bạn bè. Nhập email Gmail của người chơi để kết bạn.'));
+$('txl').textContent=a.tx.slice(-10).reverse().join('\n')||'Chưa có giao dịch.'}
+$('fadd').onclick=function(){
+if(!me){alert('Hãy đăng nhập trước.');return}
+var e=$('fe').value.trim().toLowerCase(),o=acc[e],a=acc[me];
+if(!EM.test(e)||e===me||!o){alert('Không tìm thấy người chơi này trên thiết bị này.');return}
+o.fr=o.fr||[];o.rq=o.rq||[];a.fr=a.fr||[];
+if(a.fr.indexOf(e)>=0){alert('Hai bạn đã là bạn bè.');return}
+if(o.set&&o.set.pfr==='none'){alert('Người này không nhận lời mời kết bạn.');return}
+if(o.rq.indexOf(me)<0)o.rq.push(me);
+sv('acc',acc);$('fe').value='';nt('Đã gửi lời mời kết bạn!')};
+$('tsend').onclick=function(){
+if(!me){alert('Hãy đăng nhập trước.');return}
+var e=$('te').value.trim().toLowerCase(),n=Math.floor(+$('ta').value),o=acc[e];
+if(!EM.test(e)||e===me||!o){alert('Không tìm thấy người nhận trên thiết bị này.');return}
+if(!(n>=20)){alert('Tối thiểu 20 xu.');return}
+var rx=(o.set&&o.set.prx)||'all';
+if(rx==='none'||(rx==='friends'&&(o.fr||[]).indexOf(me)<0)){alert('Người này không nhận coin từ bạn (cài đặt quyền riêng tư).');return}
+var fee=Math.floor(n*.05),get=n-fee;
+if(+SET.cf&&!confirm('Chuyển '+n+' xu cho '+e+'?\nPhí 5% = '+fee+' xu. Người nhận được '+get+' xu.'))return;
+if(!spend(n))return;
+o.c+=get;o.tx=o.tx||[];acc[me].tx=acc[me].tx||[];
+var d=new Date().toLocaleString('vi-VN');
+acc[me].tx.push(d+' · gửi '+n+' xu cho '+e+' (phí '+fee+')');o.tx.push(d+' · nhận '+get+' xu từ '+me);
+sv('fees',ld('fees',0)+fee);sv('acc',acc);$('ta').value='';snd('coin');nt('Đã chuyển '+get+' xu cho '+e);frUI()};
 
-/* =========================================
-   KHỞI ĐỘNG ỨNG DỤNG
-========================================= */
+/* ===== cài đặt ứng dụng / hệ thống ===== */
+var APPV='5.1.0',DIP=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIP=e;nt('Bạn có thể cài ứng dụng: Cài đặt → Ứng dụng & Hệ thống.')});
+window.addEventListener('appinstalled',function(){DIP=null;nt('Đã cài ứng dụng!')});
+window.addEventListener('online',function(){nt('Đã có mạng trở lại.')});
+window.addEventListener('offline',function(){nt('Bạn đang offline: cờ vua và game đã tải vẫn chơi được.')});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(function(r){r.onupdatefound=function(){nt('Có bản cập nhật, hãy tải lại trang.')}}).catch(function(){})}
 
-function initializeLightning() {
-  try {
-    updateProfile();
-    updateWallet();
-    applySettings();
+/* ---- Tabs ---- */
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('#nav button').forEach(function(x){x.classList.toggle('on',x===b)});
+document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.id===b.dataset.t)});
+if(b.dataset.t==='t2')listGames();if(b.dataset.t==='t3')shop();if(b.dataset.t==='t4')adInfo();if(b.dataset.t==='t6')pfUI();if(b.dataset.t==='t7')frUI()}});
 
-    renderGames();
-    renderFriends();
-    renderAds();
-    renderAdmin();
+/* ---- Tab 1: AI chat ---- */
+var SYS='Bạn là trợ lý AI của nền tảng lightningandlight. Tuân thủ ngữ cảnh ứng dụng và quy tắc trong chỉ dẫn hệ thống bổ sung.';
+var hist=[],lastCode='';
+$('key').value='';try{localStorage.removeItem('mk')}catch(e){}
+$('ep').value=(ld('ep','')||'').replace('//megallm.io/','//ai.megallm.io/')||'https://ai.megallm.io/v1/chat/completions';
+function addMsg(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e9;return d}
+$('msg').onkeydown=function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('send').click()};
+$('clr').onclick=function(){if(AI_ABORT)AI_ABORT.abort();hist=[];$('log').innerHTML='';nt('Đã xóa lịch sử hội thoại trong phiên này.')};
+$('post').onclick=function(){
+var n=$('gname').value.trim();
+if(!lastCode){alert('Chưa có game để đăng.');return}
+if(!n){alert('Hãy đặt tên game.');return}
+if(!pub(n,$('gcat').value,withSfx(lastCode)))return;
+$('gname').value='';alert('Đã đăng "'+n+'" vào Kho Game!')};
 
-    chessNewGame();
+/* ---- Tab 2: Kho game ---- */
+$('closePlay').onclick=function(){$('playFrame').srcdoc='';$('playCard').style.display='none'};
 
-    if ($("daily")) {
-      $("daily").onclick = () => {
-        const today = new Date().toISOString().slice(0,10);
-        const claimed = DB.get("dailyClaimed","");
+/* ---- Chess engine ---- */
+var G={k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F\uFE0E'};
+var VAL={p:1,n:3,b:3,r:5,q:9,k:100};
+var b,turn,hist2=[],sel=null,tg=[],last=[],flip=false,mode='bot',cheated=false,revenge=false,vipOn=false,over=false,busy=false;
+function isW(p){return p!=='.'&&p===p.toUpperCase()}
+function pm(B,i){
+var p=B[i],w=isW(p),t=p.toLowerCase(),r=i>>3,c=i&7,o=[];
+function add(rr,cc){
+if(rr<0||rr>7||cc<0||cc>7)return false;
+var x=B[rr*8+cc];
+if(x==='.'){o.push(rr*8+cc);return true}
+if(isW(x)!==w)o.push(rr*8+cc);
+return false}
+if(t==='p'){
+var d=w?-1:1,r1=r+d;
+if(r1>=0&&r1<8){
+if(B[r1*8+c]==='.'){o.push(r1*8+c);
+if(r===(w?6:1)&&B[(r+2*d)*8+c]==='.')o.push((r+2*d)*8+c)}
+[-1,1].forEach(function(dc){var cc=c+dc;if(cc<0||cc>7)return;var x=B[r1*8+cc];if(x!=='.'&&isW(x)!==w)o.push(r1*8+cc)})}
+}else if(t==='n'){
+[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(function(m){add(r+m[0],c+m[1])})
+}else if(t==='k'){
+for(var a=-1;a<2;a++)for(var e=-1;e<2;e++)if(a||e)add(r+a,c+e)
+}else{
+var ds=[];
+if(t!=='b')ds.push([1,0],[-1,0],[0,1],[0,-1]);
+if(t!=='r')ds.push([1,1],[1,-1],[-1,1],[-1,-1]);
+ds.forEach(function(v){var rr=r+v[0],cc=c+v[1];while(add(rr,cc)){rr+=v[0];cc+=v[1]}})}
+return o}
+function att(B,sq,byW){
+for(var i=0;i<64;i++){var p=B[i];if(p==='.'||isW(p)!==byW)continue;
+if(p.toLowerCase()==='p'){var d=byW?-1:1,r=(i>>3)+d,c=i&7;
+if(r*8+c-1===sq&&c>0||r*8+c+1===sq&&c<7)return true}
+else if(pm(B,i).indexOf(sq)>=0)return true}
+return false}
+function ap(B,f,t){var n=B.slice(),p=n[f];n[f]='.';if((p==='K'||p==='k')&&Math.abs(t-f)===2){var rf=t>f?f+3:f-4,rt=t>f?f+1:f-1;if(n[rf]===(p==='K'?'R':'r')){n[rt]=n[rf];n[rf]='.'}}
+if(p==='P'&&t<8)p='Q';if(p==='p'&&t>55)p='q';n[t]=p;return n}
+function legal(B,w){
+var o=[],K=w?'K':'k';
+for(var i=0;i<64;i++){var p=B[i];if(p==='.'||isW(p)!==w)continue;
+pm(B,i).forEach(function(t){var n=ap(B,i,t),ks=n.indexOf(K);
+if(ks>=0&&!att(n,ks,!w))o.push([i,t])})}
+var kq=w?60:4,R=w?'R':'r';
+if(B[kq]===K&&!mvd[kq]&&!att(B,kq,!w)){
+if(B[kq+3]===R&&!mvd[kq+3]&&B[kq+1]==='.'&&B[kq+2]==='.'&&!att(B,kq+1,!w)&&!att(B,kq+2,!w))o.push([kq,kq+2]);
+if(B[kq-4]===R&&!mvd[kq-4]&&B[kq-1]==='.'&&B[kq-2]==='.'&&B[kq-3]==='.'&&!att(B,kq-1,!w)&&!att(B,kq-2,!w))o.push([kq,kq-2])}
+return o}
+function inChk(B,w){var k=B.indexOf(w?'K':'k');return k>=0&&att(B,k,!w)}
 
-        if (claimed === today) {
-          toast("Bạn đã nhận thưởng hôm nay.");
-          return;
-        }
+var mh=[],mvd={},coachOn=true;
+function nm(i){return 'abcdefgh'[i&7]+(8-(i>>3))}
+function sq(x){return 'abcdefgh'.indexOf(x[0])+(8-x[1])*8}
+function sn(m){return nm(m[0])+'→'+nm(m[1])}
+var BOOK=[['Tây Ban Nha (Ruy Lopez)','e2e4 e7e5 g1f3 b8c6 f1b5 a7a6'],['Cờ Ý (Giuoco Piano)','e2e4 e7e5 g1f3 b8c6 f1c4 f8c5'],['Phòng thủ Sicilia','e2e4 c7c5 g1f3 d7d6 d2d4 c5d4'],['Phòng thủ Pháp','e2e4 e7e6 d2d4 d7d5 b1c3 g8f6'],['Caro-Kann','e2e4 c7c6 d2d4 d7d5 b1c3 d5e4'],['Gambit Hậu từ chối','d2d4 d7d5 c2c4 e7e6 b1c3 g8f6'],['Ấn Độ cổ','d2d4 g8f6 c2c4 g7g6 b1c3 f8g7'],['Khai cuộc Anh','c2c4 e7e5 b1c3 g8f6 g1f3 b8c6'],['Réti','g1f3 d7d5 c2c4 e7e6 g2g3 g8f6']].map(function(x){return{n:x[0],l:x[1].split(' ')}});
+function bm(){return BOOK.filter(function(x){return mh.length<=x.l.length&&mh.every(function(m,i){return x.l[i]===m})})}
+function showOpen(){var o=bm()[0];$('opn').textContent=(o&&mh.length>=1)?'Khai cuộc: '+o.n:''}
+function rootScores(B,w,D){MAXN=1e9;
+var R=legal(B,w).map(function(m){var n=ap(B,m[0],m[1]);return{m:m,s:w?srch(n,D-1,-1e9,1e9,false):-srch(n,D-1,-1e9,1e9,true)}});
+R.sort(function(x,y){return y.s-x.s});return R}
+/* ---- Chess UI ---- */
+function st(t){$('status').textContent=t}
+function newGame(){
+b=('rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR').split('');
+turn='w';hist2=[];mh=[];mvd={};sel=null;tg=[];last=[];cheated=false;revenge=false;over=false;busy=false;
+mode=$('mode').value;
+$('catch').style.display=mode==='cheat'?'':'none';
+$('lvl').style.display=(mode==='two'||mode==='online')?'none':'';
+$('onl').style.display=mode==='online'?'':'none';
+$('afw').style.display=mode==='two'?'':'none';
+$('think').textContent='';$('cm').textContent='';$('opn').textContent='';
+$('mh').textContent=mode==='online'?'Chơi giữa 2 thiết bị, không cần máy chủ. Chủ phòng (Trắng) bấm Tạo phòng và gửi mã. Người kia (Đen) dán mã đó vào ô dưới, bấm Vào phòng, rồi gửi mã trả lời lại. Chủ phòng dán mã trả lời và bấm Kết nối.':mode==='two'?'Hai người chơi chung một thiết bị: Trắng đi trước, rồi đến Đen. Bật "Tự xoay bàn cờ" để mỗi người nhìn bàn cờ từ phía mình.':(mode==='bot'?'Bạn cầm quân Trắng, bot cầm quân Đen. Chọn độ khó để bot nghĩ sâu hơn.':'Bạn cầm quân Trắng. Bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.');
+$('vip').style.display=(pass.cheat&&mode!=='two'&&mode!=='online')?'':'none';
+if(mode==='online'){flip=(role==='b');st(dc&&dc.readyState==='open'?'Đã kết nối! '+(role==='w'?'Bạn cầm Trắng, đi trước.':'Bạn cầm Đen, chờ Trắng đi.'):'Hãy tạo phòng hoặc vào phòng để kết nối.')}
+else st(mode==='two'?'Lượt Trắng':'Lượt bạn (Trắng)');
+render()}
+function free(){return mode!=='two'&&mode!=='online'&&(revenge||(vipOn&&pass.cheat))}
+function mine(i){return b[i]!=='.'&&isW(b[i])===(turn==='w')}
+function render(){
+var bd=$('bd');bd.innerHTML='';
+for(var k=0;k<64;k++){var i=flip?63-k:k,d=document.createElement('div');
+d.className='sq '+((((i>>3)+(i&7))%2)?'d':'l')+(sel===i?' sel':'')+(last.indexOf(i)>=0?' lst':'')+(tg.indexOf(i)>=0?' tg':'');
+if(b[i]!=='.'){var s=document.createElement('span');s.className=isW(b[i])?'w':'k';s.textContent=G[b[i].toLowerCase()];d.appendChild(s)}
+d.onclick=(function(x){return function(){clk(x)}})(i);bd.appendChild(d)}}
+function clk(i){
+if(over||busy)return;
+if(mode==='online'){if(!dc||dc.readyState!=='open'||turn!==role)return}else if(mode!=='two'&&turn!=='w')return;
+if(sel===null){
+if(!mine(i))return;
+sel=i;
+if(free()){tg=[];for(var j=0;j<64;j++)if(!mine(j))tg.push(j)}
+else tg=legal(b,turn==='w').filter(function(m){return m[0]===i}).map(function(m){return m[1]})
+}else if(tg.indexOf(i)>=0){mv(sel,i,true);return}
+else if(mine(i)){sel=null;clk(i);return}
+else{sel=null;tg=[]}
+render()}
+function mv(f,t,human){
+if(mode==='online'&&human&&dc&&dc.readyState==='open')dc.send(JSON.stringify({k:'mv',f:f,t:t}));
+if(human&&coachOn&&mode!=='online'&&!free())rate(f,t);
+hist2.push({b:b.slice(),turn:turn,l:last,m:Object.assign({},mvd),h:mh.slice()});
+if(human){cheated=false;if(revenge)revenge=false}
+var cp=b[t]!=='.';b=ap(b,f,t);mvd[f]=1;mvd[t]=1;mh.push(nm(f)+nm(t));last=[f,t];sel=null;tg=[];snd(cp?'cap':'mv');showOpen();
+turn=turn==='w'?'b':'w';
+if(mode==='two'&&$('af').checked)flip=(turn==='b');
+render();
+if(!endChk()&&mode!=='two'&&mode!=='online'&&turn==='b'){busy=true;st('lightningandlight đang nghĩ...');setTimeout(function(){busy=false;bot(false)},500)}}
+function endChk(){
+if(b.indexOf('k')<0){over=true;st('Trắng thắng! (đã bắt được vua đen)');return true}
+if(b.indexOf('K')<0){over=true;st('Đen thắng! (vua trắng bị bắt)');return true}
+var w=turn==='w',ms=legal(b,w);
+if(!ms.length){over=true;snd('win');st(inChk(b,w)?'Chiếu hết! '+(w?'Đen':'Trắng')+' thắng.':'Hòa cờ (hết nước đi).');return true}
+if(inChk(b,w))snd('chk');
+var who=mode==='two'?(w?'Trắng':'Đen'):mode==='online'?(turn===role?'bạn':'đối thủ'):'bạn (Trắng)';
+st('Lượt '+who+(inChk(b,w)?' – đang bị chiếu!':''));return false}
+function bot(noCheat){
+if(over)return;
+cheated=false;
+if(mode==='cheat'&&!noCheat&&Math.random()<0.35&&cheatMove())return;
+var ms=legal(b,false);
+if(!ms.length){endChk();return}
+var bl=bm().filter(function(x){return mh.length<x.l.length});
+if(bl.length&&+$('lvl').value>1){var nx=pickR(bl).l[mh.length],ff=sq(nx.slice(0,2)),tt=sq(nx.slice(2));
+if(ms.some(function(m){return m[0]===ff&&m[1]===tt})){$('think').textContent='lightningandlight đi theo sách khai cuộc.';mv(ff,tt,false);return}}
+var D=+$('lvl').value,best=1e9,pick=null,t0=Date.now();nodes=0;MAXN=D>=4?150000:1e9;
+ms.forEach(function(m){
+var s=srch(ap(b,m[0],m[1]),D-1,-1e9,1e9,true)+(D===1?Math.random()*300:Math.random()*8);
+if(s<best){best=s;pick=m}});
+var tip=Math.abs(best)>40000?'bot thấy đường chiếu hết':'thế cờ '+(best>0?'Trắng':'Đen')+' hơn '+(Math.abs(best)/100).toFixed(1)+' điểm';
+$('think').textContent='lightningandlight nghĩ trước '+D+' nước: đã xét '+nodes.toLocaleString()+' thế cờ trong '+(Date.now()-t0)+' ms · '+tip;
+mv(pick[0],pick[1],false)}
+var MAXN=1e9,nodes=0,PV={p:100,n:320,b:330,r:500,q:900,k:20000};
+function ev(B){
+var s=0;
+for(var i=0;i<64;i++){var p=B[i];if(p==='.')continue;
+var w=isW(p),t=p.toLowerCase(),r=i>>3,c=i&7,v=PV[t];
+var cen=3.5-Math.abs(c-3.5)+3.5-Math.abs(r-3.5);
+if(t==='p')v+=(w?6-r:r-1)*8+cen*3;else if(t==='n'||t==='b')v+=cen*8;else if(t==='q')v+=cen*2;else if(t==='k'&&(i===62||i===58||i===6||i===2))v+=40;
+s+=w?v:-v}
+return s}
+function qs(B,a,z,w,d){
+nodes++;
+if(B.indexOf('k')<0)return 50000;if(B.indexOf('K')<0)return -50000;
+var e=ev(B);if(d<=0)return e;
+if(w){if(e>=z)return e;if(e>a)a=e}else{if(e<=a)return e;if(e<z)z=e}
+var ms=[];
+for(var i=0;i<64;i++){var p=B[i];if(p==='.'||isW(p)!==w)continue;
+pm(B,i).forEach(function(t){if(B[t]!=='.')ms.push([i,t,PV[B[t].toLowerCase()]-PV[p.toLowerCase()]/100])})}
+ms.sort(function(x,y){return y[2]-x[2]});
+for(var k=0;k<ms.length;k++){var s=qs(ap(B,ms[k][0],ms[k][1]),a,z,!w,d-1);
+if(w){if(s>e)e=s;if(e>a)a=e}else{if(s<e)e=s;if(e<z)z=e}
+if(a>=z)break}
+return e}
+function srch(B,d,a,z,w){
+nodes++;
+if(B.indexOf('k')<0)return 50000+d;
+if(B.indexOf('K')<0)return -50000-d;
+if(d<=0)return qs(B,a,z,w,3);
+if(nodes>MAXN)return ev(B);
+var ms=[];
+for(var i=0;i<64;i++){var p=B[i];if(p==='.'||isW(p)!==w)continue;
+pm(B,i).forEach(function(t){ms.push([i,t,B[t]==='.'?0:PV[B[t].toLowerCase()]-PV[p.toLowerCase()]/100])})}
+if(!ms.length)return ev(B);
+ms.sort(function(x,y){return y[2]-x[2]});
+var best=w?-1e9:1e9;
+for(var k=0;k<ms.length;k++){
+var s=srch(ap(B,ms[k][0],ms[k][1]),d-1,a,z,!w);
+if(w){if(s>best)best=s;if(best>a)a=best}else{if(s<best)best=s;if(best<z)z=best}
+if(a>=z)break}
+return best}
+function pickR(a){return a[Math.floor(Math.random()*a.length)]}
+function cheatMove(){
+var kind=Math.floor(Math.random()*3),f=-1,t=-1,i,j;
+var bl=[],wh=[];
+for(i=0;i<64;i++){if(b[i]==='.')continue;(isW(b[i])?wh:bl).push(i)}
+if(kind===0){
+var cand=bl.filter(function(x){return b[x]!=='p'&&b[x]!=='k'});
+if(!cand.length)return false;
+f=pickR(cand);var ok=pm(b,f),tr=[];
+for(j=0;j<64;j++)if((b[j]==='.'||isW(b[j]))&&ok.indexOf(j)<0&&Math.abs((j>>3)-(f>>3))<=4)tr.push(j);
+if(!tr.length)return false;t=pickR(tr)
+}else if(kind===1){
+var ps=bl.filter(function(x){return b[x]==='p'}),opts=[];
+ps.forEach(function(x){var r=x>>3,c=x&7;
+if(r>0&&b[x-8]==='.')opts.push([x,x-8]);
+if(c>0&&b[x-1]==='.')opts.push([x,x-1]);
+if(c<7&&b[x+1]==='.')opts.push([x,x+1])});
+if(!opts.length)return false;
+var o=pickR(opts);f=o[0];t=o[1]
+}else{
+var wm=[];
+wh.forEach(function(x){if(b[x]!=='K')pm(b,x).forEach(function(y){wm.push([x,y])})});
+if(!wm.length)return false;
+var q=pickR(wm);f=q[0];t=q[1]}
+hist2.push({b:b.slice(),turn:turn,l:last,m:Object.assign({},mvd),h:mh.slice()});
+b=ap(b,f,t);mh.push(nm(f)+nm(t));last=[f,t];turn='w';cheated=true;render();endChk();return true}
+$('catch').onclick=function(){
+if(mode!=='cheat'||over||busy||turn!=='w')return;
+sel=null;tg=[];
+if(cheated){revenge=true;cheated=false;st('Bắt quả tang! Bạn được đi 1 quân tới ô bất kỳ (trả thù).')}
+else{st('Buộc tội nhầm! Bạn mất lượt.');turn='b';busy=true;setTimeout(function(){busy=false;bot(true)},600)}
+render()};
+$('undo').onclick=function(){
+if(!hist2.length||busy||mode==='online')return;
+var h=hist2.pop();b=h.b;turn=h.turn;last=h.l;mvd=h.m||{};mh=h.h||[];sel=null;tg=[];over=false;cheated=false;revenge=false;
+if(mode!=='two'&&turn==='b'&&hist2.length){var g=hist2.pop();b=g.b;turn=g.turn;last=g.l;mvd=g.m||{};mh=g.h||[]}
+if(mode==='two'&&$('af').checked)flip=(turn==='b');render();endChk();showOpen()};
+$('flip').onclick=function(){flip=!flip;render()};
+$('newg').onclick=function(){newGame();if(mode==='online'&&dc&&dc.readyState==='open')dc.send('{"k":"new"}')};$('mode').onchange=newGame;
+$('vip').onclick=function(){vipOn=!vipOn;$('vip').textContent='Ăn gian VIP: '+(vipOn?'bật':'tắt');sel=null;tg=[];render()};
 
-        DB.set("dailyClaimed",today);
-        addCoins(20,"Thưởng đăng nhập hằng ngày");
-        toast("Bạn nhận được 20 L-Coins!");
-      };
-    }
+/* ---- Huấn luyện viên ---- */
+function rate(f,t){
+var R=rootScores(b,turn==='w',2);if(!R.length)return;
+var top=R[0],pl=R.filter(function(x){return x.m[0]===f&&x.m[1]===t})[0];if(!pl)return;
+var l=top.s-pl.s;
+cmsg(l<30?'Nước đi xuất sắc!':l<100?'Nước đi tốt.':l<250?'Hơi thiếu chính xác. Gợi ý: '+sn(top.m):'Sai lầm! Nên đi '+sn(top.m)+' (hơn '+(l/100).toFixed(1)+' điểm).')}
+function myTurn(){return !over&&!busy&&mode!=='online'&&(mode==='two'||turn==='w')}
+$('bh').onclick=function(){
+if(!myTurn()||!fee(10))return;
+var bk=bm().filter(function(x){return mh.length<x.l.length}),R=rootScores(b,turn==='w',3),tp=R[0];
+if(!tp)return;
+var m=tp.m,why=b[m[1]]!=='.'?'ăn quân':(inChk(ap(b,m[0],m[1]),turn!=='w')?'tạo thế chiếu':'phát triển và giữ thế cờ tốt');
+sel=m[0];tg=[m[1]];render();
+cmsg('Tôi gợi ý '+sn(m)+' ('+why+', đánh giá '+(tp.s/100).toFixed(1)+')'+(bk.length?'. Sách khai cuộc: '+bk[0].l[mh.length]:''))};
+$('bp').onclick=function(){
+if(!myTurn()||!fee(15))return;
+var B=b.slice(),w=turn==='w',L=[],fr=[],sv0=b,sl=last;
+for(var i=0;i<4;i++){var R=rootScores(B,w,2);if(!R.length)break;var m=R[0].m;L.push(nm(m[0])+nm(m[1]));B=ap(B,m[0],m[1]);fr.push([B,m]);w=!w}
+cmsg('Tương lai 4 nước: '+L.join(' → '));
+busy=true;var k=0;
+(function step(){
+if(k<fr.length){b=fr[k][0];last=fr[k][1];render();snd('mv');k++;setTimeout(step,800)}
+else{b=sv0;last=sl;busy=false;sel=null;tg=[];render()}})()};
+$('ctog').onclick=function(){SET.coach=SET.coach?0:1;sSet();applySet()};
+$('cv').onclick=function(){listen(function(t){var r=runCmd(t,1);if(r!=='OK')cmsg(r||'Tôi nghe: "'+t+'". Hãy nói: gợi ý, xem tương lai, ván mới, xoay bàn cờ, đi lại hoặc "mở cửa hàng".')},$('cv'))};
 
-    console.log("LightningAndLight đã khởi động.");
+/* ---- Tab 3: Cửa hàng ---- */
+var ITEMS=[{id:'cheat',name:'Quyền Ăn Gian Vô Hạn',desc:'Bật nút Ăn gian VIP: đi tới bất kỳ ô nào, không giới hạn.',price:500},
+{id:'royal',name:'Bàn Cờ Hoàng Gia',desc:'Đổi bàn cờ sang màu vàng–tím hoàng gia.',price:300},{id:'vip',name:'Thẻ VIP ×2 xu',desc:'Mỗi lần xem quảng cáo nhận gấp đôi xu.',price:800}];
+function shop(){
+var h='';ITEMS.forEach(function(it){h+='<div class="gc"><b>'+it.name+'</b><p class="hint">'+it.desc+'</p><div class="row"><span class="price">'+it.price+' Xu</span>'+(pass[it.id]?'<button class="b s" disabled>Đã sở hữu</button>':'<button class="b" data-i="'+it.id+'">Mua</button>')+'</div></div>'});
+$('shop').innerHTML=h;
+$('shop').querySelectorAll('[data-i]').forEach(function(bt){bt.onclick=function(){
+var it=ITEMS.filter(function(x){return x.id===bt.dataset.i})[0];
+if(spend(it.price)){pass[it.id]=true;wal();shop();$('vip').style.display=(pass.cheat&&mode!=='two'&&mode!=='online')?'':'none'}}})}
 
-  } catch (error) {
-    console.error("Initialization error:",error);
-    toast("Có lỗi khi khởi động ứng dụng.");
+/* ---- Tab 4: Quảng cáo ---- */
+function ytId(u){var m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null}
+function adInfo(){$('ycount').textContent='Đang có '+ads.length+' video trong danh sách quảng cáo.'}
+$('yadd').onclick=function(){
+var u=$('yurl').value.trim(),id=ytId(u);
+if(!id&&/^https?:\/\/\S+\.\S+/.test(u))id='W:'+u;
+if(!id){alert('Hãy dán link YouTube hoặc địa chỉ website (https://...).');return}
+if(!spend(100))return;
+ads.push(id);sv('ads',ads);$('yurl').value='';adInfo();alert('Đã thêm video vào danh sách quảng cáo!')};
+var tmr=null;
+function closeAd(){clearInterval(tmr);$('yf').src='about:blank';$('mod').classList.remove('on')}
+$('mclose').onclick=closeAd;
+$('ywatch').onclick=function(){
+if(!ads.length){alert('Chưa có video quảng cáo. Hãy đăng video của bạn trước.');return}
+var id=pickR(ads),n=10,web=id.indexOf('W:')===0;wclk=false;
+$('cd').textContent='Còn '+n+' giây...';
+$('yf').style.display=web?'none':'';$('wl').style.display=web?'inline-block':'none';
+if(web)$('wl').href=id.slice(2);else $('yf').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+$('mod').classList.add('on');
+clearInterval(tmr);
+tmr=setInterval(function(){n--;
+if(n>0){$('cd').textContent='Còn '+n+' giây...';return}
+clearInterval(tmr);
+if(web&&!wclk){$('cd').textContent='Bạn chưa mở trang web nên không nhận xu.';setTimeout(closeAd,1800);return}
+var g=150*(pass.vip?2:1);coins+=g;wal();snd('coin');$('cd').textContent='Hoàn thành! +'+g+' L-Coins';
+setTimeout(closeAd,1200)},1000)};
+$('wl').onclick=function(){wclk=true};
+
+/* ---- Online 2 thiết bị (WebRTC, ghép mã thủ công) ---- */
+var pc=null,dc=null,role='w';
+function mkPc(){
+if(pc){try{pc.close()}catch(e){}}
+dc=null;
+pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+pc.onconnectionstatechange=function(){if(pc.connectionState==='failed'||pc.connectionState==='disconnected')st('Mất kết nối với đối thủ.')};
+return pc}
+function wire(ch){
+dc=ch;
+ch.onopen=function(){newGame()};
+ch.onmessage=function(e){
+var m=JSON.parse(e.data);
+if(m.k==='new'){newGame();return}
+if(m.k==='mv'&&!over&&turn!==role&&legal(b,turn==='w').some(function(x){return x[0]===m.f&&x[1]===m.t}))mv(m.f,m.t,false)}}
+function gather(){return new Promise(function(res){
+if(pc.iceGatheringState==='complete')return res();
+pc.onicegatheringstatechange=function(){if(pc.iceGatheringState==='complete')res()};
+setTimeout(res,4000)})}
+$('ohost').onclick=async function(){
+try{role='w';mkPc();wire(pc.createDataChannel('g'));
+await pc.setLocalDescription(await pc.createOffer());
+st('Đang tạo mã phòng...');await gather();
+$('oc').value=btoa(JSON.stringify(pc.localDescription));
+st('Gửi mã cho bạn bè, rồi dán mã trả lời của họ vào ô dưới và bấm Kết nối.')}catch(e){st('Lỗi: '+e.message)}};
+$('ojoin').onclick=async function(){
+try{role='b';mkPc();pc.ondatachannel=function(e){wire(e.channel)};
+await pc.setRemoteDescription(JSON.parse(atob($('op').value.trim())));
+await pc.setLocalDescription(await pc.createAnswer());
+st('Đang tạo mã trả lời...');await gather();
+$('oc').value=btoa(JSON.stringify(pc.localDescription));
+st('Gửi mã trả lời này cho chủ phòng, chờ họ bấm Kết nối.')}catch(e){st('Lỗi: '+e.message)}};
+$('ook').onclick=async function(){
+try{if(!pc||role!=='w')throw new Error('Hãy bấm Tạo phòng trước.');
+await pc.setRemoteDescription(JSON.parse(atob($('op').value.trim())))}catch(e){st('Lỗi: '+e.message)}};
+$('ocp').onclick=function(){$('oc').select();try{navigator.clipboard.writeText($('oc').value)}catch(e){document.execCommand('copy')}};
+
+me=ld('me','');
+if(window.__SEED){try{var sd=JSON.parse(window.__SEED);if(!games.length&&sd.games){games=sd.games;sv('games',games)}}catch(e){}}
+if(me&&acc[me]&&me!==ADMIN)loadU();else{me='';loadU()}
+adInfo();pk();
+/* lightningandlight 5.2.0 - additive upgrade layer */
+(function(){
+  'use strict';
+  var style=document.createElement('style');
+  style.textContent=`
+    :root{scroll-behavior:smooth}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+    #log{scroll-behavior:smooth;overscroll-behavior:contain}
+    .ll-tools{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+    .ll-tools button{font-size:13px}
+    .ll-status{font-size:12px;color:var(--mu);margin:5px 0;min-height:18px}
+    .ll-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #ffffff22;border-radius:99px;color:var(--mu);font-size:12px}
+    .ll-hide{display:none!important}
+    @media(max-width:650px){header{align-items:flex-start;flex-wrap:wrap}header>.row{width:100%;flex-wrap:wrap}#hs{flex:1;min-width:120px}#wallet{font-size:12px}nav{position:sticky;top:0;z-index:10}nav button{padding:9px 10px;font-size:13px}main{padding:10px}.card{padding:12px}#log{max-height:42vh!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  `;
+  document.head.appendChild(style);
+
+  function makeButton(id,label,cls){var b=document.createElement('button');b.type='button';b.id=id;b.className='b '+(cls||'s');b.textContent=label;return b;}
+  function safeDownload(name,data,type){try{var blob=new Blob([data],{type:type||'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500);return true}catch(e){return false}}
+  function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);return new Promise(function(resolve,reject){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{var ok=document.execCommand('copy');t.remove();ok?resolve():reject(new Error('Không thể sao chép'))}catch(e){t.remove();reject(e)}})}
+
+  /* AI toolbar */
+  var send=document.getElementById('send'),msg=document.getElementById('msg'),log=document.getElementById('log');
+  if(send&&msg&&log){
+    var toolbar=document.createElement('div');toolbar.className='ll-tools';
+    var stop=makeButton('llStop','■ Dừng AI','r');
+    var copy=makeButton('llCopy','Sao chép trả lời','s');
+    var save=makeButton('llSaveCode','Tải game HTML','s');
+    var exportChat=makeButton('llExportChat','Xuất hội thoại','s');
+    toolbar.append(stop,copy,save,exportChat);
+    send.parentNode.insertBefore(toolbar,send.parentNode.nextSibling);
+    var status=document.createElement('div');status.className='ll-status';status.id='llStatus';toolbar.after(status);
+    stop.disabled=true;save.disabled=true;copy.disabled=true;
+
+    var updateTools=function(){
+      stop.disabled=!(window.AI_BUSY||window.AI_ABORT);
+      save.disabled=!(window.lastCode&&String(window.lastCode).trim());
+      copy.disabled=!log.querySelector('.m.a');
+    };
+    stop.addEventListener('click',function(){
+      if(window.AI_ABORT){window.AI_ABORT.abort();status.textContent='Đã gửi yêu cầu dừng AI…';}
+      else status.textContent='Không có yêu cầu AI đang chạy.';
+    });
+    copy.addEventListener('click',function(){
+      var nodes=log.querySelectorAll('.m.a');if(!nodes.length)return;
+      var text=nodes[nodes.length-1].textContent||'';
+      copyText(text).then(function(){status.textContent='Đã sao chép câu trả lời.'}).catch(function(){status.textContent='Không thể sao chép tự động.'});
+    });
+    save.addEventListener('click',function(){
+      if(!window.lastCode)return;
+      var name=(document.getElementById('gname').value.trim()||'lightningandlight-game').replace(/[^\w\-]+/g,'_');
+      if(safeDownload(name+'.html',window.lastCode,'text/html;charset=utf-8'))status.textContent='Đã tải mã game HTML.';
+      else status.textContent='Không thể tạo tệp tải xuống.';
+    });
+    exportChat.addEventListener('click',function(){
+      var rows=Array.from(log.querySelectorAll('.m')).map(function(n){return n.textContent||''});
+      if(!rows.length){status.textContent='Chưa có nội dung hội thoại.';return;}
+      safeDownload('lightningandlight-chat-'+new Date().toISOString().slice(0,10)+'.txt',rows.join('\n\n'),'text/plain;charset=utf-8');
+      status.textContent='Đã xuất hội thoại.';
+    });
+    var observer=new MutationObserver(updateTools);observer.observe(log,{childList:true,subtree:true});
+    var oldSend=send.onclick;
+    send.addEventListener('click',function(){status.textContent='AI đang xử lý…';setTimeout(function(){status.textContent=window.AI_BUSY?'AI vẫn đang xử lý…':'Sẵn sàng';updateTools()},250)});
+    msg.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();send.click()}});
+    updateTools();
   }
-}
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded",initializeLightning);
-} else {
-  initializeLightning();
-}
+  /* Better global game search: preserve existing tab and filter behavior. */
+  var globalSearch=document.getElementById('hs');
+  if(globalSearch){globalSearch.setAttribute('aria-label','Tìm game theo tên hoặc tác giả');globalSearch.title='Tìm game trong kho';}
+  document.querySelectorAll('#nav button').forEach(function(b){b.setAttribute('role','tab');b.setAttribute('aria-controls',b.dataset.t||'');});
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('role','tabpanel');});
 
-/* =========================================
-   END LIGHTNINGANDLIGHT
-========================================= */
+  /* Prevent accidental duplicate clicks on payment and transfer actions. */
+  ['payCp','tsend','fadd','psave','post'].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    el.addEventListener('click',function(){el.dataset.lastAction=String(Date.now())});
+  });
+
+  /* Show connectivity and app version without changing the original layout. */
+  var footer=document.querySelector('footer');
+  if(footer){
+    var v=document.createElement('div');v.className='ll-pill';v.style.marginTop='8px';
+    v.textContent='Bản nâng cấp 5.2.0 · '+(navigator.onLine?'Đang trực tuyến':'Đang ngoại tuyến');
+    footer.appendChild(v);
+    window.addEventListener('online',function(){v.textContent='Bản nâng cấp 5.2.0 · Đang trực tuyến'});
+    window.addEventListener('offline',function(){v.textContent='Bản nâng cấp 5.2.0 · Đang ngoại tuyến'});
+  }
+  try{if(typeof APPV!=='undefined')APPV='5.2.0'}catch(e){}
+  document.title='lightningandlight 5.2.0';
+
+  /* Report unexpected runtime errors in the existing toast system. */
+  window.addEventListener('error',function(e){
+    if(typeof nt==='function')nt('Có lỗi JavaScript: '+String(e.message||'không xác định').slice(0,120));
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    var reason=e.reason&&e.reason.message?e.reason.message:String(e.reason||'');
+    if(typeof nt==='function')nt('Tác vụ chưa hoàn tất: '+reason.slice(0,120));
+  });
+})();
 
 </script>
 </body>
