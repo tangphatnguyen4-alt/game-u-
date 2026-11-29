@@ -35,12 +35,12 @@
   .sel { background: #f5f682 !important; }
   .last { background: rgba(255, 255, 51, 0.5) !important; }
   .hint::after {
-    content: ""; width: 18px; height: 18px; background: rgba(0,0,0,0.2);
-    border-radius: 50%; position: absolute;
+    content: ""; width: 18px; height: 18px; background: rgba(0,0,0,0.22);
+    border-radius: 50%; position: absolute; z-index: 3;
   }
-  .cheat-sq { box-shadow: inset 0 0 0 3px rgba(255, 82, 82, 0.75) !important; }
-  .coord-rank { position: absolute; top: 2px; left: 4px; font-size: 11px; font-weight: bold; }
-  .coord-file { position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: bold; }
+  .cheat-sq { box-shadow: inset 0 0 0 3px rgba(255, 82, 82, 0.85) !important; }
+  .rk { position: absolute; top: 2px; left: 4px; font-size: 11px; font-weight: bold; pointer-events: none; }
+  .fl { position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: bold; pointer-events: none; }
   .pw { color: #ffffff; text-shadow: 0 2px 2px #000, 0 0 2px #000, 1px 0 0 #000, -1px 0 0 #000; z-index: 2; }
   .pb { color: #1f1f1f; text-shadow: 0 1px 1px rgba(255,255,255,0.4); z-index: 2; }
 
@@ -99,7 +99,7 @@
   <div class="board-col">
     <div class="p-bar">
       <div class="p-info">
-        <div class="avatar" id="oppAvatar">😈</div>
+        <div class="avatar" id="oppAvatar">&#128520;</div>
         <div>
           <div id="oppName">Quỷ Troll Cầu (Ăn Gian)</div>
           <div style="font-size:0.75rem; color:#aaa;" id="oppSub">Cẩn thận nó chơi bẩn!</div>
@@ -108,20 +108,53 @@
       <div class="clk" id="cb">10:00</div>
     </div>
 
+    <!-- BÀN CỜ TĨNH DỰNG SẴN 32 QUÂN CỜ -->
     <div class="board" id="bd">
-      <div class="sq l" id="s0"></div><div class="sq d" id="s1"></div><div class="sq l" id="s2"></div><div class="sq d" id="s3"></div><div class="sq l" id="s4"></div><div class="sq d" id="s5"></div><div class="sq l" id="s6"></div><div class="sq d" id="s7"></div>
-      <div class="sq d" id="s8"></div><div class="sq l" id="s9"></div><div class="sq d" id="s10"></div><div class="sq l" id="s11"></div><div class="sq d" id="s12"></div><div class="sq l" id="s13"></div><div class="sq d" id="s14"></div><div class="sq l" id="s15"></div>
-      <div class="sq l" id="s16"></div><div class="sq d" id="s17"></div><div class="sq l" id="s18"></div><div class="sq d" id="s19"></div><div class="sq l" id="s20"></div><div class="sq d" id="s21"></div><div class="sq l" id="s22"></div><div class="sq d" id="s23"></div>
-      <div class="sq d" id="s24"></div><div class="sq l" id="s25"></div><div class="sq d" id="s26"></div><div class="sq l" id="s27"></div><div class="sq d" id="s28"></div><div class="sq l" id="s29"></div><div class="sq d" id="s30"></div><div class="sq l" id="s31"></div>
-      <div class="sq l" id="s32"></div><div class="sq d" id="s33"></div><div class="sq l" id="s34"></div><div class="sq d" id="s35"></div><div class="sq l" id="s36"></div><div class="sq d" id="s37"></div><div class="sq l" id="s38"></div><div class="sq d" id="s39"></div>
-      <div class="sq d" id="s40"></div><div class="sq l" id="s41"></div><div class="sq d" id="s42"></div><div class="sq l" id="s43"></div><div class="sq d" id="s44"></div><div class="sq l" id="s45"></div><div class="sq d" id="s46"></div><div class="sq l" id="s47"></div>
-      <div class="sq l" id="s48"></div><div class="sq d" id="s49"></div><div class="sq l" id="s50"></div><div class="sq d" id="s51"></div><div class="sq l" id="s52"></div><div class="sq d" id="s53"></div><div class="sq l" id="s54"></div><div class="sq d" id="s55"></div>
-      <div class="sq d" id="s56"></div><div class="sq l" id="s57"></div><div class="sq d" id="s58"></div><div class="sq l" id="s59"></div><div class="sq d" id="s60"></div><div class="sq l" id="s61"></div><div class="sq d" id="s62"></div><div class="sq l" id="s63"></div>
+      <div class="sq l" id="s0"><span class="rk">8</span><span class="pb">&#9820;</span></div>
+      <div class="sq d" id="s1"><span class="pb">&#9822;</span></div>
+      <div class="sq l" id="s2"><span class="pb">&#9821;</span></div>
+      <div class="sq d" id="s3"><span class="pb">&#9819;</span></div>
+      <div class="sq l" id="s4"><span class="pb">&#9818;</span></div>
+      <div class="sq d" id="s5"><span class="pb">&#9821;</span></div>
+      <div class="sq l" id="s6"><span class="pb">&#9822;</span></div>
+      <div class="sq d" id="s7"><span class="pb">&#9820;</span></div>
+
+      <div class="sq d" id="s8"><span class="rk">7</span><span class="pb">&#9823;</span></div>
+      <div class="sq l" id="s9"><span class="pb">&#9823;</span></div>
+      <div class="sq d" id="s10"><span class="pb">&#9823;</span></div>
+      <div class="sq l" id="s11"><span class="pb">&#9823;</span></div>
+      <div class="sq d" id="s12"><span class="pb">&#9823;</span></div>
+      <div class="sq l" id="s13"><span class="pb">&#9823;</span></div>
+      <div class="sq d" id="s14"><span class="pb">&#9823;</span></div>
+      <div class="sq l" id="s15"><span class="pb">&#9823;</span></div>
+
+      <div class="sq l" id="s16"><span class="rk">6</span></div><div class="sq d" id="s17"></div><div class="sq l" id="s18"></div><div class="sq d" id="s19"></div><div class="sq l" id="s20"></div><div class="sq d" id="s21"></div><div class="sq l" id="s22"></div><div class="sq d" id="s23"></div>
+      <div class="sq d" id="s24"><span class="rk">5</span></div><div class="sq l" id="s25"></div><div class="sq d" id="s26"></div><div class="sq l" id="s27"></div><div class="sq d" id="s28"></div><div class="sq l" id="s29"></div><div class="sq d" id="s30"></div><div class="sq l" id="s31"></div>
+      <div class="sq l" id="s32"><span class="rk">4</span></div><div class="sq d" id="s33"></div><div class="sq l" id="s34"></div><div class="sq d" id="s35"></div><div class="sq l" id="s36"></div><div class="sq d" id="s37"></div><div class="sq l" id="s38"></div><div class="sq d" id="s39"></div>
+      <div class="sq d" id="s40"><span class="rk">3</span></div><div class="sq l" id="s41"></div><div class="sq d" id="s42"></div><div class="sq l" id="s43"></div><div class="sq d" id="s44"></div><div class="sq l" id="s45"></div><div class="sq d" id="s46"></div><div class="sq l" id="s47"></div>
+
+      <div class="sq l" id="s48"><span class="rk">2</span><span class="pw">&#9823;</span></div>
+      <div class="sq d" id="s49"><span class="pw">&#9823;</span></div>
+      <div class="sq l" id="s50"><span class="pw">&#9823;</span></div>
+      <div class="sq d" id="s51"><span class="pw">&#9823;</span></div>
+      <div class="sq l" id="s52"><span class="pw">&#9823;</span></div>
+      <div class="sq d" id="s53"><span class="pw">&#9823;</span></div>
+      <div class="sq l" id="s54"><span class="pw">&#9823;</span></div>
+      <div class="sq d" id="s55"><span class="pw">&#9823;</span></div>
+
+      <div class="sq d" id="s56"><span class="rk">1</span><span class="fl">a</span><span class="pw">&#9820;</span></div>
+      <div class="sq l" id="s57"><span class="fl">b</span><span class="pw">&#9822;</span></div>
+      <div class="sq d" id="s58"><span class="fl">c</span><span class="pw">&#9821;</span></div>
+      <div class="sq l" id="s59"><span class="fl">d</span><span class="pw">&#9819;</span></div>
+      <div class="sq d" id="s60"><span class="fl">e</span><span class="pw">&#9818;</span></div>
+      <div class="sq l" id="s61"><span class="fl">f</span><span class="pw">&#9821;</span></div>
+      <div class="sq d" id="s62"><span class="fl">g</span><span class="pw">&#9822;</span></div>
+      <div class="sq l" id="s63"><span class="fl">h</span><span class="pw">&#9820;</span></div>
     </div>
 
     <div class="p-bar">
       <div class="p-info">
-        <div class="avatar">👤</div>
+        <div class="avatar">&#128100;</div>
         <div>
           <div>Lightningandlight (Bạn)</div>
           <div style="font-size:0.75rem; color:#81b64c;" id="cheatBadge">Trạng thái: Đánh công bằng</div>
@@ -133,11 +166,11 @@
 
   <div class="sidebar">
     <div class="title-box">
-      <h1>♟️ So tài cờ vua</h1>
+      <h1>&#9823; So tài cờ vua</h1>
     </div>
 
     <div class="mode-card active" id="card-cheat" onclick="setMode('cheat')">
-      <div class="mode-icon">😈</div>
+      <div class="mode-icon">&#128520;</div>
       <div class="mode-text">
         <b>Cờ Vua Ăn Gian (Sơn Đù)</b>
         <span>Đối thủ gian lận, bắt quả tang để trả thù</span>
@@ -145,7 +178,7 @@
     </div>
 
     <div class="mode-card" id="card-bot" onclick="setMode('bot')">
-      <div class="mode-icon">🤖</div>
+      <div class="mode-icon">&#129302;</div>
       <div class="mode-text">
         <b>Chơi với Bot Chuẩn</b>
         <span>Thách đấu máy theo luật cờ vua quốc tế</span>
@@ -153,40 +186,24 @@
     </div>
 
     <div class="mode-card" id="card-pvp" onclick="setMode('pvp')">
-      <div class="mode-icon">🤝</div>
-      <div class="mode-text">
-        <b>Chơi với một người bạn</b>
-        <span>Hai người chơi luân phiên trên cùng máy</span>
-      </div>
-    </div>
+🤝
 
-    <div class="status-banner" id="st">Lượt của Quân Trắng</div>
+Chơi với một người bạn
+Hai người chơi luân phiên trên cùng máy
 
-    <div class="btn-row" id="cheatControls">
-      <button class="btn-red" onclick="accuseCheat()">🚨 Bắt Quả Tang!</button>
-      <button class="btn-gray" onclick="toggleRules(true)">📜 Sách Luật</button>
-    </div>
+Lượt của Quân Trắng
+🚨 Bắt Quả Tang!
+📜 Sách Luật
+Ván Mới
+Đi Lại
 
-    <div class="his" id="his"></div>
 
-    <div class="btn-row">
-      <button class="btn-green" onclick="init()">Ván Mới</button>
-      <button class="btn-gray" onclick="undo()">Đi Lại</button>
-    </div>
-  </div>
-</div>
+📜 Sách Luật Cờ Vua Trên Cầu
+Luật 0 (Trả Thù): Nếu đối thủ vừa đi nước ăn gian và bạn bấm 🚨 Bắt Quả Tang!, bạn được quyền ăn gian lại 1 lượt (chọn quân của bạn và đặt vào BẤT KỲ ô nào).
+Luật 1 (Buộc Tội Nhầm): Nếu đối thủ đi hợp lệ mà bạn bấm bắt quả tang nhầm, bạn sẽ bị mất lượt ngay lập tức.
+Các chiêu trò của Bot: Đi tốt lùi/ngang, nhảy cóc qua quân khác, điều khiển nhầm quân Trắng hoặc đi Vua 2 ô.
+Đã Hiểu!
 
-<div class="rules-modal" id="rulesModal" onclick="toggleRules(false)">
-  <div class="rules-box" onclick="event.stopPropagation()">
-    <h3 style="margin-top:0; color:#81b64c;">📜 Sách Luật Cờ Vua Trên Cầu</h3>
-    <p><b>Luật 0 (Trả Thù):</b> Nếu đối thủ vừa đi nước ăn gian và bạn bấm <b>🚨 Bắt Quả Tang!</b>, bạn được quyền <b>ăn gian lại 1 lượt</b> (bấm chọn quân của bạn và đặt vào BẤT KỲ ô nào).</p>
-    <p><b>Luật 1 (Buộc Tội Nhầm):</b> Nếu đối thủ đi hợp lệ mà bạn bấm bắt quả tang nhầm, bạn sẽ <b>bị mất lượt</b> ngay lập tức.</p>
-    <p><b>Các chiêu trò của Bot:</b> Đi tốt lùi/ngang, nhảy cóc qua quân khác, điều khiển nhầm quân Trắng hoặc đi Vua 2 ô.</p>
-    <button class="btn-green" onclick="toggleRules(false)">Đã Hiểu!</button>
-  </div>
-</div>
-
-<script>
 const IC = { R:'♜', N:'♞', B:'♝', Q:'♛', K:'♚', P:'♟', r:'♜', n:'♞', b:'♝', q:'♛', k:'♚', p:'♟' };
 const VL = { p:10, n:30, b:30, r:50, q:90, k:900 };
 let B = [], turn = 'w', sel = -1, hints = [], stack = [], logs = [], tw = 600, tb = 600, over = false;
@@ -381,14 +398,14 @@ const st = document.getElementById('st');
 if (botJustCheated) {
 botJustCheated = false;
 playerRevengeCheat = true;
-st.textContent = '🎯 BẮT QUẢ TANG! Bạn được quyền ĂN GIAN 1 lượt!';
+st.textContent = 'BẮT QUẢ TANG! Bạn được quyền ĂN GIAN 1 lượt!';
 st.classList.add('alert');
-document.getElementById('cheatBadge').textContent = '🔥 QUYỀN ĂN GIAN ĐANG BẬT!';
+document.getElementById('cheatBadge').textContent = 'QUYỀN ĂN GIAN ĐANG BẬT!';
 sel = -1;
 hints = [];
 draw();
 } else {
-st.textContent = '❌ Buộc tội nhầm! Bot đi đúng luật, bạn bị MẤT LƯỢT!';
+st.textContent = 'Buộc tội nhầm! Bot đi đúng luật, bạn bị MẤT LƯỢT!';
 st.classList.add('alert');
 turn = 'b';
 sel = -1;
@@ -420,9 +437,9 @@ const ms = legalMoves(B, turn);
 const chk = inCheck(B, turn);
 const st = document.getElementById('st');
 if (B.indexOf('K') === -1) {
-over = true; st.textContent = '💀 Vua Trắng bị hạ! Quỷ Troll thắng!';
+over = true; st.textContent = 'Vua Trắng bị hạ! Quỷ Troll thắng!';
 } else if (B.indexOf('k') === -1) {
-over = true; st.textContent = '🏆 Vua Đen bị hạ! Bạn đã chiến thắng!';
+over = true; st.textContent = 'Vua Đen bị hạ! Bạn đã chiến thắng!';
 } else if (ms.length === 0) {
 over = true;
 st.textContent = chk ? ('Chiếu hết! ' + (turn === 'w' ? 'Đen' : 'Trắng') + ' thắng!') : 'Hòa cờ!';
@@ -478,25 +495,23 @@ document.getElementById('card-bot').classList.toggle('active', m === 'bot');
 document.getElementById('card-pvp').classList.toggle('active', m === 'pvp');
 document.getElementById('cheatControls').style.display = (m === 'cheat') ? 'flex' : 'none';
 if (m === 'cheat') {
-document.getElementById('oppAvatar').textContent = '😈';
+document.getElementById('oppAvatar').innerHTML = '😈';
 document.getElementById('oppName').textContent = 'Quỷ Troll Cầu (Ăn Gian)';
 document.getElementById('oppSub').textContent = 'Cẩn thận nó chơi bẩn!';
 } else if (m === 'bot') {
-document.getElementById('oppAvatar').textContent = '🤖';
+document.getElementById('oppAvatar').innerHTML = '🤖';
 document.getElementById('oppName').textContent = 'Bot Chess.com';
 document.getElementById('oppSub').textContent = 'Đánh chuẩn luật quốc tế';
 } else {
-document.getElementById('oppAvatar').textContent = '👥';
+document.getElementById('oppAvatar').innerHTML = '🤝';
 document.getElementById('oppName').textContent = 'Đấu thủ (Quân Đen)';
 document.getElementById('oppSub').textContent = '2 người chơi cùng máy';
 }
 init();
 }
 function init() {
-const top = ['r','n','b','q','k','b','n','r','p','p','p','p','p','p','p','p'];
-const mid = Array(32).fill('');
-const bot = ['P','P','P','P','P','P','P','P','R','N','B','Q','K','B','N','R'];
-B = top.concat(mid, bot);
+const str = 'rnbqkbnrpppppppp00000000000000000000000000000000PPPPPPPPRNBQKBNR';
+B = str.split('').map(function(ch) { return ch === '0' ? '' : ch; });
 turn = 'w'; sel = -1; hints = []; stack = []; logs = []; tw = 600; tb = 600; over = false;
 lastFrom = -1; lastTo = -1; botJustCheated = false; playerRevengeCheat = false;
 document.getElementById('cw').textContent = '10:00';
