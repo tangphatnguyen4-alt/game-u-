@@ -493,7 +493,10 @@ document.getElementById('oppSub').textContent = '2 người chơi cùng máy';
 init();
 }
 function init() {
-B = ('rnbqkbnrpppppppp' + '                                ' + 'PPPPPPPPRNBQKBNR').split('').map(function(x) { return x === ' ' ? '' : x; });
+const top = ['r','n','b','q','k','b','n','r','p','p','p','p','p','p','p','p'];
+const mid = Array(32).fill('');
+const bot = ['P','P','P','P','P','P','P','P','R','N','B','Q','K','B','N','R'];
+B = top.concat(mid, bot);
 turn = 'w'; sel = -1; hints = []; stack = []; logs = []; tw = 600; tb = 600; over = false;
 lastFrom = -1; lastTo = -1; botJustCheated = false; playerRevengeCheat = false;
 document.getElementById('cw').textContent = '10:00';
@@ -522,7 +525,5 @@ if (--tb <= 0) { over = true; document.getElementById('st').textContent = 'Hết
 document.getElementById('cb').textContent = Math.floor(tb / 60) + ':' + String(tb % 60).padStart(2, '0');
 }
 }, 1000);
-window.onload = function() {
 bindClicks();
 init();
-};
