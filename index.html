@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lightningandlight</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a1917"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lightningandlight">
 <style>
 :root{--bg:#1a1917;--pn:#24221f;--pn2:#2e2b27;--gr:#81b64c;--tx:#e8e6e1;--mu:#9a968e;--rd:#d9534f}
 *{box-sizing:border-box}
@@ -81,6 +82,7 @@ body.rm *{transition:none!important;animation:none!important}body.nohl .sq.lst{b
 body[data-bd=wood] .sq.l{background:#f0d9b5}body[data-bd=wood] .sq.d{background:#b58863}
 body[data-bd=gray] .sq.l{background:#e4e4e4}body[data-bd=gray] .sq.d{background:#8a8a8a}
 body[data-bd=blue] .sq.l{background:#dee3e6}body[data-bd=blue] .sq.d{background:#8ca2ad}
+#dnote{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -328,6 +330,7 @@ var SCH=[
 ['🔔 Thông báo',[['nt','t','Hiện thông báo (lời mời, nhận coin)']]],
 ['👨‍👩‍👧 Phụ huynh',[['pin','b','Đặt / đổi mã PIN','pin'],['lim','s','Giới hạn chi tiêu mỗi ngày',[['0','Không giới hạn'],['100','100 xu'],['500','500 xu'],['1000','1000 xu']]],['cf','t','Xác nhận trước khi chuyển coin']]],
 ['💾 Dữ liệu & Offline',[['dl','b','Tải toàn bộ nền tảng về máy (chơi offline)','offline'],['bk','b','Sao lưu dữ liệu','backup'],['rs','b','Khôi phục từ tệp sao lưu','restore'],['cl','b','Xóa toàn bộ dữ liệu','clear']]],
+['📲 Ứng dụng & Hệ thống',[['ins','b','Cài ứng dụng vào thiết bị','install'],['apk','b','Hướng dẫn tạo APK / ứng dụng máy tính','apk'],['upd','b','Kiểm tra cập nhật','update'],['shr','b','Chia sẻ / sao chép link ứng dụng','share'],['sto','b','Xem dung lượng lưu trữ','storage'],['per','b','Yêu cầu giữ dữ liệu lâu dài','persist']]],
 ['ℹ Giới thiệu',[['tk','b','Mở TikTok @phatroblox23082013','tiktok']]]];
 var ACT={
 pin:async function(){
@@ -343,7 +346,23 @@ dl('lightningandlight-offline.html',t);nt('Đã tải bản offline. Mở tệp 
 backup:function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o[k]=localStorage.getItem(k)}dl('lightningandlight-backup.json',JSON.stringify(o),'application/json')},
 restore:function(){$('rf').click()},
 clear:function(){if(confirm('Xóa toàn bộ dữ liệu? Không thể hoàn tác.')){localStorage.clear();location.reload()}},
-tiktok:function(){window.open('https://www.tiktok.com/@phatroblox23082013','_blank','noopener')}};
+tiktok:function(){window.open('https://www.tiktok.com/@phatroblox23082013','_blank','noopener')},
+install:async function(){
+if(DIP){DIP.prompt();await DIP.userChoice;DIP=null;return}
+await dlg('Cài ứng dụng vào thiết bị',[],'Đã hiểu','Android (Chrome): menu ⋮ → "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".\niPhone/iPad (Safari): nút Chia sẻ → "Thêm vào Màn hình chính".\nWindows/Mac/Linux (Chrome, Edge): biểu tượng cài đặt ở thanh địa chỉ.\nCần mở trang bằng HTTPS (GitHub Pages) và để các tệp manifest.webmanifest, sw.js, icon-192.png, icon-512.png cạnh index.html.')},
+apk:function(){return dlg('Tạo APK và ứng dụng máy tính',[],'Đã hiểu','Cách 1 (dễ nhất): vào pwabuilder.com, dán link GitHub Pages của bạn, chọn Package for Android rồi tải APK.\nCách 2 (tự động): đưa toàn bộ gói lên GitHub, vào tab Actions, chạy "Build APK", tải tệp lightningandlight-apk ở phần Artifacts.\nMáy tính: cài PWA từ Chrome hoặc Edge. iPhone: Thêm vào Màn hình chính (tệp IPA cần tài khoản Apple Developer).\nTrong APK, nút Tải về có thể không lưu được tệp; dùng Chia sẻ để gửi game.')},
+update:async function(){
+try{var r=await fetch(location.pathname,{cache:'no-store'}),t=await r.text(),m=t.match(/APPV='([\d.]+)'/);
+nt(m&&m[1]!==APPV?'Có bản mới '+m[1]+' (bạn đang dùng '+APPV+'). Tải lại trang để cập nhật.':'Bạn đang dùng bản mới nhất ('+APPV+').');
+if('serviceWorker' in navigator){var g=await navigator.serviceWorker.getRegistration();if(g)g.update()}}
+catch(e){nt('Không kiểm tra được (đang offline?). Phiên bản hiện tại '+APPV)}},
+share:async function(){var u=location.href.split('#')[0];
+try{if(navigator.share){await navigator.share({title:'lightningandlight',text:'Chơi cờ vua và game cùng mình!',url:u});return}}catch(e){}
+try{await navigator.clipboard.writeText(u);nt('Đã sao chép link ứng dụng.')}catch(e){prompt('Link ứng dụng:',u)}},
+storage:async function(){var s=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null,n=0;
+for(var i=0;i<localStorage.length;i++)n+=(localStorage.getItem(localStorage.key(i))||'').length;
+nt('Dữ liệu game và tài khoản: '+(n/1024).toFixed(0)+' KB'+(s?' · đã dùng '+(s.usage/1048576).toFixed(1)+' / '+(s.quota/1048576).toFixed(0)+' MB':'')+' · bản '+APPV)},
+persist:async function(){var ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;nt(ok?'Trình duyệt sẽ giữ dữ liệu lâu dài.':'Trình duyệt chưa cho phép giữ dữ liệu lâu dài.')}};
 async function askPin(){var v=await dlg('Nhập mã PIN phụ huynh',[{l:'PIN 4 chữ số',t:'password'}],'Xác nhận');return !!v&&sh(v[0])===SET.pin}
 $('rf').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;try{var o=JSON.parse(await f.text());Object.keys(o).forEach(function(k){localStorage.setItem(k,String(o[k]))});location.reload()}catch(e){alert('Tệp sao lưu không hợp lệ.')}};
 var curS=0;
@@ -565,6 +584,14 @@ o.c+=get;o.tx=o.tx||[];acc[me].tx=acc[me].tx||[];
 var d=new Date().toLocaleString('vi-VN');
 acc[me].tx.push(d+' · gửi '+n+' xu cho '+e+' (phí '+fee+')');o.tx.push(d+' · nhận '+get+' xu từ '+me);
 sv('fees',ld('fees',0)+fee);sv('acc',acc);$('ta').value='';snd('coin');nt('Đã chuyển '+get+' xu cho '+e);frUI()};
+
+/* ===== cài đặt ứng dụng / hệ thống ===== */
+var APPV='5.1.0',DIP=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIP=e;nt('Bạn có thể cài ứng dụng: Cài đặt → Ứng dụng & Hệ thống.')});
+window.addEventListener('appinstalled',function(){DIP=null;nt('Đã cài ứng dụng!')});
+window.addEventListener('online',function(){nt('Đã có mạng trở lại.')});
+window.addEventListener('offline',function(){nt('Bạn đang offline: cờ vua và game đã tải vẫn chơi được.')});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(function(r){r.onupdatefound=function(){nt('Có bản cập nhật, hãy tải lại trang.')}}).catch(function(){})}
 
 /* ---- Tabs ---- */
 document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){
