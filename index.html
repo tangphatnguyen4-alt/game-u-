@@ -3,41 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cờ Vua Online - Hệ Thống Chuẩn</title>
+<title>So Tài Cờ Vua - Chess.com & Chế Độ Ăn Gian</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #302e2b; color: #fff; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-  .wrap { display: flex; gap: 20px; padding: 15px; flex-wrap: wrap; justify-content: center; }
-  .bar { display: flex; justify-content: space-between; align-items: center; background: #262421; padding: 10px 14px; border-radius: 6px; margin: 6px 0; }
-  .clk { background: #1e1c1a; padding: 5px 12px; border-radius: 4px; font-family: monospace; font-size: 1.2rem; font-weight: bold; color: #888; }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #302e2b; color: #fff; margin: 0;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+  }
+  .app { display: flex; gap: 24px; padding: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .board-col { display: flex; flex-direction: column; gap: 8px; }
+  .p-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #262421; padding: 8px 12px; border-radius: 6px;
+  }
+  .p-info { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 0.95rem; }
+  .avatar { width: 32px; height: 32px; border-radius: 4px; background: #454341; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .clk { background: #1e1c1a; padding: 5px 12px; border-radius: 4px; font-family: monospace; font-size: 1.15rem; font-weight: bold; color: #888; }
   .clk.on { background: #fff; color: #000; }
-  .board { width: 416px; height: 416px; border: 4px solid #262421; display: flex; flex-wrap: wrap; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
-  .sq { width: 52px; height: 52px; display: flex; justify-content: center; align-items: center; font-size: 38px; cursor: pointer; user-select: none; }
-  .l { background: #ebecd0; }
-  .d { background: #779556; }
+
+  .board {
+    width: 464px; height: 464px; border: 4px solid #262421; border-radius: 4px;
+    display: flex; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden;
+  }
+  .sq {
+    width: 57px; height: 57px; display: flex; justify-content: center; align-items: center;
+    font-size: 42px; cursor: pointer; position: relative;
+  }
+  .l { background: #ebecd0; color: #779556; }
+  .d { background: #779556; color: #ebecd0; }
   .sel { background: #f5f682 !important; }
-  .hint { outline: 4px solid #ffeb3b; outline-offset: -4px; }
-  .pw { color: #fff; text-shadow: 0 2px 3px #000, 0 0 2px #000; }
-  .pb { color: #111; }
-  .side { background: #262421; width: 280px; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-  h2 { margin: 0; text-align: center; border-bottom: 1px solid #3d3b38; padding-bottom: 8px; font-size: 1.2rem; }
-  select, button { width: 100%; padding: 11px; border-radius: 6px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; }
-  select { background: #3d3b38; color: #fff; }
-  .g { background: #81b64c; color: #fff; box-shadow: 0 3px 0 #537831; }
-  .gr { background: #3d3b38; color: #ccc; }
-  .st { background: #1e1c1a; padding: 10px; border-radius: 6px; text-align: center; color: #f0d9b5; font-weight: bold; }
-  .his { background: #1e1c1a; border-radius: 6px; padding: 8px; height: 150px; overflow-y: auto; font-family: monospace; }
+  .last { background: rgba(255, 255, 51, 0.5) !important; }
+  .hint::after {
+    content: ""; width: 18px; height: 18px; background: rgba(0,0,0,0.2);
+    border-radius: 50%; position: absolute;
+  }
+  .cheat-sq { box-shadow: inset 0 0 0 3px rgba(255, 82, 82, 0.75) !important; }
+  .coord-rank { position: absolute; top: 2px; left: 4px; font-size: 11px; font-weight: bold; }
+  .coord-file { position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: bold; }
+  .pw { color: #ffffff; text-shadow: 0 2px 2px #000, 0 0 2px #000, 1px 0 0 #000, -1px 0 0 #000; z-index: 2; }
+  .pb { color: #1f1f1f; text-shadow: 0 1px 1px rgba(255,255,255,0.4); z-index: 2; }
+
+  .sidebar {
+    background: #262421; width: 340px; max-width: 94vw; border-radius: 8px;
+    padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .title-box { text-align: center; padding-bottom: 6px; }
+  .title-box h1 { margin: 0; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .mode-card {
+    background: #302e2b; border: 2px solid transparent; border-radius: 8px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+    cursor: pointer; transition: 0.15s;
+  }
+  .mode-card:hover { background: #383531; }
+  .mode-card.active { border-color: #81b64c; background: #363830; }
+  .mode-icon { font-size: 24px; width: 36px; text-align: center; }
+  .mode-text b { display: block; font-size: 1rem; color: #fff; }
+  .mode-text span { font-size: 0.8rem; color: #bababa; }
+
+  .status-banner {
+    background: #1e1c1a; padding: 10px; border-radius: 6px; text-align: center;
+    font-weight: bold; color: #f0d9b5; font-size: 0.95rem; border-left: 4px solid #81b64c;
+  }
+  .status-banner.alert { border-left-color: #ff5252; color: #ff8a80; }
+
+  .btn-row { display: flex; gap: 8px; }
+  button {
+    flex: 1; padding: 11px; border-radius: 6px; border: none;
+    font-size: 0.95rem; font-weight: bold; cursor: pointer;
+  }
+  .btn-green { background: #81b64c; color: #fff; box-shadow: 0 3px 0 #537831; }
+  .btn-green:active { transform: translateY(2px); box-shadow: 0 1px 0 #537831; }
+  .btn-red { background: #d32f2f; color: #fff; box-shadow: 0 3px 0 #8e1c1c; }
+  .btn-red:active { transform: translateY(2px); box-shadow: 0 1px 0 #8e1c1c; }
+  .btn-gray { background: #3d3b38; color: #ddd; }
+
+  .his {
+    background: #1e1c1a; border-radius: 6px; padding: 8px 10px; height: 110px;
+    overflow-y: auto; font-family: monospace; font-size: 0.9rem;
+  }
+  .rules-modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    justify-content: center; align-items: center; z-index: 99; padding: 16px;
+  }
+  .rules-box {
+    background: #262421; max-width: 420px; width: 100%; border-radius: 8px;
+    padding: 20px; border: 2px solid #81b64c; line-height: 1.5;
+  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <div>
-    <div class="bar">
-      <span>🤖 <b id="opp">Bot AI</b></span>
-      <span class="clk" id="cb">10:00</span>
+<div class="app">
+  <div class="board-col">
+    <div class="p-bar">
+      <div class="p-info">
+        <div class="avatar" id="oppAvatar">😈</div>
+        <div>
+          <div id="oppName">Quỷ Troll Cầu (Ăn Gian)</div>
+          <div style="font-size:0.75rem; color:#aaa;" id="oppSub">Cẩn thận nó chơi bẩn!</div>
+        </div>
+      </div>
+      <div class="clk" id="cb">10:00</div>
     </div>
 
-    <!-- HỆ THỐNG BÀN CỜ TĨNH 64 Ô - CHẮC CHẮN HIỆN 100% -->
     <div class="board" id="bd">
       <div class="sq l" id="s0"></div><div class="sq d" id="s1"></div><div class="sq l" id="s2"></div><div class="sq d" id="s3"></div><div class="sq l" id="s4"></div><div class="sq d" id="s5"></div><div class="sq l" id="s6"></div><div class="sq d" id="s7"></div>
       <div class="sq d" id="s8"></div><div class="sq l" id="s9"></div><div class="sq d" id="s10"></div><div class="sq l" id="s11"></div><div class="sq d" id="s12"></div><div class="sq l" id="s13"></div><div class="sq d" id="s14"></div><div class="sq l" id="s15"></div>
@@ -49,23 +119,70 @@
       <div class="sq d" id="s56"></div><div class="sq l" id="s57"></div><div class="sq d" id="s58"></div><div class="sq l" id="s59"></div><div class="sq d" id="s60"></div><div class="sq l" id="s61"></div><div class="sq d" id="s62"></div><div class="sq l" id="s63"></div>
     </div>
 
-    <div class="bar">
-      <span>👤 <b>Bạn (Trắng)</b></span>
-      <span class="clk on" id="cw">10:00</span>
+    <div class="p-bar">
+      <div class="p-info">
+        <div class="avatar">👤</div>
+        <div>
+          <div>Lightningandlight (Bạn)</div>
+          <div style="font-size:0.75rem; color:#81b64c;" id="cheatBadge">Trạng thái: Đánh công bằng</div>
+        </div>
+      </div>
+      <div class="clk on" id="cw">10:00</div>
     </div>
   </div>
 
-  <div class="side">
-    <h2>♟️ CHESS CLONE</h2>
-    <select id="md">
-      <option value="1">Đấu Bot - Dễ</option>
-      <option value="2" selected>Đấu Bot - Trung bình</option>
-      <option value="0">2 Người chơi</option>
-    </select>
-    <div class="st" id="st">Lượt Quân Trắng</div>
+  <div class="sidebar">
+    <div class="title-box">
+      <h1>♟️ So tài cờ vua</h1>
+    </div>
+
+    <div class="mode-card active" id="card-cheat" onclick="setMode('cheat')">
+      <div class="mode-icon">😈</div>
+      <div class="mode-text">
+        <b>Cờ Vua Ăn Gian (Sơn Đù)</b>
+        <span>Đối thủ gian lận, bắt quả tang để trả thù</span>
+      </div>
+    </div>
+
+    <div class="mode-card" id="card-bot" onclick="setMode('bot')">
+      <div class="mode-icon">🤖</div>
+      <div class="mode-text">
+        <b>Chơi với Bot Chuẩn</b>
+        <span>Thách đấu máy theo luật cờ vua quốc tế</span>
+      </div>
+    </div>
+
+    <div class="mode-card" id="card-pvp" onclick="setMode('pvp')">
+      <div class="mode-icon">🤝</div>
+      <div class="mode-text">
+        <b>Chơi với một người bạn</b>
+        <span>Hai người chơi luân phiên trên cùng máy</span>
+      </div>
+    </div>
+
+    <div class="status-banner" id="st">Lượt của Quân Trắng</div>
+
+    <div class="btn-row" id="cheatControls">
+      <button class="btn-red" onclick="accuseCheat()">🚨 Bắt Quả Tang!</button>
+      <button class="btn-gray" onclick="toggleRules(true)">📜 Sách Luật</button>
+    </div>
+
     <div class="his" id="his"></div>
-    <button class="g" id="rst">Ván Mới</button>
-    <button class="gr" id="und">Đi Lại</button>
+
+    <div class="btn-row">
+      <button class="btn-green" onclick="init()">Ván Mới</button>
+      <button class="btn-gray" onclick="undo()">Đi Lại</button>
+    </div>
+  </div>
+</div>
+
+<div class="rules-modal" id="rulesModal" onclick="toggleRules(false)">
+  <div class="rules-box" onclick="event.stopPropagation()">
+    <h3 style="margin-top:0; color:#81b64c;">📜 Sách Luật Cờ Vua Trên Cầu</h3>
+    <p><b>Luật 0 (Trả Thù):</b> Nếu đối thủ vừa đi nước ăn gian và bạn bấm <b>🚨 Bắt Quả Tang!</b>, bạn được quyền <b>ăn gian lại 1 lượt</b> (bấm chọn quân của bạn và đặt vào BẤT KỲ ô nào).</p>
+    <p><b>Luật 1 (Buộc Tội Nhầm):</b> Nếu đối thủ đi hợp lệ mà bạn bấm bắt quả tang nhầm, bạn sẽ <b>bị mất lượt</b> ngay lập tức.</p>
+    <p><b>Các chiêu trò của Bot:</b> Đi tốt lùi/ngang, nhảy cóc qua quân khác, điều khiển nhầm quân Trắng hoặc đi Vua 2 ô.</p>
+    <button class="btn-green" onclick="toggleRules(false)">Đã Hiểu!</button>
   </div>
 </div>
 
@@ -73,179 +190,245 @@
 const IC = { R:'♜', N:'♞', B:'♝', Q:'♛', K:'♚', P:'♟', r:'♜', n:'♞', b:'♝', q:'♛', k:'♚', p:'♟' };
 const VL = { p:10, n:30, b:30, r:50, q:90, k:900 };
 let B = [], turn = 'w', sel = -1, hints = [], stack = [], logs = [], tw = 600, tb = 600, over = false;
-
+let gameMode = 'cheat', lastFrom = -1, lastTo = -1, botJustCheated = false, playerRevengeCheat = false;
 function isW(p) { return p && p >= 'A' && p <= 'Z'; }
 function isB(p) { return p && p >= 'a' && p <= 'z'; }
 function same(a, b) { return (isW(a) && isW(b)) || (isB(a) && isB(b)); }
-
 function pseudo(bd, i) {
-  const p = bd[i];
-  if (!p) return [];
-  const r = Math.floor(i / 8), c = i % 8, w = isW(p), t = p.toLowerCase(), res = [];
-  const push = function(nr, nc) {
-    if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
-    const ni = nr * 8 + nc, tg = bd[ni];
-    if (!tg) { res.push({ f: i, t: ni, cap: false }); return true; }
-    if (!same(p, tg)) res.push({ f: i, t: ni, cap: true });
-    return false;
-  };
-
-  if (t === 'p') {
-    const d = w ? -1 : 1, sr = w ? 6 : 1;
-    if (r + d >= 0 && r + d <= 7 && !bd[(r + d) * 8 + c]) {
-      res.push({ f: i, t: (r + d) * 8 + c, cap: false });
-      if (r === sr && !bd[(r + 2 * d) * 8 + c]) res.push({ f: i, t: (r + 2 * d) * 8 + c, cap: false });
-    }
-    if (c > 0 && r + d >= 0 && r + d <= 7 && bd[(r + d) * 8 + c - 1] && !same(p, bd[(r + d) * 8 + c - 1])) {
-      res.push({ f: i, t: (r + d) * 8 + c - 1, cap: true });
-    }
-    if (c < 7 && r + d >= 0 && r + d <= 7 && bd[(r + d) * 8 + c + 1] && !same(p, bd[(r + d) * 8 + c + 1])) {
-      res.push({ f: i, t: (r + d) * 8 + c + 1, cap: true });
-    }
-  } else if (t === 'n') {
-    for (let dr = -2; dr <= 2; dr++) {
-      for (let dc = -2; dc <= 2; dc++) {
-        if (Math.abs(dr * dc) === 2) push(r + dr, c + dc);
-      }
-    }
-  } else if (t === 'k') {
-    for (let dr = -1; dr <= 1; dr++) {
-      for (let dc = -1; dc <= 1; dc++) {
-        if (dr !== 0 || dc !== 0) push(r + dr, c + dc);
-      }
-    }
-  } else {
-    for (let dr = -1; dr <= 1; dr++) {
-      for (let dc = -1; dc <= 1; dc++) {
-        if (dr === 0 && dc === 0) continue;
-        if (t === 'r' && dr !== 0 && dc !== 0) continue;
-        if (t === 'b' && (dr === 0 || dc === 0)) continue;
-        let nr = r + dr, nc = c + dc;
-        while (push(nr, nc)) { nr += dr; nc += dc; }
-      }
-    }
-  }
-  return res;
+const p = bd[i];
+if (!p) return [];
+const r = Math.floor(i / 8), c = i % 8, w = isW(p), t = p.toLowerCase(), res = [];
+const push = function(nr, nc) {
+if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
+const ni = nr * 8 + nc, tg = bd[ni];
+if (!tg) { res.push({ f: i, t: ni, cap: false }); return true; }
+if (!same(p, tg)) res.push({ f: i, t: ni, cap: true });
+return false;
+};
+if (t === 'p') {
+const d = w ? -1 : 1, sr = w ? 6 : 1;
+if (r + d >= 0 && r + d <= 7 && !bd[(r + d) * 8 + c]) {
+res.push({ f: i, t: (r + d) * 8 + c, cap: false });
+if (r === sr && !bd[(r + 2 * d) * 8 + c]) res.push({ f: i, t: (r + 2 * d) * 8 + c, cap: false });
 }
-
-function step(bd, m) {
-  const nb = bd.slice();
-  let p = nb[m.f];
-  if (p === 'P' && m.t < 8) p = 'Q';
-  if (p === 'p' && m.t > 55) p = 'q';
-  nb[m.t] = p;
-  nb[m.f] = '';
-  return nb;
+if (c > 0 && r + d >= 0 && r + d <= 7 && bd[(r + d) * 8 + c - 1] && !same(p, bd[(r + d) * 8 + c - 1])) {
+res.push({ f: i, t: (r + d) * 8 + c - 1, cap: true });
 }
-
-function inCheck(bd, side) {
-  const k = side === 'w' ? 'K' : 'k';
-  const ki = bd.indexOf(k);
-  if (ki === -1) return true;
-  for (let i = 0; i < 64; i++) {
-    if (bd[i] && (side === 'w' ? isB(bd[i]) : isW(bd[i]))) {
-      const pm = pseudo(bd, i);
-      for (let j = 0; j < pm.length; j++) {
-        if (pm[j].t === ki) return true;
-      }
-    }
-  }
-  return false;
+if (c < 7 && r + d >= 0 && r + d <= 7 && bd[(r + d) * 8 + c + 1] && !same(p, bd[(r + d) * 8 + c + 1])) {
+res.push({ f: i, t: (r + d) * 8 + c + 1, cap: true });
 }
-
-function legalMoves(bd, side) {
-  let all = [];
-  for (let i = 0; i < 64; i++) {
-    if (bd[i] && (side === 'w' ? isW(bd[i]) : isB(bd[i]))) {
-      const pm = pseudo(bd, i);
-      for (let j = 0; j < pm.length; j++) {
-        if (!inCheck(step(bd, pm[j]), side)) all.push(pm[j]);
-      }
-    }
-  }
-  return all;
+} else if (t === 'n') {
+for (let dr = -2; dr <= 2; dr++) {
+for (let dc = -2; dc <= 2; dc++) {
+if (Math.abs(dr * dc) === 2) push(r + dr, c + dc);
 }
-
-function play(m) {
-  stack.push({ B: B.slice(), turn: turn, logs: logs.slice() });
-  const cols = 'abcdefgh';
-  const txt = cols[m.f % 8] + (8 - Math.floor(m.f / 8)) + (m.cap ? 'x' : '-') + cols[m.t % 8] + (8 - Math.floor(m.t / 8));
-  logs.push(txt);
-  B = step(B, m);
-  turn = turn === 'w' ? 'b' : 'w';
-  sel = -1;
-  hints = [];
-  draw();
-  const md = parseInt(document.getElementById('md').value);
-  if (!over && md > 0 && turn === 'b') {
-    setTimeout(function() { bot(md); }, 200);
-  }
 }
-
-function score(bd) {
-  let s = 0;
-  for (let i = 0; i < 64; i++) {
-    if (bd[i]) s += isW(bd[i]) ? VL[bd[i].toLowerCase()] : -VL[bd[i].toLowerCase()];
-  }
-  return s;
+} else if (t === 'k') {
+for (let dr = -1; dr <= 1; dr++) {
+for (let dc = -1; dc <= 1; dc++) {
+if (dr !== 0 || dc !== 0) push(r + dr, c + dc);
 }
-
-function minimax(bd, d, a, b, max) {
-  const ms = legalMoves(bd, max ? 'w' : 'b');
-  if (d === 0 || ms.length === 0) return score(bd);
-  if (max) {
-    let best = -99999;
-    for (let i = 0; i < ms.length; i++) {
-      best = Math.max(best, minimax(step(bd, ms[i]), d - 1, a, b, false));
-      a = Math.max(a, best);
-      if (b <= a) break;
-    }
-    return best;
-  } else {
-    let best = 99999;
-    for (let i = 0; i < ms.length; i++) {
-      best = Math.min(best, minimax(step(bd, ms[i]), d - 1, a, b, true));
-      b = Math.min(b, best);
-      if (b <= a) break;
-    }
-    return best;
-  }
 }
-
-function bot(d) {
-  if (over || turn !== 'b') return;
-  const ms = legalMoves(B, 'b').sort(function() { return Math.random() - 0.5; });
-  if (ms.length === 0) return;
-  let bm = ms, bv = 99999;
-  for (let i = 0; i < ms.length; i++) {
-    const v = minimax(step(B, ms[i]), d - 1, -100000, 100000, true);
-    if (v < bv) { bv = v; bm = ms[i]; }
-  }
-  play(bm);
-}
-
-function draw() {
-  for (let i = 0; i < 64; i++) {
-const sq = document.getElementById('s' + i);
-sq.classList.remove('sel', 'hint');
-if (sel === i) sq.classList.add('sel');
-for (let j = 0; j < hints.length; j++) {
-if (hints[j].t === i) sq.classList.add('hint');
-}
-if (B[i]) {
-sq.innerHTML = '' + IC[B[i]] + '';
 } else {
-sq.innerHTML = '';
+for (let dr = -1; dr <= 1; dr++) {
+for (let dc = -1; dc <= 1; dc++) {
+if (dr === 0 && dc === 0) continue;
+if (t === 'r' && dr !== 0 && dc !== 0) continue;
+if (t === 'b' && (dr === 0 || dc === 0)) continue;
+let nr = r + dr, nc = c + dc;
+while (push(nr, nc)) { nr += dr; nc += dc; }
 }
+}
+}
+return res;
+}
+function step(bd, m) {
+const nb = bd.slice();
+let p = nb[m.f];
+if (p === 'P' && m.t < 8) p = 'Q';
+if (p === 'p' && m.t > 55) p = 'q';
+nb[m.t] = p;
+nb[m.f] = '';
+return nb;
+}
+function inCheck(bd, side) {
+const k = side === 'w' ? 'K' : 'k';
+const ki = bd.indexOf(k);
+if (ki === -1) return true;
+for (let i = 0; i < 64; i++) {
+if (bd[i] && (side === 'w' ? isB(bd[i]) : isW(bd[i]))) {
+const pm = pseudo(bd, i);
+for (let j = 0; j < pm.length; j++) {
+if (pm[j].t === ki) return true;
+}
+}
+}
+return false;
+}
+function legalMoves(bd, side) {
+let all = [];
+for (let i = 0; i < 64; i++) {
+if (bd[i] && (side === 'w' ? isW(bd[i]) : isB(bd[i]))) {
+const pm = pseudo(bd, i);
+for (let j = 0; j < pm.length; j++) {
+if (!inCheck(step(bd, pm[j]), side)) all.push(pm[j]);
+}
+}
+}
+return all;
+}
+function play(m, isCheatMove) {
+stack.push({ B: B.slice(), turn: turn, logs: logs.slice(), lf: lastFrom, lt: lastTo, bjc: botJustCheated });
+const cols = 'abcdefgh';
+const txt = cols[m.f % 8] + (8 - Math.floor(m.f / 8)) + (m.cap ? 'x' : '-') + cols[m.t % 8] + (8 - Math.floor(m.t / 8)) + (isCheatMove ? ' (!)' : '');
+logs.push(txt);
+B = step(B, m);
+lastFrom = m.f;
+lastTo = m.t;
+turn = turn === 'w' ? 'b' : 'w';
+sel = -1;
+hints = [];
+if (playerRevengeCheat && turn === 'b') {
+playerRevengeCheat = false;
+document.getElementById('cheatBadge').textContent = 'Trạng thái: Đánh công bằng';
+}
+draw();
+if (!over && gameMode !== 'pvp' && turn === 'b') {
+setTimeout(botTurn, 300);
+}
+}
+function score(bd) {
+let s = 0;
+for (let i = 0; i < 64; i++) {
+if (bd[i]) s += isW(bd[i]) ? VL[bd[i].toLowerCase()] : -VL[bd[i].toLowerCase()];
+}
+return s;
+}
+function minimax(bd, d, a, b, max) {
+const ms = legalMoves(bd, max ? 'w' : 'b');
+if (d === 0 || ms.length === 0) return score(bd);
+if (max) {
+let best = -99999;
+for (let i = 0; i < ms.length; i++) {
+best = Math.max(best, minimax(step(bd, ms[i]), d - 1, a, b, false));
+a = Math.max(a, best);
+if (b <= a) break;
+}
+return best;
+} else {
+let best = 99999;
+for (let i = 0; i < ms.length; i++) {
+best = Math.min(best, minimax(step(bd, ms[i]), d - 1, a, b, true));
+b = Math.min(b, best);
+if (b <= a) break;
+}
+return best;
+}
+}
+function makeBotCheatMove() {
+let blackIdx = [], whitePawns = [];
+for (let i = 0; i < 64; i++) {
+if (isB(B[i]) && B[i] !== 'k') blackIdx.push(i);
+if (B[i] === 'P' && i >= 16) whitePawns.push(i);
+}
+if (whitePawns.length > 0 && Math.random() < 0.35) {
+const wp = whitePawns[Math.floor(Math.random() * whitePawns.length)];
+if (!B[wp - 8]) {
+botJustCheated = true;
+play({ f: wp, t: wp - 8, cap: false }, true);
+return true;
+}
+}
+if (blackIdx.length > 0) {
+const f = blackIdx[Math.floor(Math.random() * blackIdx.length)];
+const r = Math.floor(f / 8), c = f % 8;
+const targets = [];
+for (let nr = Math.max(0, r - 2); nr <= Math.min(7, r + 2); nr++) {
+for (let nc = Math.max(0, c - 2); nc <= Math.min(7, c + 2); nc++) {
+const ti = nr * 8 + nc;
+if (ti !== f && !isB(B[ti]) && B[ti] !== 'K') {
+targets.push({ f: f, t: ti, cap: !!B[ti] });
+}
+}
+}
+if (targets.length > 0) {
+const chosen = targets[Math.floor(Math.random() * targets.length)];
+botJustCheated = true;
+play(chosen, true);
+return true;
+}
+}
+return false;
+}
+function botTurn() {
+if (over || turn !== 'b') return;
+botJustCheated = false;
+if (gameMode === 'cheat' && logs.length >= 2 && Math.random() < 0.45) {
+if (makeBotCheatMove()) return;
+}
+const ms = legalMoves(B, 'b').sort(function() { return Math.random() - 0.5; });
+if (ms.length === 0) return;
+let bm = ms, bv = 99999;
+for (let i = 0; i < ms.length; i++) {
+const v = minimax(step(B, ms[i]), 1, -100000, 100000, true);
+if (v < bv) { bv = v; bm = ms[i]; }
+}
+play(bm, false);
+}
+function accuseCheat() {
+if (over || gameMode !== 'cheat' || turn !== 'w' || logs.length === 0) return;
+const st = document.getElementById('st');
+if (botJustCheated) {
+botJustCheated = false;
+playerRevengeCheat = true;
+st.textContent = '🎯 BẮT QUẢ TANG! Bạn được quyền ĂN GIAN 1 lượt!';
+st.classList.add('alert');
+document.getElementById('cheatBadge').textContent = '🔥 QUYỀN ĂN GIAN ĐANG BẬT!';
+sel = -1;
+hints = [];
+draw();
+} else {
+st.textContent = '❌ Buộc tội nhầm! Bot đi đúng luật, bạn bị MẤT LƯỢT!';
+st.classList.add('alert');
+turn = 'b';
+sel = -1;
+hints = [];
+draw();
+setTimeout(botTurn, 600);
+}
+}
+function draw() {
+const files = 'abcdefgh';
+for (let i = 0; i < 64; i++) {
+const r = Math.floor(i / 8), c = i % 8;
+const sq = document.getElementById('s' + i);
+sq.classList.remove('sel', 'last', 'hint', 'cheat-sq');
+if (sel === i) sq.classList.add('sel');
+if (i === lastFrom || i === lastTo) sq.classList.add('last');
+for (let j = 0; j < hints.length; j++) {
+if (hints[j].t === i) sq.classList.add(playerRevengeCheat ? 'cheat-sq' : 'hint');
+}
+let html = '';
+if (c === 0) html += '' + (8 - r) + '';
+if (r === 7) html += '' + files[c] + '';
+if (B[i]) {
+html += '' + IC[B[i]] + '';
+}
+sq.innerHTML = html;
 }
 const ms = legalMoves(B, turn);
 const chk = inCheck(B, turn);
 const st = document.getElementById('st');
-if (ms.length === 0) {
+if (B.indexOf('K') === -1) {
+over = true; st.textContent = '💀 Vua Trắng bị hạ! Quỷ Troll thắng!';
+} else if (B.indexOf('k') === -1) {
+over = true; st.textContent = '🏆 Vua Đen bị hạ! Bạn đã chiến thắng!';
+} else if (ms.length === 0) {
 over = true;
 st.textContent = chk ? ('Chiếu hết! ' + (turn === 'w' ? 'Đen' : 'Trắng') + ' thắng!') : 'Hòa cờ!';
-} else {
-st.textContent = 'Lượt Quân ' + (turn === 'w' ? 'Trắng' : 'Đen') + (chk ? ' (Chiếu!)' : '');
+} else if (!playerRevengeCheat) {
+st.classList.remove('alert');
+st.textContent = 'Lượt của ' + (turn === 'w' ? 'Quân Trắng' : 'Quân Đen') + (chk ? ' (Đang bị Chiếu!)' : '');
 }
 document.getElementById('cw').classList.toggle('on', turn === 'w');
 document.getElementById('cb').classList.toggle('on', turn === 'b');
@@ -261,15 +444,25 @@ function bindClicks() {
 for (let i = 0; i < 64; i++) {
 document.getElementById('s' + i).onclick = function() {
 if (over) return;
-if (parseInt(document.getElementById('md').value) > 0 && turn === 'b') return;
+if (gameMode !== 'pvp' && turn === 'b') return;
 let found = null;
 for (let j = 0; j < hints.length; j++) {
 if (hints[j].t === i) { found = hints[j]; break; }
 }
-if (found) { play(found); return; }
+if (found) {
+play(found, playerRevengeCheat);
+return;
+}
 if (B[i] && ((turn === 'w' && isW(B[i])) || (turn === 'b' && isB(B[i])))) {
 sel = i;
+if (playerRevengeCheat) {
+hints = [];
+for (let k = 0; k < 64; k++) {
+if (k !== i && !isW(B[k])) hints.push({ f: i, t: k, cap: !!B[k] });
+}
+} else {
 hints = legalMoves(B, turn).filter(function(m) { return m.f === i; });
+}
 } else {
 sel = -1;
 hints = [];
@@ -278,25 +471,47 @@ draw();
 };
 }
 }
+function setMode(m) {
+gameMode = m;
+document.getElementById('card-cheat').classList.toggle('active', m === 'cheat');
+document.getElementById('card-bot').classList.toggle('active', m === 'bot');
+document.getElementById('card-pvp').classList.toggle('active', m === 'pvp');
+document.getElementById('cheatControls').style.display = (m === 'cheat') ? 'flex' : 'none';
+if (m === 'cheat') {
+document.getElementById('oppAvatar').textContent = '😈';
+document.getElementById('oppName').textContent = 'Quỷ Troll Cầu (Ăn Gian)';
+document.getElementById('oppSub').textContent = 'Cẩn thận nó chơi bẩn!';
+} else if (m === 'bot') {
+document.getElementById('oppAvatar').textContent = '🤖';
+document.getElementById('oppName').textContent = 'Bot Chess.com';
+document.getElementById('oppSub').textContent = 'Đánh chuẩn luật quốc tế';
+} else {
+document.getElementById('oppAvatar').textContent = '👥';
+document.getElementById('oppName').textContent = 'Đấu thủ (Quân Đen)';
+document.getElementById('oppSub').textContent = '2 người chơi cùng máy';
+}
+init();
+}
 function init() {
 B = ('rnbqkbnrpppppppp' + '                                ' + 'PPPPPPPPRNBQKBNR').split('').map(function(x) { return x === ' ' ? '' : x; });
 turn = 'w'; sel = -1; hints = []; stack = []; logs = []; tw = 600; tb = 600; over = false;
+lastFrom = -1; lastTo = -1; botJustCheated = false; playerRevengeCheat = false;
 document.getElementById('cw').textContent = '10:00';
 document.getElementById('cb').textContent = '10:00';
+document.getElementById('cheatBadge').textContent = 'Trạng thái: Đánh công bằng';
 draw();
 }
-document.getElementById('rst').onclick = init;
-document.getElementById('und').onclick = function() {
+function undo() {
 if (!stack.length || over) return;
 let p = stack.pop();
-if (parseInt(document.getElementById('md').value) > 0 && stack.length && p.turn === 'b') p = stack.pop();
-B = p.B; turn = p.turn; logs = p.logs; sel = -1; hints = [];
+if (gameMode !== 'pvp' && stack.length && p.turn === 'b') p = stack.pop();
+B = p.B; turn = p.turn; logs = p.logs; lastFrom = p.lf; lastTo = p.lt; botJustCheated = p.bjc;
+playerRevengeCheat = false; sel = -1; hints = [];
 draw();
-};
-document.getElementById('md').onchange = function() {
-document.getElementById('opp').textContent = this.value === '0' ? 'Người chơi 2' : 'Bot AI';
-init();
-};
+}
+function toggleRules(show) {
+document.getElementById('rulesModal').style.display = show ? 'flex' : 'none';
+}
 setInterval(function() {
 if (over || !logs.length) return;
 if (turn === 'w') {
@@ -307,5 +522,7 @@ if (--tb <= 0) { over = true; document.getElementById('st').textContent = 'Hết
 document.getElementById('cb').textContent = Math.floor(tb / 60) + ':' + String(tb % 60).padStart(2, '0');
 }
 }, 1000);
+window.onload = function() {
 bindClicks();
 init();
+};
