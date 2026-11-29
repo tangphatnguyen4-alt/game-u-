@@ -1,1205 +1,731 @@
-
 <!-- =========================================================
- LIGHTNINGANDLIGHT EXPANSION MODULE
- Version: 1.0
- Dán toàn bộ khối này ngay trước </body>
- Không cần thư viện ngoài.
+ LIGHTNINGANDLIGHT EXTRA MODULE
+ Costume Studio • 2D/3D Preview • Save & Exit • Chess ELO • AI Bot
+ Dán nguyên khối trước </body>
 ========================================================= -->
 
-<style id="llx-style">
-#llx-tab{display:none}
-#llx-tab.llx-active{display:block}
-.llx-panel{
-  background:var(--pn, #202431);
-  border:1px solid #ffffff20;
-  border-radius:14px;
-  padding:15px;
-  margin:12px 0;
-  color:var(--tx, #fff);
-}
-.llx-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.llx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.llx-field{display:grid;gap:5px;margin:8px 0;font-size:13px}
-.llx-field input,.llx-field select,.llx-field textarea{
-  width:100%;box-sizing:border-box;
-}
-.llx-field input[type=color]{height:38px;padding:3px}
-.llx-btn{
-  border:0;border-radius:9px;padding:9px 13px;
-  background:var(--ac,#548cff);color:white;
-  cursor:pointer;font-weight:600;
-}
-.llx-btn:hover{filter:brightness(1.12)}
-.llx-btn.secondary{background:#687386}
-.llx-btn.danger{background:#bd4141}
-.llx-muted{opacity:.7;font-size:12px;line-height:1.5}
-.llx-preview{
-  min-height:330px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#171b25,#343d50);
-  border-radius:12px;overflow:hidden;
-}
-#llx-canvas{
-  max-width:100%;height:auto;background:#f5f1e8;
-  border-radius:8px;touch-action:none;
-}
-#llx-avatar{
-  width:190px;height:290px;position:relative;
-  transform-style:preserve-3d;
-  animation:llx-rotate 9s linear infinite;
-}
-@keyframes llx-rotate{
-  from{transform:rotateY(0deg)}
-  to{transform:rotateY(360deg)}
-}
-.llx-head{
-  position:absolute;top:0;left:69px;width:52px;height:58px;
-  border-radius:45%;background:#d9a77f;
-}
-.llx-body{
-  position:absolute;top:62px;left:42px;width:106px;height:125px;
-  clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);
-  background:var(--llx-cloth,#4c8bdb);
-}
-.llx-arm{
-  position:absolute;top:68px;width:34px;height:112px;
-  background:var(--llx-cloth,#4c8bdb);border-radius:16px;
-}
-.llx-arm.left{left:12px;transform:rotate(8deg)}
-.llx-arm.right{right:12px;transform:rotate(-8deg)}
-.llx-legs{position:absolute;top:182px;left:53px;display:flex;gap:8px}
-.llx-leg{width:36px;height:100px;background:#33415d;border-radius:8px}
-.llx-shoes{position:absolute;top:275px;left:45px;display:flex;gap:8px}
-.llx-shoes span{width:45px;height:14px;background:#20242b;border-radius:10px}
-.llx-item{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:8px;padding:10px;margin:7px 0;border-radius:9px;
-  background:#ffffff0d;
-}
-.llx-rank{
-  display:grid;grid-template-columns:42px 1fr auto;
-  gap:8px;padding:9px;border-bottom:1px solid #ffffff20;
-}
-.llx-stat{
-  min-width:90px;padding:10px;border-radius:10px;
-  background:#ffffff10;
-}
-.llx-stat strong{font-size:20px;display:block}
-.llx-danger{background:#b53e3e!important}
-@media(max-width:720px){
-  .llx-grid{grid-template-columns:1fr}
-}
+<style>
+#llx-root{--llx-bg:#101522;--llx-panel:#192235;--llx-line:#2c3a54;--llx-text:#edf3ff;--llx-muted:#9eacc4;--llx-accent:#7c9cff;position:fixed;right:18px;bottom:18px;z-index:99990;color:var(--llx-text);font:14px/1.45 system-ui,Arial,sans-serif}
+#llx-root *{box-sizing:border-box}
+#llx-launch{border:0;border-radius:50px;padding:12px 17px;background:linear-gradient(135deg,#668cff,#9a69ff);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 30px #0008}
+#llx-panel{display:none;width:min(900px,calc(100vw - 24px));height:min(690px,calc(100vh - 90px));background:var(--llx-bg);border:1px solid var(--llx-line);border-radius:18px;box-shadow:0 18px 70px #000b;overflow:hidden;margin-bottom:10px}
+#llx-panel.llx-open{display:flex;flex-direction:column}
+.llx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#182238;border-bottom:1px solid var(--llx-line)}
+.llx-head strong{font-size:16px}
+.llx-close{border:0;border-radius:9px;background:#34415b;color:white;padding:7px 11px;cursor:pointer}
+.llx-tabs{display:flex;gap:6px;padding:9px;overflow-x:auto;border-bottom:1px solid var(--llx-line)}
+.llx-tab{flex:none;border:1px solid var(--llx-line);border-radius:9px;padding:8px 11px;background:#202c42;color:var(--llx-text);cursor:pointer}
+.llx-tab.active{background:#526fca;border-color:#7895f5}
+.llx-page{display:none;overflow:auto;padding:15px;flex:1}
+.llx-page.active{display:block}
+.llx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.llx-card{background:var(--llx-panel);border:1px solid var(--llx-line);border-radius:13px;padding:13px;min-width:0}
+.llx-card h3{margin:0 0 10px;font-size:15px}
+.llx-muted{color:var(--llx-muted);font-size:12px}
+.llx-field{display:grid;gap:5px;margin:9px 0}
+.llx-field label{font-size:12px;color:var(--llx-muted)}
+.llx-field input,.llx-field select,.llx-field textarea{width:100%;min-width:0;border:1px solid var(--llx-line);border-radius:8px;padding:9px;background:#101827;color:var(--llx-text)}
+.llx-btn{border:1px solid #526b9b;background:#2b3e67;color:white;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:650}
+.llx-btn:hover{filter:brightness(1.15)}
+.llx-btn.secondary{background:#263044;border-color:var(--llx-line)}
+.llx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#llx-preview{display:block;width:100%;max-height:370px;background:#e9eef8;border-radius:12px;touch-action:pan-y}
+#llx-design-list{display:grid;gap:7px;margin-top:10px}
+.llx-design{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#111a2a;padding:8px;border-radius:8px}
+#llx-bot-answer{white-space:pre-wrap;background:#111a2a;border:1px solid var(--llx-line);padding:11px;border-radius:9px;min-height:80px;margin-top:10px}
+.llx-stat{font-size:26px;font-weight:850}
+.llx-status{margin-top:8px;color:#a9c4ff;font-size:12px}
+#llx-exit-overlay{display:none;position:fixed;inset:0;z-index:999999;background:#050914eF;align-items:center;justify-content:center;padding:20px}
+#llx-exit-overlay.show{display:flex}
+#llx-exit-box{width:min(420px,100%);background:#192235;color:white;border:1px solid #435477;border-radius:16px;padding:22px;text-align:center}
+@media(max-width:650px){#llx-root{right:8px;bottom:8px}#llx-panel{height:calc(100vh - 75px)}.llx-grid{grid-template-columns:1fr}.llx-head{padding:10px}}
 </style>
 
-<script id="llx-module">
-(function(){
-"use strict";
-
-/* ---------- KHỞI TẠO VÀ TIỆN ÍCH ---------- */
-
-if(window.LLX)return;
-
-const LLX={
-  version:"1.0.0",
-  user:"guest",
-  currentOutfit:null,
-  adaptiveBot:true
-};
-
-window.LLX=LLX;
-
-const $=id=>document.getElementById("llx-"+id);
-
-function currentUser(){
-  try{
-    if(window.me)return String(window.me).toLowerCase();
-  }catch(e){}
-  return "guest";
-}
-
-function storageKey(name){
-  return "llx_"+name+"_"+encodeURIComponent(currentUser());
-}
-
-function readData(key,fallback){
-  try{
-    const value=JSON.parse(localStorage.getItem(key));
-    return value===null?fallback:value;
-  }catch(e){
-    return fallback;
-  }
-}
-
-function saveData(key,value){
-  try{
-    localStorage.setItem(key,JSON.stringify(value));
-    return true;
-  }catch(e){
-    notify("Không thể lưu. Bộ nhớ trình duyệt có thể đã đầy.");
-    return false;
-  }
-}
-
-function notify(message){
-  if(typeof window.nt==="function"){
-    try{window.nt(message);return}catch(e){}
-  }
-  console.info("[LightningAndLight]",message);
-}
-
-/* ---------- TẠO GIAO DIỆN RIÊNG ---------- */
-
-function createInterface(){
-  const nav=document.getElementById("nav");
-  const main=document.querySelector("main");
-
-  if(!nav||!main){
-    console.warn("LLX: Không tìm thấy #nav hoặc main. Kiểm tra cấu trúc website.");
-    return false;
-  }
-
-  if($("tab"))return true;
-
-  const navButton=document.createElement("button");
-  navButton.type="button";
-  navButton.id="llx-nav";
-  navButton.textContent="✨ Xưởng sáng tạo";
-  navButton.className="llx-nav-button";
-  nav.appendChild(navButton);
-
-  const section=document.createElement("section");
-  section.id="llx-tab";
-  section.className="tab";
-
-  section.innerHTML=`
-    <div class="llx-panel">
-      <h2>✨ LightningAndLight Creative Lab</h2>
-      <p class="llx-muted">
-        Xưởng sáng tạo trang phục, thiết kế 2D/3D và quản lý sản phẩm.
-      </p>
-      <div class="llx-row">
-        <button class="llx-btn" id="llx-open-fashion">👕 Xưởng trang phục</button>
-        <button class="llx-btn secondary" id="llx-open-wardrobe">📦 Tủ đồ</button>
-        <button class="llx-btn secondary" id="llx-open-ranking">🏆 Xếp hạng ELO</button>
-      </div>
+<div id="llx-root">
+  <div id="llx-panel">
+    <div class="llx-head">
+      <strong>⚡ LightningAndLight — Extra Studio</strong>
+      <button class="llx-close" id="llx-hide" type="button">Thu gọn</button>
+    </div>
+    <div class="llx-tabs">
+      <button class="llx-tab active" data-page="costume">👕 Trang phục</button>
+      <button class="llx-tab" data-page="chess">♟ ELO cờ vua</button>
+      <button class="llx-tab" data-page="bot">🤖 Bot thông minh</button>
+      <button class="llx-tab" data-page="save">💾 Lưu & thoát</button>
     </div>
 
-    <div class="llx-grid">
-      <div class="llx-panel" id="llx-fashion-panel">
-        <h3>👕 Thiết kế trang phục</h3>
-
-        <div class="llx-field">
-          <label>Tên trang phục</label>
-          <input id="llx-name" maxlength="40" value="Trang phục mới">
-        </div>
-
-        <div class="llx-field">
-          <label>Loại trang phục</label>
-          <select id="llx-type">
-            <option value="shirt">Áo thun</option>
-            <option value="hoodie">Áo hoodie</option>
-            <option value="pants">Quần</option>
-            <option value="cape">Áo choàng</option>
-          </select>
-        </div>
-
-        <div class="llx-grid">
+    <!-- COSTUME STUDIO -->
+    <section class="llx-page active" id="llx-page-costume">
+      <div class="llx-grid">
+        <div class="llx-card">
+          <h3>🎨 Thiết kế trang phục</h3>
+          <div class="llx-field">
+            <label>Tên thiết kế</label>
+            <input id="llx-name" maxlength="32" value="Trang phục mới">
+          </div>
+          <div class="llx-field">
+            <label>Loại trang phục</label>
+            <select id="llx-type">
+              <option value="shirt">Áo thun</option>
+              <option value="hoodie">Hoodie</option>
+              <option value="jacket">Áo khoác</option>
+              <option value="robe">Áo choàng</option>
+              <option value="armor">Giáp fantasy</option>
+              <option value="dress">Váy</option>
+            </select>
+          </div>
           <div class="llx-field">
             <label>Màu chính</label>
-            <input type="color" id="llx-color" value="#4c8bdb">
+            <input id="llx-color" type="color" value="#526cff">
           </div>
           <div class="llx-field">
             <label>Màu phụ</label>
-            <input type="color" id="llx-accent" value="#f3d36b">
+            <input id="llx-secondary" type="color" value="#f4c95d">
+          </div>
+          <div class="llx-field">
+            <label>Họa tiết</label>
+            <select id="llx-pattern">
+              <option value="plain">Trơn</option>
+              <option value="stripes">Sọc</option>
+              <option value="dots">Chấm bi</option>
+              <option value="star">Ngôi sao</option>
+              <option value="cross">Chữ thập</option>
+              <option value="lightning">Tia sét</option>
+            </select>
+          </div>
+          <div class="llx-field">
+            <label>Chữ hoặc biểu tượng trên áo</label>
+            <input id="llx-emblem" maxlength="8" value="LL">
+          </div>
+          <div class="llx-field">
+            <label>Chế độ xem</label>
+            <select id="llx-view">
+              <option value="2d">2D — Mặt trước</option>
+              <option value="3d">3D — Góc phối cảnh</option>
+            </select>
+          </div>
+          <div class="llx-actions">
+            <button class="llx-btn" id="llx-render" type="button">Cập nhật xem trước</button>
+            <button class="llx-btn" id="llx-save-design" type="button">Lưu thiết kế</button>
+            <button class="llx-btn secondary" id="llx-export" type="button">Xuất PNG</button>
+          </div>
+          <div class="llx-status" id="llx-costume-status" aria-live="polite"></div>
+        </div>
+
+        <div class="llx-card">
+          <h3>🧍 Bản xem trước 2D / 3D</h3>
+          <canvas id="llx-preview" width="640" height="520"></canvas>
+          <p class="llx-muted">Bản xem trước 3D là phối cảnh Canvas, phù hợp thiết kế ý tưởng và không phải tệp mô hình 3D chuyên dụng.</p>
+          <h3 style="margin-top:14px">📁 Thiết kế đã lưu</h3>
+          <div id="llx-design-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHESS ELO -->
+    <section class="llx-page" id="llx-page-chess">
+      <div class="llx-grid">
+        <div class="llx-card">
+          <h3>♟ Xếp hạng ELO cá nhân</h3>
+          <div class="llx-muted">Điểm ELO được lưu trên trình duyệt hiện tại.</div>
+          <div class="llx-stat" id="llx-elo">1000</div>
+          <div class="llx-muted" id="llx-elo-rank">Người mới</div>
+          <div class="llx-field">
+            <label>Kết quả ván cờ vừa chơi</label>
+            <select id="llx-result">
+              <option value="1">Thắng</option>
+              <option value="0.5">Hòa</option>
+              <option value="0">Thua</option>
+            </select>
+          </div>
+          <div class="llx-field">
+            <label>ELO đối thủ</label>
+            <input id="llx-opponent" type="number" min="100" max="3000" value="1000">
+          </div>
+          <button class="llx-btn" id="llx-record-match" type="button">Ghi nhận kết quả</button>
+          <div class="llx-status" id="llx-elo-status" aria-live="polite"></div>
+        </div>
+        <div class="llx-card">
+          <h3>📊 Thống kê</h3>
+          <p>Đã ghi nhận: <strong id="llx-matches">0</strong> ván</p>
+          <p>Thắng: <strong id="llx-wins">0</strong></p>
+          <p>Hòa: <strong id="llx-draws">0</strong></p>
+          <p>Thua: <strong id="llx-losses">0</strong></p>
+          <p class="llx-muted">Đây là bộ theo dõi ELO độc lập. Để tự động tính sau mỗi ván, cần gọi hàm tích hợp ở cuối hướng dẫn.</p>
+          <button class="llx-btn secondary" id="llx-elo-reset" type="button">Đặt lại ELO</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART BOT -->
+    <section class="llx-page" id="llx-page-bot">
+      <div class="llx-grid">
+        <div class="llx-card">
+          <h3>🤖 Trợ lý AI</h3>
+          <p class="llx-muted">Bot có thể dùng API đã cấu hình trong phần AI cũ. Nếu chưa có API, bot chuyển sang chế độ trợ giúp cơ bản.</p>
+          <div class="llx-field">
+            <label>Chế độ</label>
+            <select id="llx-bot-mode">
+              <option value="adaptive">Thích ứng trình độ</option>
+              <option value="beginner">Dễ hiểu cho người mới</option>
+              <option value="advanced">Giải thích chuyên sâu</option>
+              <option value="game">Lên ý tưởng làm game</option>
+            </select>
+          </div>
+          <div class="llx-field">
+            <label>Bạn muốn hỏi gì?</label>
+            <textarea id="llx-bot-input" rows="4" placeholder="Ví dụ: Hướng dẫn tôi làm game platformer 2D..."></textarea>
+          </div>
+          <button class="llx-btn" id="llx-ask-bot" type="button">Gửi câu hỏi</button>
+          <div id="llx-bot-answer" aria-live="polite">Xin chào! Mình có thể giúp bạn lên ý tưởng, học lập trình và tìm cách sửa lỗi game.</div>
+          <div class="llx-status" id="llx-bot-status"></div>
+        </div>
+        <div class="llx-card">
+          <h3>🧠 Bot thích ứng</h3>
+          <p>Bot sẽ điều chỉnh cách giải thích dựa trên mức độ câu hỏi bạn chọn.</p>
+          <div class="llx-field">
+            <label>Trình độ hiện tại</label>
+            <select id="llx-skill">
+              <option value="beginner">Mới bắt đầu</option>
+              <option value="intermediate">Biết cơ bản</option>
+              <option value="advanced">Nâng cao</option>
+            </select>
+          </div>
+          <div class="llx-field">
+            <label>Chủ đề ưu tiên</label>
+            <select id="llx-topic">
+              <option>Làm game 2D</option>
+              <option>Làm game 3D</option>
+              <option>HTML, CSS và JavaScript</option>
+              <option>Thiết kế nhân vật</option>
+              <option>Cờ vua</option>
+              <option>Sửa lỗi lập trình</option>
+            </select>
+          </div>
+          <div class="llx-card" style="background:#111a2a">
+            <strong>Gợi ý học tập</strong>
+            <p class="llx-muted" id="llx-learning-tip">Bắt đầu bằng một trò chơi nhỏ, sau đó bổ sung từng tính năng.</p>
           </div>
         </div>
-
-        <div class="llx-field">
-          <label>Họa tiết</label>
-          <select id="llx-pattern">
-            <option value="none">Trơn</option>
-            <option value="stripes">Sọc</option>
-            <option value="dots">Chấm bi</option>
-            <option value="grid">Lưới</option>
-            <option value="stars">Ngôi sao</option>
-          </select>
-        </div>
-
-        <div class="llx-field">
-          <label>Biểu tượng</label>
-          <select id="llx-icon">
-            <option value="none">Không có</option>
-            <option value="star">⭐ Ngôi sao</option>
-            <option value="heart">❤️ Trái tim</option>
-            <option value="bolt">⚡ Tia chớp</option>
-            <option value="crown">👑 Vương miện</option>
-            <option value="flower">🌸 Hoa</option>
-          </select>
-        </div>
-
-        <div class="llx-field">
-          <label>Kích thước</label>
-          <input type="range" id="llx-width" min="70" max="130" value="100">
-        </div>
-
-        <div class="llx-field">
-          <label>Chế độ xem</label>
-          <select id="llx-mode">
-            <option value="2d">Thiết kế 2D</option>
-            <option value="3d">Xem mẫu 3D</option>
-          </select>
-        </div>
-
-        <div class="llx-row">
-          <button class="llx-btn" id="llx-save-outfit">💾 Lưu thiết kế</button>
-          <button class="llx-btn secondary" id="llx-export-png">Xuất PNG</button>
-          <button class="llx-btn secondary" id="llx-export-obj">Xuất OBJ</button>
-        </div>
-
-        <p class="llx-muted" id="llx-fashion-status" aria-live="polite">
-          Thiết kế được lưu trên trình duyệt hiện tại.
-        </p>
       </div>
+    </section>
 
-      <div class="llx-panel">
-        <h3>👀 Bản xem trước</h3>
-        <div class="llx-preview">
-          <canvas id="llx-canvas" width="420" height="420"></canvas>
-
-          <div id="llx-avatar" style="display:none">
-            <div class="llx-head"></div>
-            <div class="llx-arm left"></div>
-            <div class="llx-arm right"></div>
-            <div class="llx-body"></div>
-            <div class="llx-legs">
-              <div class="llx-leg"></div>
-              <div class="llx-leg"></div>
-            </div>
-            <div class="llx-shoes"><span></span><span></span></div>
-          </div>
+    <!-- SAVE / EXIT -->
+    <section class="llx-page" id="llx-page-save">
+      <div class="llx-card">
+        <h3>💾 Lưu dữ liệu và thoát</h3>
+        <p>Dữ liệu của mô-đun này được lưu trên thiết bị bằng localStorage. Hệ thống sẽ tự lưu khi bạn thay đổi thiết kế, cập nhật ELO hoặc rời trang.</p>
+        <div class="llx-actions">
+          <button class="llx-btn" id="llx-save-now" type="button">Lưu ngay</button>
+          <button class="llx-btn" id="llx-exit-game" type="button">Thoát khu vực chơi</button>
         </div>
-        <p class="llx-muted">
-          Mẫu 3D là mô hình xem trước đơn giản. OBJ xuất ra là hình khối cơ bản,
-          có thể tiếp tục chỉnh sửa trong Blender hoặc phần mềm 3D.
-        </p>
+        <p class="llx-status" id="llx-save-status" aria-live="polite"></p>
+        <p class="llx-muted">Lưu ý: Trình duyệt không cho website tự đóng tab mà người chơi đã mở. Nút thoát sẽ lưu dữ liệu và đưa người chơi về giao diện chính của website.</p>
       </div>
-    </div>
+    </section>
+  </div>
+  <button id="llx-launch" type="button">⚡ Extra Studio</button>
+</div>
 
-    <div class="llx-panel" id="llx-wardrobe-panel">
-      <h3>📦 Tủ trang phục của tôi</h3>
-      <div id="llx-wardrobe"></div>
-    </div>
+<div id="llx-exit-overlay">
+  <div id="llx-exit-box">
+    <h2>Đã lưu tiến trình</h2>
+    <p>Dữ liệu của Extra Studio đã được lưu trên thiết bị này.</p>
+    <button class="llx-btn" id="llx-exit-confirm" type="button">Quay về trang chính</button>
+  </div>
+</div>
 
-    <div class="llx-panel" id="llx-ranking-panel">
-      <h3>🏆 Xếp hạng cờ vua ELO</h3>
-      <div class="llx-row">
-        <div class="llx-stat"><strong id="llx-elo">1000</strong><small>ELO</small></div>
-        <div class="llx-stat"><strong id="llx-matches">0</strong><small>Ván đấu</small></div>
-        <div class="llx-stat"><strong id="llx-wins">0</strong><small>Thắng</small></div>
-        <div class="llx-stat"><strong id="llx-losses">0</strong><small>Thua</small></div>
-        <div class="llx-stat"><strong id="llx-draws">0</strong><small>Hòa</small></div>
-      </div>
-      <p class="llx-muted">
-        Bảng xếp hạng hiện được lưu trên trình duyệt. Muốn có bảng toàn cầu
-        cần máy chủ và cơ sở dữ liệu dùng chung.
-      </p>
-      <div id="llx-leaderboard"></div>
-    </div>
+<script>
+(function(){
+  "use strict";
 
-    <div class="llx-panel">
-      <h3>🧠 Bot cờ vua thích ứng</h3>
-      <label>
-        <input type="checkbox" id="llx-adaptive" checked>
-        Tự điều chỉnh độ khó theo ELO
-      </label>
-      <p class="llx-muted" id="llx-bot-description"></p>
-      <button class="llx-btn secondary" id="llx-bot-profile">Xem cấu hình bot</button>
-      <pre id="llx-bot-output" style="white-space:pre-wrap"></pre>
-    </div>
+  /* Không tạo bản thứ hai nếu mô-đun đã được nạp. */
+  if(window.LLXExtra && window.LLXExtra.loaded) return;
 
-    <div class="llx-panel">
-      <h3>💾 Trạng thái lưu dữ liệu</h3>
-      <p class="llx-muted">
-        Tài khoản, thiết kế, ELO và dữ liệu do mô-đun này quản lý được lưu
-        bằng localStorage trên thiết bị hiện tại.
-      </p>
-      <button class="llx-btn secondary" id="llx-save-all">Lưu dữ liệu ngay</button>
-    </div>
-  `;
+  const STORE_KEY = "LLX_EXTRA_DATA_V1";
+  const $ = id => document.getElementById(id);
 
-  main.appendChild(section);
-
-  navButton.addEventListener("click",()=>{
-    document.querySelectorAll("#nav button").forEach(b=>b.classList.remove("on"));
-    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));
-    navButton.classList.add("on");
-    section.classList.add("llx-active");
-    section.classList.add("on");
-  });
-
-  return true;
-}
-
-/* ---------- XƯỞNG TRANG PHỤC 2D/3D ---------- */
-
-let outfit={
-  id:"",
-  name:"Trang phục mới",
-  type:"shirt",
-  color:"#4c8bdb",
-  accent:"#f3d36b",
-  pattern:"none",
-  icon:"none",
-  width:100
-};
-
-function readOutfitControls(){
-  outfit.name=$("name").value.trim().slice(0,40)||"Trang phục mới";
-  outfit.type=$("type").value;
-  outfit.color=$("color").value;
-  outfit.accent=$("accent").value;
-  outfit.pattern=$("pattern").value;
-  outfit.icon=$("icon").value;
-  outfit.width=Number($("width").value)||100;
-}
-
-function drawOutfit(){
-  const canvas=$("canvas");
-  if(!canvas)return;
-
-  const ctx=canvas.getContext("2d");
-  ctx.clearRect(0,0,420,420);
-  ctx.fillStyle="#f5f1e8";
-  ctx.fillRect(0,0,420,420);
-
-  ctx.fillStyle="#343434";
-  ctx.font="14px Arial";
-  ctx.fillText("LIGHTNINGANDLIGHT - "+outfit.name,12,24);
-
-  const center=210;
-  const top=70;
-  const width=(outfit.type==="pants"?150:210)*outfit.width/100;
-
-  ctx.fillStyle=outfit.color;
-  ctx.strokeStyle="#252525";
-  ctx.lineWidth=4;
-
-  if(outfit.type==="pants"){
-    ctx.beginPath();
-    ctx.moveTo(center-width/2,top);
-    ctx.lineTo(center+width/2,top);
-    ctx.lineTo(center+width*.42,350);
-    ctx.lineTo(center+10,350);
-    ctx.lineTo(center,180);
-    ctx.lineTo(center-10,350);
-    ctx.lineTo(center-width*.42,350);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  }else{
-    ctx.beginPath();
-    ctx.moveTo(center-width*.28,top);
-    ctx.lineTo(center+width*.28,top);
-    ctx.lineTo(center+width*.5,top+65);
-    ctx.lineTo(center+width*.38,top+95);
-    ctx.lineTo(center+width*.34,top+280);
-    ctx.lineTo(center-width*.34,top+280);
-    ctx.lineTo(center-width*.38,top+95);
-    ctx.lineTo(center-width*.5,top+65);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    if(outfit.type==="hoodie"){
-      ctx.beginPath();
-      ctx.arc(center,top+3,34,Math.PI,0);
-      ctx.fillStyle=outfit.accent;
-      ctx.fill();
-    }
-
-    if(outfit.type==="cape"){
-      ctx.globalAlpha=.4;
-      ctx.fillStyle=outfit.accent;
-      ctx.beginPath();
-      ctx.moveTo(center-width*.28,top);
-      ctx.lineTo(center+width*.28,top);
-      ctx.lineTo(center+width*.55,top+280);
-      ctx.lineTo(center-width*.55,top+280);
-      ctx.closePath();
-      ctx.fill();
-      ctx.globalAlpha=1;
-    }
-  }
-
-  ctx.save();
-  ctx.fillStyle=outfit.accent;
-  ctx.strokeStyle=outfit.accent;
-  ctx.lineWidth=5;
-
-  if(outfit.pattern==="stripes"){
-    for(let y=top+90;y<top+260;y+=32){
-      ctx.beginPath();
-      ctx.moveTo(center-width*.3,y);
-      ctx.lineTo(center+width*.3,y);
-      ctx.stroke();
-    }
-  }
-
-  if(outfit.pattern==="dots"){
-    for(let y=top+80;y<top+260;y+=38){
-      for(let x=center-width*.25;x<center+width*.25;x+=38){
-        ctx.beginPath();
-        ctx.arc(x,y,5,0,Math.PI*2);
-        ctx.fill();
-      }
-    }
-  }
-
-  if(outfit.pattern==="grid"){
-    for(let y=top+80;y<top+260;y+=28){
-      ctx.beginPath();
-      ctx.moveTo(center-width*.3,y);
-      ctx.lineTo(center+width*.3,y);
-      ctx.stroke();
-    }
-    for(let x=center-width*.3;x<center+width*.3;x+=28){
-      ctx.beginPath();
-      ctx.moveTo(x,top+80);
-      ctx.lineTo(x,top+260);
-      ctx.stroke();
-    }
-  }
-
-  if(outfit.pattern==="stars"){
-    ctx.font="22px Arial";
-    for(let y=top+110;y<top+250;y+=65){
-      ctx.fillText("✦",center-45,y);
-      ctx.fillText("✦",center+25,y);
-    }
-  }
-
-  const icons={
-    star:"★",heart:"♥",bolt:"⚡",crown:"♛",flower:"✿"
+  const defaults = {
+    designs: [],
+    elo: 1000,
+    matches: { wins:0, draws:0, losses:0 },
+    bot: { skill:"beginner", topic:"Làm game 2D" },
+    lastSave: null
   };
 
-  if(icons[outfit.icon]){
-    ctx.font="54px Arial";
+  function readData(){
+    try{
+      const raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return structuredCloneSafe(defaults);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredCloneSafe(defaults),
+        ...parsed,
+        matches:{...defaults.matches,...(parsed.matches||{})},
+        bot:{...defaults.bot,...(parsed.bot||{})},
+        designs:Array.isArray(parsed.designs)?parsed.designs:[]
+      };
+    }catch(error){
+      console.warn("[LLX] Không đọc được dữ liệu:",error);
+      return structuredCloneSafe(defaults);
+    }
+  }
+
+  function structuredCloneSafe(value){
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  let data = readData();
+
+  function saveData(){
+    try{
+      data.lastSave = new Date().toISOString();
+      localStorage.setItem(STORE_KEY,JSON.stringify(data));
+      const status = $("llx-save-status");
+      if(status) status.textContent = "Đã lưu lúc " + new Date().toLocaleTimeString();
+      return true;
+    }catch(error){
+      console.error("[LLX] Lỗi lưu dữ liệu:",error);
+      const status = $("llx-save-status");
+      if(status) status.textContent = "Không thể lưu. Có thể bộ nhớ trình duyệt đã đầy hoặc bị chặn.";
+      return false;
+    }
+  }
+
+  /* Tab riêng, không can thiệp hệ thống tab cũ. */
+  const panel = $("llx-panel");
+  $("llx-launch").addEventListener("click",()=>panel.classList.toggle("llx-open"));
+  $("llx-hide").addEventListener("click",()=>panel.classList.remove("llx-open"));
+
+  document.querySelectorAll("#llx-root .llx-tab").forEach(button=>{
+    button.addEventListener("click",()=>{
+      document.querySelectorAll("#llx-root .llx-tab").forEach(x=>x.classList.remove("active"));
+      document.querySelectorAll("#llx-root .llx-page").forEach(x=>x.classList.remove("active"));
+      button.classList.add("active");
+      const page = $("llx-page-"+button.dataset.page);
+      if(page) page.classList.add("active");
+    });
+  });
+
+  /* ================ COSTUME / 2D / 3D ================ */
+  const canvas = $("llx-preview");
+  const ctx = canvas.getContext("2d");
+
+  function getDesign(){
+    return {
+      name:$("llx-name").value.trim() || "Thiết kế chưa đặt tên",
+      type:$("llx-type").value,
+      color:$("llx-color").value,
+      secondary:$("llx-secondary").value,
+      pattern:$("llx-pattern").value,
+      emblem:$("llx-emblem").value.slice(0,8),
+      view:$("llx-view").value
+    };
+  }
+
+  function drawDesign(){
+    const d = getDesign();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#e9eef8";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#28354d";
+    ctx.font="bold 22px system-ui";
     ctx.textAlign="center";
-    ctx.fillText(icons[outfit.icon],center,top+180);
-  }
-
-  ctx.restore();
-}
-
-function updateOutfitPreview(){
-  const mode=$("mode").value;
-  $("canvas").style.display=mode==="2d"?"block":"none";
-  $("avatar").style.display=mode==="3d"?"block":"none";
-
-  document.querySelectorAll("#llx-avatar .llx-body,#llx-avatar .llx-arm")
-    .forEach(el=>el.style.background=outfit.color);
-
-  drawOutfit();
-}
-
-function fillOutfitControls(){
-  $("name").value=outfit.name;
-  $("type").value=outfit.type;
-  $("color").value=outfit.color;
-  $("accent").value=outfit.accent;
-  $("pattern").value=outfit.pattern;
-  $("icon").value=outfit.icon;
-  $("width").value=outfit.width;
-  updateOutfitPreview();
-}
-
-function getWardrobe(){
-  const items=readData(storageKey("wardrobe"),[]);
-  return Array.isArray(items)?items:[];
-}
-
-function renderWardrobe(){
-  const box=$("wardrobe");
-  box.innerHTML="";
-
-  const items=getWardrobe();
-
-  if(!items.length){
-    box.textContent="Bạn chưa lưu trang phục nào.";
-    return;
-  }
-
-  items.forEach((item,index)=>{
-    const row=document.createElement("div");
-    row.className="llx-item";
-
-    const name=document.createElement("span");
-    name.textContent="👕 "+item.name+" ("+item.type+")";
-
-    const actions=document.createElement("span");
-    actions.className="llx-row";
-
-    const load=document.createElement("button");
-    load.className="llx-btn secondary";
-    load.textContent="Mở";
-    load.onclick=()=>{
-      outfit=Object.assign({},item);
-      fillOutfitControls();
-    };
-
-    const remove=document.createElement("button");
-    remove.className="llx-btn danger";
-    remove.textContent="Xóa";
-    remove.onclick=()=>{
-      const updated=getWardrobe();
-      updated.splice(index,1);
-      saveData(storageKey("wardrobe"),updated);
-      renderWardrobe();
-    };
-
-    actions.append(load,remove);
-    row.append(name,actions);
-    box.appendChild(row);
-  });
-}
-
-function saveOutfit(){
-  readOutfitControls();
-
-  const items=getWardrobe();
-  outfit.id=outfit.id||("outfit_"+Date.now());
-
-  const index=items.findIndex(x=>x.id===outfit.id);
-
-  if(index>=0)items[index]=Object.assign({},outfit);
-  else items.unshift(Object.assign({},outfit));
-
-  if(saveData(storageKey("wardrobe"),items)){
-    $("fashion-status").textContent="Đã lưu trang phục: "+outfit.name;
-    renderWardrobe();
-  }
-}
-
-function exportPNG(){
-  readOutfitControls();
-  $("mode").value="2d";
-  updateOutfitPreview();
-
-  $("canvas").toBlob(blob=>{
-    if(!blob)return;
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="lightningandlight-outfit.png";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
-  });
-}
-
-function exportOBJ(){
-  readOutfitControls();
-
-  const scale=outfit.width/100;
-  const vertices=[
-    [-.43*scale,.58,.18],
-    [.43*scale,.58,.18],
-    [.31*scale,-.58,.18],
-    [-.31*scale,-.58,.18],
-    [-.43*scale,.58,-.18],
-    [.43*scale,.58,-.18],
-    [.31*scale,-.58,-.18],
-    [-.31*scale,-.58,-.18]
-  ];
-
-  const faces=[
-    [1,2,3,4],[5,8,7,6],
-    [1,5,6,2],[2,6,7,3],
-    [3,7,8,4],[5,1,4,8]
-  ];
-
-  const obj=[
-    "# LightningAndLight outfit",
-    "o "+outfit.name.replace(/\s+/g,"_"),
-    ...vertices.map(v=>"v "+v.join(" ")),
-    ...faces.map(f=>"f "+f.join(" "))
-  ].join("\n");
-
-  const blob=new Blob([obj],{type:"text/plain"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="lightningandlight-outfit.obj";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-
-  $("fashion-status").textContent=
-    "Đã xuất OBJ dạng hình khối cơ bản. Hãy mở bằng phần mềm 3D để chỉnh sửa thêm.";
-}
-
-function bindFashion(){
-  ["name","type","color","accent","pattern","icon","width","mode"].forEach(id=>{
-    $(id).addEventListener("input",()=>{
-      readOutfitControls();
-      updateOutfitPreview();
-    });
-    $(id).addEventListener("change",()=>{
-      readOutfitControls();
-      updateOutfitPreview();
-    });
-  });
-
-  $("save-outfit").onclick=saveOutfit;
-  $("export-png").onclick=exportPNG;
-  $("export-obj").onclick=exportOBJ;
-
-  $("open-fashion").onclick=()=>$("fashion-panel").scrollIntoView({behavior:"smooth"});
-  $("open-wardrobe").onclick=()=>$("wardrobe-panel").scrollIntoView({behavior:"smooth"});
-  $("open-ranking").onclick=()=>$("ranking-panel").scrollIntoView({behavior:"smooth"});
-
-  fillOutfitControls();
-  renderWardrobe();
-}
-
-/* ---------- HỆ THỐNG ELO CỜ VUA ---------- */
-
-function eloKey(){
-  return storageKey("chess_elo");
-}
-
-function getElo(){
-  return Object.assign({
-    rating:1000,
-    matches:0,
-    wins:0,
-    losses:0,
-    draws:0
-  },readData(eloKey(),{}));
-}
-
-function expectedScore(player,opponent){
-  return 1/(1+Math.pow(10,(opponent-player)/400));
-}
-
-function calculateElo(player,opponent,result){
-  const score=result==="win"?1:result==="draw"?.5:0;
-  const k=player.matches<20?32:20;
-
-  return Math.max(
-    100,
-    Math.round(
-      player.rating+k*(score-expectedScore(player.rating,opponent))
-    )
-  );
-}
-
-/*
- Gọi LLX.recordChessResult("win") khi người chơi thắng.
- Gọi LLX.recordChessResult("loss") khi người chơi thua.
- Gọi LLX.recordChessResult("draw") khi hòa.
-*/
-
-LLX.recordChessResult=function(result,opponentRating=1000){
-  if(!["win","loss","draw"].includes(result)){
-    console.warn("Kết quả ELO không hợp lệ.");
-    return null;
-  }
-
-  const data=getElo();
-  const before=data.rating;
-
-  data.rating=calculateElo(data,Number(opponentRating)||1000,result);
-  data.matches++;
-
-  if(result==="win")data.wins++;
-  if(result==="loss")data.losses++;
-  if(result==="draw")data.draws++;
-
-  saveData(eloKey(),data);
-  renderElo();
-
-  notify("ELO: "+before+" → "+data.rating);
-  return data.rating;
-};
-
-function renderElo(){
-  const data=getElo();
-
-  $("elo").textContent=data.rating;
-  $("matches").textContent=data.matches;
-  $("wins").textContent=data.wins;
-  $("losses").textContent=data.losses;
-  $("draws").textContent=data.draws;
-
-  const key=storageKey("leaderboard");
-  const board=readData(key,{});
-
-  board[currentUser()]={
-    name:currentUser()==="guest"?"Khách":currentUser().split("@")[0],
-    rating:data.rating,
-    matches:data.matches,
-    wins:data.wins
-  };
-
-  saveData(key,board);
-
-  const sorted=Object.entries(board)
-    .map(([id,value])=>({id,...value}))
-    .sort((a,b)=>b.rating-a.rating)
-    .slice(0,10);
-
-  const container=$("leaderboard");
-  container.innerHTML="";
-
-  sorted.forEach((player,index)=>{
-    const row=document.createElement("div");
-    row.className="llx-rank";
-
-    const rank=document.createElement("b");
-    rank.textContent="#"+(index+1);
-
-    const name=document.createElement("span");
-    name.textContent=player.name;
-
-    const rating=document.createElement("strong");
-    rating.textContent=player.rating+" ELO";
-
-    row.append(rank,name,rating);
-    container.appendChild(row);
-  });
-}
-
-/* ---------- BOT THÍCH ỨNG ---------- */
-
-LLX.getBotProfile=function(){
-  const rating=getElo().rating;
-
-  let profile;
-
-  if(rating<800){
-    profile={
-      level:"Dễ",
-      depth:1,
-      description:"Bot ưu tiên nước đi đơn giản và dễ học."
-    };
-  }else if(rating<1200){
-    profile={
-      level:"Trung bình",
-      depth:2,
-      description:"Bot tìm kiếm các nước đi cơ bản."
-    };
-  }else if(rating<1600){
-    profile={
-      level:"Khá",
-      depth:3,
-      description:"Bot tìm kiếm sâu hơn và cân nhắc chiến thuật."
-    };
-  }else{
-    profile={
-      level:"Khó",
-      depth:4,
-      description:"Bot sử dụng mức tìm kiếm sâu nhất được mô-đun đề xuất."
-    };
-  }
-
-  return profile;
-};
-
-function renderBotProfile(){
-  const profile=LLX.getBotProfile();
-
-  $("bot-description").textContent=
-    "Trình độ đề xuất: "+profile.level+
-    " · Độ sâu đề xuất: "+profile.depth;
-
-  $("bot-output").textContent=JSON.stringify(profile,null,2);
-}
-
-/*
- Nếu website cũ có select #lvl và hàm window.bot(),
- mô-đun có thể tạm điều chỉnh #lvl khi bot được gọi.
- Không thay thế thuật toán chơi cờ hiện có.
-*/
-
-function connectAdaptiveBot(){
-  const original=window.bot;
-
-  if(typeof original!=="function"||original.__llxWrapped)return;
-
-  function wrappedBot(){
-    const enabled=$("adaptive")&&$("adaptive").checked;
-    const levelSelect=document.getElementById("lvl");
-
-    if(!enabled||!levelSelect){
-      return original.apply(this,arguments);
-    }
-
-    const oldValue=levelSelect.value;
-    const profile=LLX.getBotProfile();
-
-    const levelMap={
-      "Dễ":"1",
-      "Trung bình":"2",
-      "Khá":"3",
-      "Khó":"4"
-    };
-
-    if(Array.from(levelSelect.options).some(o=>o.value===levelMap[profile.level])){
-      levelSelect.value=levelMap[profile.level];
-    }
-
-    try{
-      return original.apply(this,arguments);
-    }finally{
-      levelSelect.value=oldValue;
+    ctx.fillText(d.view==="3d"?"3D PREVIEW":"2D DESIGN",320,38);
+
+    if(d.view==="3d"){
+      ctx.save();
+      ctx.translate(320,245);
+      ctx.transform(1,0,-0.28,1,0,0);
+      drawGarment(d,-120,-140,240,285);
+      ctx.restore();
+      ctx.fillStyle="#51617c";
+      ctx.font="14px system-ui";
+      ctx.fillText("Góc phối cảnh mô phỏng",320,470);
+    }else{
+      drawGarment(d,200,100,240,300);
+      ctx.fillStyle="#51617c";
+      ctx.font="14px system-ui";
+      ctx.fillText("Mặt trước trang phục",320,465);
     }
   }
 
-  wrappedBot.__llxWrapped=true;
-  window.bot=wrappedBot;
-}
+  function drawGarment(d,x,y,w,h){
+    const c = d.color;
+    const s = d.secondary;
 
-/*
- Tự nhận biết kết quả nếu website cũ có #status,
- window.over và window.mode.
- Nếu game có cấu trúc khác, hãy gọi LLX.recordChessResult()
- từ hàm kết thúc ván cờ.
-*/
+    ctx.save();
+    ctx.fillStyle="#c6cfdd";
+    ctx.beginPath();
+    ctx.ellipse(x+w/2,y+h+18,w*.46,14,0,0,Math.PI*2);
+    ctx.fill();
 
-let lastRecordedGame=false;
+    ctx.fillStyle=c;
+    ctx.strokeStyle="#29344a";
+    ctx.lineWidth=5;
+    ctx.lineJoin="round";
 
-function checkChessResult(){
-  if(lastRecordedGame)return;
-  if(!window.over||window.mode!=="bot")return;
-
-  const status=document.getElementById("status");
-  if(!status)return;
-
-  const text=status.textContent.toLowerCase();
-  let result=null;
-
-  if(/trắng thắng|bạn thắng|you win/.test(text)){
-    result="win";
-  }else if(/đen thắng|bot thắng|you lose/.test(text)){
-    result="loss";
-  }else if(/hòa|hoa co|stalemate|draw/.test(text)){
-    result="draw";
-  }
-
-  if(result){
-    lastRecordedGame=true;
-    LLX.recordChessResult(result,1000);
-  }
-}
-
-function connectChess(){
-  const status=document.getElementById("status");
-
-  if(status){
-    const observer=new MutationObserver(checkChessResult);
-    observer.observe(status,{childList:true,subtree:true,characterData:true});
-  }
-
-  const newGame=document.getElementById("newg");
-  if(newGame){
-    newGame.addEventListener("click",()=>{
-      lastRecordedGame=false;
-    });
-  }
-
-  const moveFunction=window.mv;
-
-  if(typeof moveFunction==="function"&&!moveFunction.__llxWrapped){
-    const wrapped=function(){
-      const result=moveFunction.apply(this,arguments);
-      setTimeout(checkChessResult,50);
-      return result;
-    };
-
-    wrapped.__llxWrapped=true;
-    window.mv=wrapped;
-  }
-
-  connectAdaptiveBot();
-  renderElo();
-}
-
-/* ---------- THOÁT GAME VÀ LƯU DỮ LIỆU ---------- */
-
-/*
- Game iframe có thể hỗ trợ giao thức:
- window.LLGameSave.save({level:5,score:100});
- window.LLGameSave.load();
-
- Game cần lắng nghe sự kiện "llx-load" để nhận dữ liệu.
-*/
-
-let activeGameId="unknown";
-
-function savePlatformProgress(){
-  try{
-    if(typeof window.localSaveProgress==="function"){
-      window.localSaveProgress();
+    ctx.beginPath();
+    if(d.type==="robe" || d.type==="dress"){
+      ctx.moveTo(x+w*.30,y+15);ctx.lineTo(x+w*.70,y+15);
+      ctx.lineTo(x+w*.92,y+h);ctx.lineTo(x+w*.08,y+h);
+    }else{
+      ctx.moveTo(x+w*.28,y+15);ctx.lineTo(x+w*.72,y+15);
+      ctx.lineTo(x+w*.98,y+65);ctx.lineTo(x+w*.82,y+105);
+      ctx.lineTo(x+w*.75,y+80);ctx.lineTo(x+w*.75,y+h);
+      ctx.lineTo(x+w*.25,y+h);ctx.lineTo(x+w*.25,y+80);
+      ctx.lineTo(x+w*.18,y+105);ctx.lineTo(x+w*.02,y+65);
     }
-    if(typeof window.saveProgress==="function"){
-      window.saveProgress();
+    ctx.closePath();ctx.fill();ctx.stroke();
+
+    if(d.type==="hoodie"){
+      ctx.fillStyle=s;
+      ctx.beginPath();ctx.arc(x+w/2,y+20,34,Math.PI,0);ctx.fill();
     }
-  }catch(error){
-    console.warn("LLX save:",error);
-  }
-
-  const sessions=readData(storageKey("sessions"),{});
-  sessions[activeGameId]={
-    lastPlayed:Date.now(),
-    updatedAt:new Date().toISOString()
-  };
-
-  saveData(storageKey("sessions"),sessions);
-}
-
-function addExitButton(){
-  const card=document.getElementById("playCard");
-  if(!card||document.getElementById("llx-exit-game"))return;
-
-  const header=card.querySelector(".row")||card;
-
-  const button=document.createElement("button");
-  button.id="llx-exit-game";
-  button.className="llx-btn danger";
-  button.textContent="Thoát game & lưu";
-
-  button.addEventListener("click",exitGame);
-  header.appendChild(button);
-}
-
-function exitGame(){
-  const frame=document.getElementById("playFrame");
-
-  if(frame&&frame.contentWindow){
-    try{
-      frame.contentWindow.postMessage({
-        type:"LLX_SAVE_REQUEST",
-        gameId:activeGameId
-      },"*");
-    }catch(e){}
-  }
-
-  savePlatformProgress();
-
-  if(frame){
-    try{
-      frame.srcdoc=
-        '<!doctype html><html><body style="background:#171717;color:white;font:16px Arial;padding:20px">Đã thoát game.</body></html>';
-    }catch(e){}
-  }
-
-  const card=document.getElementById("playCard");
-  if(card)card.style.display="none";
-
-  notify("Đã lưu dữ liệu nền tảng và thoát game.");
-}
-
-/* Nhận dữ liệu lưu từ game iframe. */
-
-window.addEventListener("message",event=>{
-  const frame=document.getElementById("playFrame");
-
-  if(!frame||event.source!==frame.contentWindow)return;
-
-  const data=event.data;
-
-  if(!data||typeof data!=="object")return;
-
-  if(data.type==="LLX_GAME_SAVE"){
-    const state=data.state||{};
-
-    let serialized;
-    try{
-      serialized=JSON.stringify(state);
-    }catch(e){
-      return;
+    if(d.type==="jacket" || d.type==="armor"){
+      ctx.strokeStyle=s;ctx.lineWidth=8;
+      ctx.beginPath();ctx.moveTo(x+w/2,y+35);ctx.lineTo(x+w/2,y+h-8);ctx.stroke();
+    }
+    if(d.type==="armor"){
+      ctx.fillStyle=s;
+      ctx.fillRect(x+w*.15,y+110,w*.7,18);
+      ctx.fillRect(x+w*.12,y+40,w*.18,45);
+      ctx.fillRect(x+w*.70,y+40,w*.18,45);
     }
 
-    if(serialized.length>50000){
-      notify("Dữ liệu game quá lớn, không thể lưu.");
-      return;
-    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x,y,w,h);
+    ctx.clip();
+    ctx.strokeStyle=s;
+    ctx.fillStyle=s;
+    ctx.lineWidth=7;
 
-    const saves=readData(storageKey("game_saves"),{});
-
-    saves[activeGameId]={
-      state:state,
-      updatedAt:Date.now()
-    };
-
-    saveData(storageKey("game_saves"),saves);
-  }
-
-  if(data.type==="LLX_GAME_LOAD_REQUEST"){
-    const saves=readData(storageKey("game_saves"),{});
-    const saved=saves[activeGameId];
-
-    frame.contentWindow.postMessage({
-      type:"LLX_GAME_LOAD",
-      gameId:activeGameId,
-      state:saved?saved.state:null
-    },"*");
-  }
-});
-
-/*
- Thêm cầu nối lưu dữ liệu vào srcdoc của game.
- Các game cũ không sử dụng cầu nối vẫn chạy như trước,
- nhưng không thể tự lưu tiến trình nội bộ nếu không hỗ trợ.
-*/
-
-function addGameSaveBridge(source,id){
-  if(!source||typeof source!=="string")return source;
-
-  const bridge=`
-  <script>
-  (function(){
-    window.LLGameSave={
-      save:function(state){
-        parent.postMessage({
-          type:"LLX_GAME_SAVE",
-          gameId:${JSON.stringify(id)},
-          state:state||{}
-        },"*");
-      },
-      load:function(){
-        parent.postMessage({
-          type:"LLX_GAME_LOAD_REQUEST",
-          gameId:${JSON.stringify(id)}
-        },"*");
+    if(d.pattern==="stripes"){
+      for(let i=-h;i<w+h;i+=34){
+        ctx.beginPath();ctx.moveTo(x+i,y);ctx.lineTo(x+i-h,y+h);ctx.stroke();
       }
-    };
+    }else if(d.pattern==="dots"){
+      for(let yy=y+35;yy<y+h;yy+=48)
+        for(let xx=x+30;xx<x+w;xx+=48){
+          ctx.beginPath();ctx.arc(xx,yy,7,0,Math.PI*2);ctx.fill();
+        }
+    }else if(d.pattern==="star"){
+      drawStar(ctx,x+w/2,y+h*.58,34,s);
+    }else if(d.pattern==="cross"){
+      ctx.fillRect(x+w/2-9,y+h*.42,18,65);
+      ctx.fillRect(x+w/2-32,y+h*.42+18,64,18);
+    }else if(d.pattern==="lightning"){
+      ctx.beginPath();
+      ctx.moveTo(x+w*.58,y+h*.32);ctx.lineTo(x+w*.40,y+h*.58);
+      ctx.lineTo(x+w*.52,y+h*.58);ctx.lineTo(x+w*.42,y+h*.78);
+      ctx.lineTo(x+w*.68,y+h*.49);ctx.lineTo(x+w*.55,y+h*.49);
+      ctx.closePath();ctx.fill();
+    }
 
-    window.addEventListener("message",function(event){
-      if(!event.data||event.data.type!=="LLX_GAME_LOAD")return;
-      if(event.data.gameId!==${JSON.stringify(id)})return;
+    ctx.restore();
 
-      window.dispatchEvent(new CustomEvent("llx-load",{
-        detail:event.data.state
-      }));
+    ctx.fillStyle=s;
+    ctx.font="bold 28px system-ui";
+    ctx.textAlign="center";
+    ctx.fillText(d.emblem,x+w/2,y+h*.48);
+    ctx.restore();
+  }
+
+  function drawStar(c,x,y,r,color){
+    c.save();c.fillStyle=color;c.beginPath();
+    for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5;
+      const rr=i%2===0?r:r*.45;
+      const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;
+      if(i===0)c.moveTo(px,py);else c.lineTo(px,py);
+    }
+    c.closePath();c.fill();c.restore();
+  }
+
+  ["llx-render","llx-view"].forEach(id=>{
+    $(id).addEventListener("click",drawDesign);
+    $(id).addEventListener("change",drawDesign);
+  });
+  ["llx-name","llx-type","llx-color","llx-secondary","llx-pattern","llx-emblem"].forEach(id=>{
+    $(id).addEventListener("input",drawDesign);
+    $(id).addEventListener("change",drawDesign);
+  });
+
+  function renderDesignList(){
+    const host=$("llx-design-list");
+    host.innerHTML="";
+    if(!data.designs.length){
+      host.textContent="Chưa có thiết kế nào được lưu.";
+      return;
+    }
+    data.designs.forEach((design,index)=>{
+      const row=document.createElement("div");
+      row.className="llx-design";
+      const title=document.createElement("span");
+      title.textContent=design.name+" · "+(design.view||"2d").toUpperCase();
+      const actions=document.createElement("span");
+      const load=document.createElement("button");
+      load.className="llx-btn secondary";load.textContent="Mở";
+      load.type="button";
+      load.addEventListener("click",()=>{
+        $("llx-name").value=design.name;
+        $("llx-type").value=design.type;
+        $("llx-color").value=design.color;
+        $("llx-secondary").value=design.secondary;
+        $("llx-pattern").value=design.pattern;
+        $("llx-emblem").value=design.emblem;
+        $("llx-view").value=design.view;
+        drawDesign();
+      });
+      const del=document.createElement("button");
+      del.className="llx-btn secondary";del.textContent="Xóa";
+      del.type="button";
+      del.addEventListener("click",()=>{
+        data.designs.splice(index,1);saveData();renderDesignList();
+      });
+      actions.append(load,del);row.append(title,actions);host.append(row);
     });
-  })();
-  <\/script>`;
-
-  if(/<\/body>/i.test(source)){
-    return source.replace(/<\/body>/i,bridge+"</body>");
   }
 
-  return source+bridge;
-}
+  $("llx-save-design").addEventListener("click",()=>{
+    const design=getDesign();
+    const index=data.designs.findIndex(x=>x.name===design.name);
+    if(index>=0)data.designs[index]=design;
+    else data.designs.unshift(design);
+    data.designs=data.designs.slice(0,50);
+    saveData();renderDesignList();
+    $("llx-costume-status").textContent="Đã lưu thiết kế trên thiết bị này.";
+  });
 
-/*
- Tích hợp tùy chọn với hàm playG() của website cũ.
- Chỉ áp dụng khi tìm thấy hàm và iframe tương ứng.
-*/
-
-function connectGameLauncher(){
-  const original=window.playG;
-
-  if(typeof original!=="function"||original.__llxWrapped)return;
-
-  function wrappedPlay(id){
-    activeGameId=String(id||"unknown");
-
-    const result=original.apply(this,arguments);
-
-    const frame=document.getElementById("playFrame");
-
-    if(frame&&frame.srcdoc){
-      frame.srcdoc=addGameSaveBridge(frame.srcdoc,activeGameId);
-
-      frame.addEventListener("load",()=>{
-        try{
-          frame.contentWindow.postMessage({
-            type:"LLX_LOAD_REQUEST",
-            gameId:activeGameId
-          },"*");
-        }catch(e){}
-      },{once:true});
-    }
-
-    addExitButton();
-    savePlatformProgress();
-
-    return result;
-  }
-
-  wrappedPlay.__llxWrapped=true;
-  window.playG=wrappedPlay;
-}
-
-/* ---------- LƯU TỰ ĐỘNG ---------- */
-
-function saveEverything(){
-  savePlatformProgress();
-  saveData(storageKey("wardrobe"),getWardrobe());
-  saveData(eloKey(),getElo());
-  notify("Đã lưu dữ liệu mô-đun.");
-}
-
-function bindSaveEvents(){
-  window.addEventListener("beforeunload",saveEverything);
-
-  document.addEventListener("visibilitychange",()=>{
-    if(document.visibilityState==="hidden"){
-      saveEverything();
+  $("llx-export").addEventListener("click",()=>{
+    try{
+      drawDesign();
+      const link=document.createElement("a");
+      link.download=(getDesign().name.replace(/[^\w\-]+/g,"_")||"costume")+".png";
+      link.href=canvas.toDataURL("image/png");
+      link.click();
+      $("llx-costume-status").textContent="Đã xuất ảnh PNG.";
+    }catch(error){
+      $("llx-costume-status").textContent="Không xuất được ảnh: "+error.message;
     }
   });
 
-  $("save-all").addEventListener("click",saveEverything);
-}
+  /* ================= CHESS ELO ================= */
+  function expectedScore(player,opponent){
+    return 1/(1+Math.pow(10,(opponent-player)/400));
+  }
+  function eloRank(rating){
+    if(rating<800)return "Tân thủ";
+    if(rating<1000)return "Người mới";
+    if(rating<1200)return "Đang tiến bộ";
+    if(rating<1400)return "Trung cấp";
+    if(rating<1600)return "Khá";
+    if(rating<1800)return "Nâng cao";
+    if(rating<2000)return "Cao thủ";
+    return "Chuyên gia";
+  }
+  function updateEloUI(){
+    $("llx-elo").textContent=Math.round(data.elo);
+    $("llx-elo-rank").textContent=eloRank(data.elo);
+    $("llx-matches").textContent=data.matches.wins+data.matches.draws+data.matches.losses;
+    $("llx-wins").textContent=data.matches.wins;
+    $("llx-draws").textContent=data.matches.draws;
+    $("llx-losses").textContent=data.matches.losses;
+  }
 
-/* ---------- KHỞI ĐỘNG ---------- */
+  function recordChessResult(result,opponentRating=1000){
+    const opponent=Math.max(100,Math.min(3000,Number(opponentRating)||1000));
+    const score=Math.max(0,Math.min(1,Number(result)));
+    const k=data.matches.wins+data.matches.draws+data.matches.losses<20?40:20;
+    const before=data.elo;
+    data.elo=Math.max(100,Math.round(before+k*(score-expectedScore(before,opponent))));
+    if(score===1)data.matches.wins++;
+    else if(score===0.5)data.matches.draws++;
+    else data.matches.losses++;
+    saveData();updateEloUI();
+    return {before,after:data.elo,change:data.elo-Math.round(before)};
+  }
 
-function init(){
-  LLX.user=currentUser();
-
-  if(!createInterface())return;
-
-  bindFashion();
-  renderElo();
-  renderBotProfile();
-  connectChess();
-  connectGameLauncher();
-  bindSaveEvents();
-
-  $("adaptive").addEventListener("change",()=>{
-    LLX.adaptiveBot=$("adaptive").checked;
+  $("llx-record-match").addEventListener("click",()=>{
+    const result=recordChessResult(
+      Number($("llx-result").value),
+      Number($("llx-opponent").value)
+    );
+    $("llx-elo-status").textContent=
+      "ELO: "+result.before+" → "+result.after+
+      " ("+(result.change>0?"+":"")+result.change+")";
   });
 
-  $("bot-profile").addEventListener("click",renderBotProfile);
+  $("llx-elo-reset").addEventListener("click",()=>{
+    if(!confirm("Bạn có chắc muốn đặt lại điểm ELO và thống kê?"))return;
+    data.elo=1000;data.matches={wins:0,draws:0,losses:0};
+    saveData();updateEloUI();
+    $("llx-elo-status").textContent="Đã đặt lại ELO.";
+  });
 
-  /*
-   Cho phép các phần code khác gọi:
-   LLX.recordChessResult("win");
-   LLX.getBotProfile();
-   LLX.saveEverything();
-  */
-
-  LLX.saveEverything=saveEverything;
-  LLX.refresh=function(){
-    renderWardrobe();
-    renderElo();
-    renderBotProfile();
-    connectAdaptiveBot();
+  /* ================= SMART BOT ================= */
+  const learningTips={
+    beginner:"Hãy bắt đầu với một trò chơi nhỏ: nhân vật, điều khiển, điểm số và màn chơi.",
+    intermediate:"Thử chia game thành các phần: input, game loop, collision, UI và lưu dữ liệu.",
+    advanced:"Hãy tách logic thành module, kiểm thử từng hệ thống và tối ưu hiệu năng."
   };
 
-  console.info("LightningAndLight Expansion Module loaded:",LLX.version);
-}
+  $("llx-skill").value=data.bot.skill;
+  $("llx-topic").value=data.bot.topic;
+  function updateLearningTip(){
+    data.bot.skill=$("llx-skill").value;
+    data.bot.topic=$("llx-topic").value;
+    $("llx-learning-tip").textContent=
+      learningTips[data.bot.skill]+" Chủ đề hiện tại: "+data.bot.topic+".";
+    saveData();
+  }
+  $("llx-skill").addEventListener("change",updateLearningTip);
+  $("llx-topic").addEventListener("change",updateLearningTip);
+  updateLearningTip();
 
-if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",init);
-}else{
-  init();
-}
+  function getExistingAIConfig(){
+    const key=$("key")?.value?.trim()||"";
+    const endpoint=$("ep")?.value?.trim()||"";
+    const model=$("model")?.value?.trim()||"";
+    return {key,endpoint,model};
+  }
 
+  async function askBot(question){
+    const config=getExistingAIConfig();
+    const mode=$("llx-bot-mode").value;
+    const skill=$("llx-skill").value;
+    const topic=$("llx-topic").value;
+
+    if(!config.key||!config.endpoint||!config.model){
+      return "Mình chưa thấy API key, endpoint hoặc model trong phần cài đặt AI cũ. Hãy cấu hình AI ở phần cũ để dùng câu trả lời AI trực tuyến.\n\nGợi ý bắt đầu: "+learningTips[skill];
+    }
+
+    const systemPrompt=[
+      "Bạn là trợ lý hướng dẫn làm game của LightningAndLight.",
+      "Trả lời bằng tiếng Việt, rõ ràng, thân thiện và phù hợp với người mới.",
+      "Trình độ người học: "+skill+". Chủ đề ưu tiên: "+topic+".",
+      "Chế độ trả lời: "+mode+".",
+      "Khi viết code, phải đưa code hoàn chỉnh có thể chạy, nói rõ vị trí dán và cách kiểm thử.",
+      "Không bịa rằng đã chạy thử hoặc sửa trực tiếp website."
+    ].join(" ");
+
+    const response=await fetch(config.endpoint,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+config.key
+      },
+      body:JSON.stringify({
+        model:config.model,
+        messages:[
+          {role:"system",content:systemPrompt},
+          {role:"user",content:question}
+        ],
+        temperature:0.6
+      })
+    });
+
+    if(!response.ok){
+      const detail=await response.text().catch(()=>"");
+      throw new Error("AI API trả về lỗi HTTP "+response.status+". "+detail.slice(0,250));
+    }
+
+    const result=await response.json();
+    const answer=result?.choices?.[0]?.message?.content;
+    if(!answer)throw new Error("API không trả về nội dung câu trả lời.");
+    return typeof answer==="string"?answer:JSON.stringify(answer);
+  }
+
+  $("llx-ask-bot").addEventListener("click",async()=>{
+    const question=$("llx-bot-input").value.trim();
+    if(!question){
+      $("llx-bot-status").textContent="Hãy nhập câu hỏi trước.";
+      return;
+    }
+    const button=$("llx-ask-bot");
+    button.disabled=true;button.textContent="Đang suy nghĩ...";
+    $("llx-bot-status").textContent="Đang kết nối trợ lý...";
+    try{
+      const answer=await askBot(question);
+      $("llx-bot-answer").textContent=answer;
+      $("llx-bot-status").textContent="Đã nhận câu trả lời.";
+    }catch(error){
+      console.error("[LLX Bot]",error);
+      $("llx-bot-answer").textContent=
+        "Không thể kết nối AI lúc này. Bạn hãy kiểm tra API key, endpoint, model và kết nối mạng.\n\nChi tiết: "+error.message;
+      $("llx-bot-status").textContent="Kết nối thất bại.";
+    }finally{
+      button.disabled=false;button.textContent="Gửi câu hỏi";
+    }
+  });
+
+  /* ================= SAVE / EXIT ================= */
+  $("llx-save-now").addEventListener("click",()=>{
+    $("llx-save-status").textContent=
+      saveData()?"Đã lưu dữ liệu thành công.":"Lưu dữ liệu thất bại.";
+  });
+
+  function returnToMain(){
+    $("llx-exit-overlay").classList.remove("show");
+    panel.classList.remove("llx-open");
+
+    /* Chỉ thử chuyển về tab chính nếu website cũ có tab phù hợp. */
+    const oldHome=document.querySelector('#nav button[data-t="t1"], #nav button[data-t="home"]');
+    if(oldHome)oldHome.click();
+    else window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("llx-exit-game").addEventListener("click",()=>{
+    const ok=saveData();
+    $("llx-exit-overlay").classList.add("show");
+    $("llx-exit-box").querySelector("p").textContent=ok
+      ?"Dữ liệu Extra Studio đã được lưu trên thiết bị này."
+      :"Không thể xác nhận lưu dữ liệu. Hãy kiểm tra dung lượng bộ nhớ trình duyệt.";
+  });
+  $("llx-exit-confirm").addEventListener("click",returnToMain);
+
+  /* Lưu khi người chơi tải lại, rời trang hoặc chuyển tab. */
+  window.addEventListener("beforeunload",saveData);
+  window.addEventListener("pagehide",saveData);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden")saveData();
+  });
+
+  /* API công khai để game cũ gọi mà không phải sửa cấu trúc mô-đun. */
+  window.LLXExtra={
+    loaded:true,
+    save:saveData,
+    getData:()=>structuredCloneSafe(data),
+    recordChessResult,
+    getElo:()=>Math.round(data.elo),
+    getChessStats:()=>structuredCloneSafe(data.matches),
+    askBot,
+    getDesigns:()=>structuredCloneSafe(data.designs)
+  };
+
+  drawDesign();
+  renderDesignList();
+  updateEloUI();
+  saveData();
+
+  console.info("[LLX] Extra Studio module loaded.");
 })();
-</script>
-<!-- END LIGHTNINGANDLIGHT EXPANSION MODULE -->
+</script>// Người chơi thắng:
+window.LLXExtra.recordChessResult(1, 1000);
+
+// Hòa:
+window.LLXExtra.recordChessResult(0.5, 1000);
+
+// Người chơi thua:
+window.LLXExtra.recordChessResult(0, 1000);const elo = window.LLXExtra.getElo();
+const stats = window.LLXExtra.getChessStats();
+
+console.log("ELO:", elo);
+console.log("Thắng:", stats.wins);
+console.log("Hòa:", stats.draws);
+console.log("Thua:", stats.losses);const designs = window.LLXExtra.getDesigns();
+console.log(designs);if (window.LLXExtra) {
+    window.LLXExtra.save();
+}
