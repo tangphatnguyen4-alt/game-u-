@@ -3,193 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cờ Vua Online</title>
-    <link rel="stylesheet" href="https://unpkg.com">
+    <title>Cờ Vua Online - Chess Clone</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #302e2b; color: #fff; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { display: flex; gap: 20px; padding: 15px; flex-wrap: wrap; justify-content: center; }
-        #myBoard { width: 460px; max-width: 90vw; border-radius: 4px; overflow: hidden; }
-        .white-1e1d7 { background-color: #ebecd0 !important; color: #779556 !important; }
-        .black-3c85d { background-color: #779556 !important; color: #ebecd0 !important; }
-        .highlight-move { box-shadow: inset 0 0 3px 3px rgba(255, 255, 0, 0.6); }
-        .player-bar { display: flex; justify-content: space-between; align-items: center; background: #262421; padding: 10px 15px; border-radius: 6px; margin: 8px 0; }
-        .clock { background: #1e1c1a; padding: 5px 12px; border-radius: 4px; font-family: monospace; font-size: 1.2rem; font-weight: bold; color: #bababa; }
+        * { box-sizing: border-box; user-select: none; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #302e2b;
+            color: #fff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            display: flex;
+            gap: 24px;
+            padding: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .board-wrap { display: flex; flex-direction: column; gap: 8px; }
+        .player-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #262421;
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+        .clock {
+            background: #1e1c1a;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #999;
+        }
         .clock.active { background: #fff; color: #000; }
-        .sidebar { background: #262421; width: 300px; max-width: 90vw; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-        h2 { text-align: center; margin-top: 0; border-bottom: 1px solid #3d3b38; padding-bottom: 10px; }
-        select, button { width: 100%; padding: 12px; border-radius: 6px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 440px;
+            height: 440px;
+            max-width: 92vw;
+            max-height: 92vw;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        .sq {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(32px, 7vw, 46px);
+            cursor: pointer;
+            position: relative;
+        }
+        .light { background-color: #ebecd0; }
+        .dark { background-color: #779556; }
+        .selected { background-color: #f5f682 !important; }
+        .last-move { background-color: rgba(255, 255, 51, 0.5) !important; }
+        .hint::after {
+            content: "";
+            width: 28%;
+            height: 28%;
+            background: rgba(0, 0, 0, 0.22);
+            border-radius: 50%;
+            position: absolute;
+        }
+        .hint-capture::after {
+            content: "";
+            width: 82%;
+            height: 82%;
+            border: 4px solid rgba(0, 0, 0, 0.22);
+            border-radius: 50%;
+            position: absolute;
+        }
+        .piece-w {
+            color: #ffffff;
+            text-shadow: 0 2px 3px rgba(0,0,0,0.7), 0 0 2px #000;
+        }
+        .piece-b {
+            color: #1a1a1a;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.3);
+        }
+        .sidebar {
+            background: #262421;
+            width: 300px;
+            max-width: 92vw;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        h2 { margin: 0; text-align: center; border-bottom: 1px solid #3d3b38; padding-bottom: 10px; font-size: 1.2rem; }
+        select, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
         select { background: #3d3b38; color: #fff; }
-        .btn-primary { background: #81b64c; color: #fff; box-shadow: 0 4px 0 #537831; }
-        .btn-secondary { background: #3d3b38; color: #bababa; }
-        .status-box { background: #1e1c1a; padding: 12px; border-radius: 6px; text-align: center; color: #f0d9b5; margin: 10px 0; }
-        .move-history { background: #1e1c1a; border-radius: 6px; padding: 10px; height: 180px; overflow-y: auto; font-family: monospace; margin-bottom: 15px; }
-        .move-row { display: flex; padding: 4px; border-bottom: 1px solid #2a2826; }
-        .move-num { width: 35px; color: #888; }
-        .move-white, .move-black { width: 80px; }
+        .btn-green { background: #81b64c; color: #fff; box-shadow: 0 4px 0 #537831; }
+        .btn-green:active { transform: translateY(2px); box-shadow: 0 2px 0 #537831; }
+        .btn-gray { background: #3d3b38; color: #ccc; }
+        .status { background: #1e1c1a; padding: 12px; border-radius: 6px; text-align: center; color: #f0d9b5; font-weight: 600; }
+        .history {
+            background: #1e1c1a;
+            border-radius: 6px;
+            padding: 10px;
+            height: 160px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+        .h-row { display: flex; padding: 3px 5px; border-bottom: 1px solid #2a2826; }
+        .h-num { width: 35px; color: #888; }
+        .h-w, .h-b { width: 80px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="board-section">
+    <div class="board-wrap">
         <div class="player-bar">
-            <div class="player-info"><span>🤖</span> <span id="opponentName">Bot Stockfish Mini</span></div>
-            <div class="clock" id="blackClock">10:00</div>
+            <div>🤖 <strong id="oppName">Bot Stockfish Mini</strong></div>
+            <div class="clock" id="bClock">10:00</div>
         </div>
-        <div id="myBoard"></div>
+        <div class="board" id="board"></div>
         <div class="player-bar">
-            <div class="player-info"><span>👤</span> <span>Bạn (Quân Trắng)</span></div>
-            <div class="clock active" id="whiteClock">10:00</div>
+            <div>👤 <strong>Bạn (Quân Trắng)</strong></div>
+            <div class="clock active" id="wClock">10:00</div>
         </div>
     </div>
 
     <div class="sidebar">
-        <div>
-            <h2>♟️ CHESS CLONE</h2>
-            <select id="gameMode">
-                <option value="ai-1">Đấu Bot - Dễ</option>
-                <option value="ai-2" selected>Đấu Bot - Trung bình</option>
-                <option value="ai-3">Đấu Bot - Khó</option>
-                <option value="pvp">2 Người chơi (Cùng máy)</option>
-            </select>
-            <div class="status-box" id="status">Lượt của Quân Trắng</div>
-            <div class="move-history" id="moveHistory"></div>
-        </div>
-        <div class="controls">
-            <button class="btn-primary" id="newGameBtn">Ván Mới</button>
-            <button class="btn-secondary" id="undoBtn">Đi Lại (Undo)</button>
-        </div>
+        <h2>♟️ CHESS CLONE</h2>
+        <select id="mode">
+            <option value="ai-1">Đấu Bot - Dễ</option>
+            <option value="ai-2" selected>Đấu Bot - Trung bình</option>
+            <option value="ai-3">Đấu Bot - Khó</option>
+            <option value="pvp">2 Người chơi (Cùng máy)</option>
+        </select>
+        <div class="status" id="status">Lượt của Quân Trắng</div>
+        <div class="history" id="history"></div>
+        <button class="btn-green" onclick="resetGame()">Ván Mới</button>
+        <button class="btn-gray" onclick="undoMove()">Đi Lại (Undo)</button>
     </div>
 </div>
 
-<script src="https://jquery.com"></script>
-<script src="https://unpkg.com"></script>
 <script src="https://cloudflare.com"></script>
 <script>
-    let board = null;
     const game = new Chess();
-    let whiteTime = 600, blackTime = 600, timerInterval = null, isGameOver = false;
-    const pieceValues = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+    const icons = {
+        w: { p: '♟', r: '♜', n: '♞', b: '♝', q: '♛', k: '♚' },
+        b: { p: '♟', r: '♜', n: '♞', b: '♝', q: '♛', k: '♚' }
+    };
+    const vals = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+    let selected = null, validMoves = [], lastMove = null;
+    let wTime = 600, bTime = 600, over = false;
 
-    function evaluateBoard(g) {
-        let total = 0;
-        g.board().forEach(row => row.forEach(p => {
-            if (p) total += (p.color === 'w' ? pieceValues[p.type] : -pieceValues[p.type]);
-        }));
-        return total;
+    function render() {
+        const boardEl = document.getElementById('board');
+        boardEl.innerHTML = '';
+        const grid = game.board();
+        for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+                const sqName = String.fromCharCode(97 + c) + (8 - r);
+                const sqEl = document.createElement('div');
+                sqEl.className = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+                if (selected === sqName) sqEl.classList.add('selected');
+                if (lastMove && (lastMove.from === sqName || lastMove.to === sqName)) sqEl.classList.add('last-move');
+
+                const moveHint = validMoves.find(m => m.to === sqName);
+                if (moveHint) sqEl.classList.add(moveHint.captured ? 'hint-capture' : 'hint');
+
+                const piece = grid[r][c];
+                if (piece) {
+                    const span = document.createElement('span');
+                    span.className = piece.color === 'w' ? 'piece-w' : 'piece-b';
+                    span.textContent = icons[piece.color][piece.type];
+                    sqEl.appendChild(span);
+                }
+                sqEl.onclick = () => onSquareClick(sqName);
+                boardEl.appendChild(sqEl);
+            }
+        }
+        updateInfo();
     }
 
-    function minimax(depth, g, alpha, beta, isMax) {
-        if (depth === 0 || g.game_over()) return -evaluateBoard(g);
-        const moves = g.moves();
+    function onSquareClick(sq) {
+        if (over || game.game_over()) return;
+        const mode = document.getElementById('mode').value;
+        if (mode.startsWith('ai') && game.turn() === 'b') return;
+
+        const move = validMoves.find(m => m.to === sq);
+        if (move) {
+            const res = game.move({ from: selected, to: sq, promotion: 'q' });
+            lastMove = res;
+            selected = null;
+            validMoves = [];
+            render();
+            if (mode.startsWith('ai') && !game.game_over()) setTimeout(botPlay, 250);
+            return;
+        }
+
+        const p = game.get(sq);
+        if (p && p.color === game.turn()) {
+            selected = sq;
+            validMoves = game.moves({ square: sq, verbose: true });
+        } else {
+            selected = null;
+            validMoves = [];
+        }
+        render();
+    }
+
+    function evalBoard() {
+        let score = 0;
+        game.board().forEach(r => r.forEach(p => {
+            if (p) score += (p.color === 'w' ? vals[p.type] : -vals[p.type]);
+        }));
+        return score;
+    }
+
+    function minimax(depth, alpha, beta, isMax) {
+        if (depth === 0 || game.game_over()) return -evalBoard();
+        const moves = game.moves();
         let best = isMax ? -99999 : 99999;
         for (let m of moves) {
-            g.move(m);
-            let val = minimax(depth - 1, g, alpha, beta, !isMax);
-            g.undo();
-            if (isMax) { best = Math.max(best, val); alpha = Math.max(alpha, best); }
-            else { best = Math.min(best, val); beta = Math.min(beta, best); }
+            game.move(m);
+            let v = minimax(depth - 1, alpha, beta, !isMax);
+            game.undo();
+            if (isMax) { best = Math.max(best, v); alpha = Math.max(alpha, best); }
+            else { best = Math.min(best, v); beta = Math.min(beta, best); }
             if (beta <= alpha) break;
         }
         return best;
     }
 
-    function makeBotMove() {
-        if (game.game_over() || isGameOver) return;
-        const mode = $('#gameMode').val();
-        if (!mode.startsWith('ai')) return;
-        const depth = parseInt(mode.split('-'));
+    function botPlay() {
+        if (over || game.game_over()) return;
+        const depth = parseInt(document.getElementById('mode').value.split('-'));
         const moves = game.moves().sort(() => Math.random() - 0.5);
-        let bestMove = null, bestVal = -99999;
+        let bestM = null, bestV = -99999;
         for (let m of moves) {
             game.move(m);
-            let val = minimax(depth - 1, game, -100000, 100000, false);
+            let v = minimax(depth - 1, -100000, 100000, false);
             game.undo();
-            if (val >= bestVal) { bestVal = val; bestMove = m; }
+            if (v >= bestV) { bestV = v; bestM = m; }
         }
-        if (bestMove) {
-            game.move(bestMove);
-            board.position(game.fen());
-            updateUI();
+        if (bestM) {
+            lastMove = game.move(bestM);
+            render();
         }
     }
 
-    function onDragStart(source, piece) {
-        if (game.game_over() || isGameOver) return false;
-        if ($('#gameMode').val().startsWith('ai') && piece.startsWith('b')) return false;
-        if ((game.turn() === 'w' && piece.startsWith('b')) || (game.turn() === 'b' && piece.startsWith('w'))) return false;
-    }
+    function updateInfo() {
+        let st = 'Lượt của ' + (game.turn() === 'w' ? 'Quân Trắng' : 'Quân Đen');
+        if (game.in_checkmate()) { st = 'Chiếu hết! Game kết thúc.'; over = true; }
+        else if (game.in_draw()) { st = 'Hòa cờ!'; over = true; }
+        else if (game.in_check()) st += ' (Đang bị Chiếu!)';
+        document.getElementById('status').textContent = st;
 
-    function onDrop(source, target) {
-        $('#myBoard .square-55d63').removeClass('highlight-move');
-        const move = game.move({ from: source, to: target, promotion: 'q' });
-        if (!move) return 'snapback';
-        updateUI();
-        if ($('#gameMode').val().startsWith('ai') && !game.game_over()) setTimeout(makeBotMove, 250);
-    }
-
-    function updateUI() {
-        let status = 'Lượt của ' + (game.turn() === 'b' ? 'Quân Đen' : 'Quân Trắng');
-        if (game.in_checkmate()) { status = 'Chiếu hết! Game kết thúc.'; isGameOver = true; }
-        else if (game.in_draw()) { status = 'Hòa cờ!'; isGameOver = true; }
-        else if (game.in_check()) status += ' (Chiếu!)';
-        $('#status').text(status);
-
-        $('#whiteClock').toggleClass('active', game.turn() === 'w');
-        $('#blackClock').toggleClass('active', game.turn() === 'b');
-
-        const hist = game.history();
-        let html = '';
-        for (let i = 0; i < hist.length; i += 2) {
-            html += `<div class="move-row"><div class="move-num">${i/2+1}.</div><div class="move-white">${hist[i]}</div><div class="move-black">${hist[i+1]||''}</div></div>`;
-        }
-        $('#moveHistory').html(html).scrollTop(9999);
-    }
-
-    function startTimer() {
-        clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-            if (isGameOver || game.history().length === 0) return;
-            if (game.turn() === 'w') {
-                if (--whiteTime <= 0) { isGameOver = true; $('#status').text('Hết giờ! Đen thắng.'); }
-                $('#whiteClock').text(`${Math.floor(whiteTime/60)}:${String(whiteTime%60).padStart(2,'0')}`);
-            } else {
-                if (--blackTime <= 0) { isGameOver = true; $('#status').text('Hết giờ! Trắng thắng.'); }
-                $('#blackClock').text(`${Math.floor(blackTime/60)}:${String(blackTime%60).padStart(2,'0')}`);
-            }
-        }, 1000);
-    }
-
-    board = Chessboard('myBoard', {
-        draggable: true,
-        position: 'start',
-        pieceTheme: 'https://chessboardjs.com{piece}.png',
-        onDragStart: onDragStart,
-        onDrop: onDrop,
-        onSnapEnd: () => board.position(game.fen()),
-        onMouseoverSquare: (sq) => game.moves({ square: sq, verbose: true }).forEach(m => $('#myBoard .square-' + m.to).addClass('highlight-move')),
-        onMouseoutSquare: () => $('#myBoard .square-55d63').removeClass('highlight-move')
-    });
-
-    $('#newGameBtn').click(() => {
-        game.reset(); board.start(); whiteTime = blackTime = 600; isGameOver = false;
-        $('#whiteClock, #blackClock').text('10:00'); updateUI(); startTimer();
-    });
-
-    $('#undoBtn').click(() => {
-        if (isGameOver) return;
-        game.undo();
-        if ($('#gameMode').val().startsWith('ai')) game.undo();
-        board.position(game.fen()); updateUI();
-    });
-
-    $('#gameMode').change(function() {
-        $('#opponentName').text($(this).val() === 'pvp' ? 'Người chơi 2 (Đen)' : 'Bot Stockfish Mini');
-        $('#newGameBtn').click();
-    });
-
-    $(window).resize(board.resize);
-    startTimer();
-</script>
-</body>
-</html>
+        document.getElementById('wClock').classList.toggle('active', game.turn() === 'w');
+document.getElementById('bClock').classList.toggle('active', game.turn() === 'b');
+const hist = game.history();
+let html = '';
+for (let i = 0; i < hist.length; i += 2) {
+html += <div class="h-row"><div class="h-num">${i/2+1}.</div><div class="h-w">${hist[i]}</div><div class="h-b">${hist[i+1]||''}</div></div>;
+}
+const hEl = document.getElementById('history');
+hEl.innerHTML = html;
+hEl.scrollTop = hEl.scrollHeight;
+}
+function resetGame() {
+game.reset();
+selected = null; validMoves = []; lastMove = null;
+wTime = 600; bTime = 600; over = false;
+document.getElementById('wClock').textContent = '10:00';
+document.getElementById('bClock').textContent = '10:00';
+render();
+}
+function undoMove() {
+if (over) return;
+game.undo();
+if (document.getElementById('mode').value.startsWith('ai')) game.undo();
+selected = null; validMoves = []; lastMove = null;
+render();
+}
+document.getElementById('mode').onchange = function() {
+document.getElementById('oppName').textContent = this.value === 'pvp' ? 'Người chơi 2 (Đen)' : 'Bot Stockfish Mini';
+resetGame();
+};
+setInterval(() => {
+if (over || game.history().length === 0) return;
+if (game.turn() === 'w') {
+if (--wTime <= 0) { over = true; document.getElementById('status').textContent = 'Hết giờ! Đen thắng.'; }
+document.getElementById('wClock').textContent = ${Math.floor(wTime/60)}:${String(wTime%60).padStart(2,'0')};
+} else {
+if (--bTime <= 0) { over = true; document.getElementById('status').textContent = 'Hết giờ! Trắng thắng.'; }
+document.getElementById('bClock').textContent = ${Math.floor(bTime/60)}:${String(bTime%60).padStart(2,'0')};
+}
+}, 1000);
+render();
