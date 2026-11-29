@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lightning Hub - Real AI & Kho Game</title>
+<title>Lightning Hub - MegaLLM AI & Kho Game</title>
 <style>
   *{box-sizing:border-box}
   body{font-family:sans-serif;background:#1a1917;color:#fff;margin:0}
@@ -19,8 +19,10 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:800px){.grid2{grid-template-columns:1fr}}
   .card{background:#24221f;border-radius:8px;padding:14px;border:1px solid #383531;display:flex;flex-direction:column;gap:8px}
-  textarea,input{width:100%;background:#141312;color:#fff;border:1px solid #444;border-radius:6px;padding:8px;font-family:inherit}
-  .box{background:#141312;padding:10px;border-radius:6px;font-size:.88rem;color:#e0e0e0;min-height:110px;max-height:200px;overflow-y:auto;white-space:pre-wrap;line-height:1.4}
+  textarea,input,select{width:100%;background:#141312;color:#fff;border:1px solid #444;border-radius:6px;padding:8px;font-family:inherit}
+  .chat-box{background:#141312;padding:10px;border-radius:6px;font-size:.88rem;color:#e0e0e0;height:210px;overflow-y:auto;white-space:pre-wrap;line-height:1.45;display:flex;flex-direction:column;gap:8px}
+  .msg-u{background:#2c3e50;padding:8px 10px;border-radius:6px;align-self:flex-end;max-width:85%}
+  .msg-a{background:#1e2723;border-left:3px solid #81b64c;padding:8px 10px;border-radius:6px;align-self:flex-start;max-width:95%}
   iframe{width:100%;height:220px;background:#fff;border:none;border-radius:6px}
   .row{display:flex;gap:8px}
   button.act{flex:1;padding:9px;border-radius:6px;border:none;font-weight:bold;cursor:pointer}
@@ -50,43 +52,47 @@
 <div class="nav">
   <b style="color:#81b64c">&#9889; LIGHTNING HUB</b>
   <div class="tabs">
-    <button class="tbtn on" id="tb-ai" onclick="go('ai')">&#129504; AI Chat &amp; Tạo Game</button>
-    <button class="tbtn" id="tb-game" onclick="go('game')">&#127918; Kho Game</button>
-    <button class="tbtn" id="tb-shop" onclick="go('shop')">&#128142; Gamepass</button>
-    <button class="tbtn" id="tb-ads" onclick="go('ads')">&#128226; Quảng Bá</button>
+    <button class="tbtn on" id="tb-ai">&#129504; AI Chat &amp; Tạo Game</button>
+    <button class="tbtn" id="tb-game">&#127918; Kho Game</button>
+    <button class="tbtn" id="tb-shop">&#128142; Gamepass</button>
+    <button class="tbtn" id="tb-ads">&#128226; Quảng Bá</button>
   </div>
   <div class="wallet">
     <span>&#129689; <b id="coins">500</b></span>
-    <button class="adbtn" onclick="openAd()">&#128250; Xem QC (+150)</button>
-    <button class="wbtn" onclick="addCoins(200)">+200</button>
+    <button class="adbtn" id="btnOpenAd">&#128250; Xem QC (+150)</button>
+    <button class="wbtn" id="btnAddCoin">+200</button>
   </div>
 </div>
 
 <div class="view on" id="v-ai">
   <div class="grid2">
     <div class="card">
-      <b>&#129504; AI Chat Thật (Dán Gemini API Key để AI tự viết mọi game)</b>
-      <div class="row">
-        <input id="apiKey" type="password" placeholder="Dán Gemini API Key (AIzaSy...) vào đây...">
-        <button class="act gry" style="flex:0 0 auto" onclick="saveKey()">Lưu Key</button>
+      <div class="row" style="align-items:center">
+        <b style="flex:1">&#129504; MegaLLM AI (Claude / GPT / Gemini)</b>
+        <select id="aiModel" style="width:auto;padding:4px 8px">
+          <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
+          <option value="gpt-4o-mini">ChatGPT (GPT-4o)</option>
+          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+        </select>
       </div>
-      <textarea id="prm" rows="2" placeholder="Nhắn với AI hoặc bảo AI tạo bất kỳ game nào (VD: Tạo game Hứng Vàng, Tạo game Rắn Săn Mồi)..."></textarea>
-      <div class="row">
-        <button class="act grn" onclick="askAI()">&#128640; Gửi Cho AI</button>
-        <button class="act gry" onclick="document.getElementById('prm').value='Tạo game Hứng Sao Vàng'">Mẫu</button>
+      <div class="chat-box" id="chatBox">
+        <div class="msg-a">Chào bạn! Key MegaLLM (mgk_live) đã được gắn sẵn. Bạn có thể chọn não Claude, ChatGPT hoặc Gemini ở góc trên rồi nhắn tin hoặc bảo tôi viết bất kỳ game nào!</div>
       </div>
-      <div class="box" id="thk">Chào bạn! Nhập tin nhắn hoặc yêu cầu tạo game ở trên. Nếu có Gemini API Key, AI sẽ suy nghĩ và lập trình game thật 100%!</div>
+      <div class="row">
+        <input id="prm" placeholder="Nhắn tin hoặc bảo AI tạo game (Nhấn Enter để gửi)...">
+        <button class="act grn" id="btnSendAI" style="flex:0 0 auto;padding:8px 16px">&#128640; Gửi</button>
+      </div>
     </div>
     <div class="card">
       <div class="row" style="align-items:center">
         <b style="flex:1">&#128736; Chạy Thử &amp; Đăng Lên Kho Game</b>
-        <button class="act grn" style="flex:0 0 auto;padding:5px 10px" onclick="runEd()">&#9654; Chạy</button>
+        <button class="act grn" id="btnRunEd" style="flex:0 0 auto;padding:5px 10px">&#9654; Chạy</button>
       </div>
-      <textarea id="ed" rows="4" style="font-family:monospace;font-size:.8rem" placeholder="Code HTML/JS của game hiện ở đây..."></textarea>
+      <textarea id="ed" rows="4" style="font-family:monospace;font-size:.8rem" placeholder="Code game AI viết sẽ tự nạp vào đây..."></textarea>
       <iframe id="frm"></iframe>
       <div class="row">
         <input id="gname" placeholder="Đặt tên game để đăng...">
-        <button class="act gld" style="flex:0 0 auto" onclick="pubGame()">&#128228; Đăng Game</button>
+        <button class="act gld" id="btnPubGame" style="flex:0 0 auto">&#128228; Đăng Game</button>
       </div>
     </div>
   </div>
@@ -95,7 +101,7 @@
 <div class="view" id="v-game">
   <div class="shelf" id="shelf"></div>
   <div id="cPlayer" style="display:none;margin-bottom:14px" class="card">
-    <div class="row"><b id="cpTitle" style="flex:1">Game</b><button class="act gry" style="flex:0 0 auto" onclick="closeCustom()">Đóng</button></div>
+    <div class="row"><b id="cpTitle" style="flex:1">Game</b><button class="act gry" id="btnCloseCustom" style="flex:0 0 auto">Đóng</button></div>
     <iframe id="cpFrame" style="height:320px"></iframe>
   </div>
   <div class="capp" id="chessBox">
@@ -105,18 +111,18 @@
       <div style="margin-top:6px">&#128100; <b>Lightningandlight (Bạn)</b></div>
     </div>
     <div class="side">
-      <div class="mcard on" id="mc-cheat" onclick="setMode('cheat')"><b>&#128520; Cờ Vua Ăn Gian (Sơn Đù)</b></div>
-      <div class="mcard" id="mc-bot" onclick="setMode('bot')"><b>&#129302; Đấu Bot Chuẩn</b></div>
-      <div class="mcard" id="mc-pvp" onclick="setMode('pvp')"><b>&#129309; 2 Người Chơi</b></div>
+      <div class="mcard on" id="mc-cheat"><b>&#128520; Cờ Vua Ăn Gian (Sơn Đù)</b></div>
+      <div class="mcard" id="mc-bot"><b>&#129302; Đấu Bot Chuẩn</b></div>
+      <div class="mcard" id="mc-pvp"><b>&#129309; 2 Người Chơi</b></div>
       <div class="st" id="st">Lượt của Quân Trắng</div>
       <div class="row" id="cc">
-        <button class="act red" onclick="accuse()">&#128680; Bắt Quả Tang!</button>
-        <button class="act gry" onclick="flip()">&#128260; Xoay</button>
+        <button class="act red" id="btnAccuse">&#128680; Bắt Quả Tang!</button>
+        <button class="act gry" id="btnFlip">&#128260; Xoay</button>
       </div>
       <div class="his" id="his"></div>
       <div class="row">
-        <button class="act grn" onclick="init()">Ván Mới</button>
-        <button class="act gry" onclick="undo()">Đi Lại</button>
+        <button class="act grn" id="btnNewChess">Ván Mới</button>
+        <button class="act gry" id="btnUndoChess">Đi Lại</button>
       </div>
     </div>
   </div>
@@ -132,7 +138,7 @@
       <b>&#128226; Đăng Quảng Bá Video YouTube (100 Xu)</b>
       <input id="adTitle" placeholder="Tiêu đề video...">
       <input id="adUrl" placeholder="Link YouTube (VD: https://youtu.be)">
-      <button class="act gld" onclick="submitAd()">&#128640; Đăng Quảng Bá</button>
+      <button class="act gld" id="btnSubmitAd">&#128640; Đăng Quảng Bá</button>
     </div>
     <div class="card">
       <b>&#128250; Video Đang Chạy Quảng Cáo</b>
@@ -145,26 +151,21 @@
   <div class="mbox">
     <div class="row"><b id="adNow" style="flex:1;color:#f5b041">Quảng cáo</b><b id="adTmr" style="color:#ff5252">10s</b></div>
     <iframe id="adPlayer" style="height:240px;background:#000" allow="autoplay" allowfullscreen></iframe>
-    <button class="act gry" id="claimBtn" disabled onclick="claimAd()">Xem hết để nhận +150 Xu...</button>
+    <button class="act gry" id="claimBtn" disabled>Xem hết để nhận +150 Xu...</button>
   </div>
 </div>
 
 <script>
+const MEGA_KEY = "mgk_live_sDn0ReAG28jkB3moHLJoOK3KKlJJj826";
 let coins = parseInt(localStorage.getItem('lh_c') || '500');
 let gps = JSON.parse(localStorage.getItem('lh_g') || '[]');
 let games = JSON.parse(localStorage.getItem('lh_u') || '[]');
 let ads = JSON.parse(localStorage.getItem('lh_a') || '[{"t":"Cờ Vua Ăn Gian - Sơn Đù","v":"v161RqUsRBI","n":5}]');
-document.getElementById('apiKey').value = localStorage.getItem('lh_key') || '';
 
 const GPS = [
   { id:'vip', n:'🔥 Ăn Gian Vô Hạn', d:'Tự do đi mọi ô bất cứ lúc nào', p:300 },
   { id:'gold', n:'👑 Bàn Cờ Hoàng Gia', d:'Giao diện bàn cờ Xanh Bạc VIP', p:200 }
 ];
-
-function saveKey() {
-  localStorage.setItem('lh_key', document.getElementById('apiKey').value.trim());
-  alert('Đã lưu API Key!');
-}
 
 function save() {
   localStorage.setItem('lh_c', coins);
@@ -175,13 +176,19 @@ function save() {
   renderShelf(); renderShop(); renderAds();
 }
 
-function addCoins(n) { coins += n; save(); }
 function go(t) {
   ['ai','game','shop','ads'].forEach(function(x) {
     document.getElementById('v-'+x).classList.toggle('on', x===t);
-document.getElementById('tb-'+x).classList.toggle('on', x===t);
-});
+    document.getElementById('tb-'+x).classList.toggle('on', x===t);
+  });
 }
+
+document.getElementById('tb-ai').onclick = function() { go('ai'); };
+document.getElementById('tb-game').onclick = function() { go('game'); };
+document.getElementById('tb-shop').onclick = function() { go('shop'); };
+document.getElementById('tb-ads').onclick = function() { go('ads'); };
+document.getElementById('btnAddCoin').onclick = function() { coins += 200; save(); };
+document.getElementById('btnOpenAd').onclick = function() { openAd(); };
 function buyGP(id, p) {
 if (gps.includes(id) || coins < p) return alert('Không đủ xu hoặc đã mua!');
 coins -= p; gps.push(id); save(); draw();
@@ -192,14 +199,14 @@ const ok = gps.includes(g.id);
 return ''+g.n+''+g.d+''+(ok?'✔ Đã Sở Hữu':'Mua: '+g.p+' Xu')+'';
 }).join('');
 }
-function submitAd() {
+document.getElementById('btnSubmitAd').onclick = function() {
 const t = document.getElementById('adTitle').value.trim();
 const m = document.getElementById('adUrl').value.match(/(?:youtu.be/|v=|embed/|shorts/)([a-zA-Z0-9_-]{11})/);
 if (!t || !m) return alert('Nhập tiêu đề và link YouTube hợp lệ!');
 if (coins < 100) return alert('Cần 100 Xu!');
 coins -= 100; ads.unshift({t:t, v:m, n:0}); save();
 document.getElementById('adTitle').value = ''; document.getElementById('adUrl').value = '';
-}
+};
 function renderAds() {
 document.getElementById('adList').innerHTML = ads.map(function(a,i) {
 return ''+a.t+'
@@ -221,58 +228,72 @@ if (--s > 0) { tmr.textContent = s+'s'; btn.textContent = 'Đợi '+s+'s...'; }
 else { clearInterval(adIv); tmr.textContent = 'Xong!'; btn.disabled = false; btn.className = 'act gld'; btn.textContent = '🎁 Nhận +150 Xu!'; }
 }, 1000);
 }
-function claimAd() {
+document.getElementById('claimBtn').onclick = function() {
 coins += 150; save();
 document.getElementById('adPlayer').src = '';
 document.getElementById('adModal').style.display = 'none';
-}
-function runEd() {
+};
+document.getElementById('btnRunEd').onclick = function() {
 document.getElementById('frm').srcdoc = document.getElementById('ed').value;
+};
+function addMsg(txt, isUser) {
+const box = document.getElementById('chatBox');
+const d = document.createElement('div');
+d.className = isUser ? 'msg-u' : 'msg-a';
+d.textContent = txt;
+box.appendChild(d);
+box.scrollTop = box.scrollHeight;
+return d;
 }
 async function askAI() {
-const p = document.getElementById('prm').value.trim();
-const key = document.getElementById('apiKey').value.trim();
-const thk = document.getElementById('thk');
+const inp = document.getElementById('prm');
+const p = inp.value.trim();
+const mdl = document.getElementById('aiModel').value;
 if (!p) return;
-if (key) {
-thk.textContent = '⏳ AI thật đang suy nghĩ và viết code...';
+inp.value = '';
+addMsg(p, true);
+const botMsg = addMsg('⏳ Đang suy nghĩ với ' + mdl + '...', false);
 try {
-const res = await fetch('googleapis.com' + key, {
+const res = await fetch('megallm.io', {
 method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ contents: [{ parts: [{ text: 'Bạn là AI siêu lập trình game. Nếu người dùng yêu cầu tạo game, hãy trả về mã HTML hoàn chỉnh (gồm CSS và JS trong 1 file, kích thước gọn cho khung 320x200) nằm trong khối html ...  kèm giải thích ngắn bằng tiếng Việt. Yêu cầu: ' + p }] }] })
+headers: {
+'Content-Type': 'application/json',
+'Authorization': 'Bearer ' + MEGA_KEY
+},
+body: JSON.stringify({
+model: mdl,
+messages: [
+{ role: 'system', content: 'Bạn là AI trợ lý siêu lập trình của Lightning Hub. Trả lời bằng tiếng Việt ngắn gọn, thông minh. Nếu người dùng bảo tạo/viết game, hãy viết mã HTML hoàn chỉnh (gồm CSS và JS trong 1 file, vừa khung 320x200) đặt trong khối html ... .' },
+{ role: 'user', content: p }
+]
+})
 });
 const data = await res.json();
-const txt = data.candidates.content.parts.text;
-thk.textContent = txt;
-const match = txt.match(/html([\s\S]*?)/);
-if (match) {
-document.getElementById('ed').value = match.trim();
-runEd();
+if (data.choices && data.choices) {
+const txt = data.choices.message.content;
+botMsg.textContent = txt.replace(/html[\s\S]*?/g, '\n[✅ Đã nạp code game vào khung Chạy Thử bên phải!]');
+const m = txt.match(/html([\s\S]*?)/);
+if (m) {
+document.getElementById('ed').value = m.trim();
+document.getElementById('frm').srcdoc = m.trim();
 }
 return;
+} else if (data.error) {
+botMsg.textContent = 'Lỗi API: ' + (data.error.message || JSON.stringify(data.error));
+return;
+}
 } catch (e) {
-thk.textContent = 'Lỗi API Key hoặc mạng, chuyển sang chế độ AI Offline...\n';
+botMsg.textContent = 'Lỗi kết nối MegaLLM (' + e.message + '). Đang chạy chế độ tạo game dự phòng...';
 }
 }
-thk.textContent = '🤖 [Chế độ AI Offline - Dán Gemini API Key để mở khóa AI chat mọi thứ]\nĐã tạo xong nguyên mẫu game theo yêu cầu: ' + p;
-const isCatch = p.toLowerCase().includes('hứng');
-const htmlCode = isCatch
-? 'Điểm: 0'
-: 'Điểm: 0 (Bấm chấm đỏ!)';
-const jsCode = isCatch
-? 'const c=document.getElementById("c"),x=c.getContext("2d");let px=130,sx=150,sy=0,sc=0;c.onmousemove=e=>px=e.clientX-30;setInterval(()=>{x.clearRect(0,0,320,175);sy+=4;if(sy>175){sy=0;sx=Math.random()*300}if(sy>150&&sx>px&&sx<px+60){sc++;document.getElementById("s").textContent="Điểm: "+sc;sy=0}x.fillStyle="#81b64c";x.fillRect(px,160,60,10);x.fillStyle="#f5b041";x.fillRect(sx,sy,12,12)},25);'
-: 'const c=document.getElementById("c"),x=c.getContext("2d");let tx=150,ty=80,sc=0;c.onclick=e=>{if(Math.hypot(e.offsetX-tx,e.offsetY-ty)<25){sc++;document.getElementById("s").textContent="Điểm: "+sc;tx=30+Math.random()*260;ty=30+Math.random()*115}};setInterval(()=>{x.clearRect(0,0,320,175);x.fillStyle="#ff5252";x.beginPath();x.arc(tx,ty,18,0,7);x.fill()},30);';
-const full = htmlCode + '<' + 'script>' + jsCode + '<' + '/script>';
-document.getElementById('ed').value = full;
-runEd();
-}
-function pubGame() {
+document.getElementById('btnSendAI').onclick = askAI;
+document.getElementById('prm').onkeydown = function(e) { if (e.key === 'Enter') askAI(); };
+document.getElementById('btnPubGame').onclick = function() {
 const n = document.getElementById('gname').value.trim(), c = document.getElementById('ed').value.trim();
 if (!n || !c) return alert('Nhập tên và tạo code trước!');
 games.push({n:n, c:c, tip:0}); save();
 document.getElementById('gname').value = ''; go('game');
-}
+};
 function renderShelf() {
 let h = '♟️ Cờ Vua Ăn GianĐang Mở';
 games.forEach(function(g,i) {
