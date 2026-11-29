@@ -36,8 +36,8 @@ iframe.pv{width:100%;height:380px;border:1px solid #3d3a35;border-radius:6px;bac
 .gc{background:var(--pn2);border-radius:8px;padding:12px}
 .gc b{display:block;margin-bottom:6px}
 #chessWrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-#bd{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,520px);aspect-ratio:1;border:6px solid #3a2f22;border-radius:4px;box-shadow:0 8px 24px #000a}
-.sq{display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;font-size:min(8.2vw,48px);user-select:none}
+#bd{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:min(92vw,520px);aspect-ratio:1;border:6px solid #3a2f22;border-radius:4px;box-shadow:0 8px 24px #000a}
+.sq{overflow:hidden;line-height:1;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;font-size:min(8.2vw,48px);user-select:none}
 .sq.l{background:#eeeed2}.sq.d{background:#769656}
 body.royal .sq.l{background:#f0dfa0}body.royal .sq.d{background:#6b3fa0}
 .sq.lst{box-shadow:inset 0 0 0 100px #f7ec5a66}
@@ -92,10 +92,13 @@ body.royal .sq.l{background:#f0dfa0}body.royal .sq.d{background:#6b3fa0}
 <div id="bd"></div>
 <div id="side">
 <h3>Cờ Vua 8x8</h3>
-<select id="mode"><option value="bot">Đấu Bot Chuẩn</option><option value="two">Chơi với một người bạn (2 người)</option><option value="cheat">Cờ Vua Ăn Gian</option></select>
+<select id="mode"><option value="bot">Đấu Bot Chuẩn</option><option value="two">Chơi với một người bạn (cùng máy)</option><option value="online">Chơi online (2 thiết bị)</option><option value="cheat">Cờ Vua Ăn Gian</option></select>
 <select id="lvl"><option value="1">Dễ (nghĩ 1 nước)</option><option value="2">Vừa (nghĩ 2 nước)</option><option value="3" selected>Khó (nghĩ 3 nước)</option></select>
 <label id="afw" class="hint" style="display:none"><input type="checkbox" id="af" style="width:auto;margin:0 6px 0 0">Tự xoay bàn cờ mỗi lượt</label>
 <div id="status"></div><div id="think" class="hint" style="min-height:20px"></div>
+<div id="onl" style="display:none"><div class="row"><button class="b s" id="ohost">Tạo phòng</button><button class="b s" id="ojoin">Vào phòng</button><button class="b s" id="ook">Kết nối</button></div>
+<textarea id="oc" rows="3" readonly placeholder="Mã của bạn hiện ở đây, gửi cho bạn bè" style="margin-top:8px"></textarea><button class="b s" id="ocp" style="margin-bottom:8px">Sao chép mã</button>
+<textarea id="op" rows="3" placeholder="Dán mã của bạn bè vào đây"></textarea></div>
 <div class="row">
 <button class="b" id="newg">Ván mới</button>
 <button class="b s" id="undo">Đi lại</button>
@@ -249,13 +252,16 @@ b=('rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR').split('');
 turn='w';hist2=[];sel=null;tg=[];last=[];cheated=false;revenge=false;over=false;busy=false;
 mode=$('mode').value;
 $('catch').style.display=mode==='cheat'?'':'none';
-$('lvl').style.display=mode==='two'?'none':'';
+$('lvl').style.display=(mode==='two'||mode==='online')?'none':'';
+$('onl').style.display=mode==='online'?'':'none';
 $('afw').style.display=mode==='two'?'':'none';
 $('think').textContent='';
-$('mh').textContent=mode==='two'?'Hai người chơi chung một thiết bị: Trắng đi trước, rồi đến Đen. Bật "Tự xoay bàn cờ" để mỗi người nhìn bàn cờ từ phía mình.':(mode==='bot'?'Bạn cầm quân Trắng, bot cầm quân Đen. Chọn độ khó để bot nghĩ sâu hơn.':'Bạn cầm quân Trắng. Bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.');
-$('vip').style.display=(pass.cheat&&mode!=='two')?'':'none';
-st(mode==='two'?'Lượt Trắng':'Lượt bạn (Trắng)');render()}
-function free(){return mode!=='two'&&(revenge||(vipOn&&pass.cheat))}
+$('mh').textContent=mode==='online'?'Chơi giữa 2 thiết bị, không cần máy chủ. Chủ phòng (Trắng) bấm Tạo phòng và gửi mã. Người kia (Đen) dán mã đó vào ô dưới, bấm Vào phòng, rồi gửi mã trả lời lại. Chủ phòng dán mã trả lời và bấm Kết nối.':mode==='two'?'Hai người chơi chung một thiết bị: Trắng đi trước, rồi đến Đen. Bật "Tự xoay bàn cờ" để mỗi người nhìn bàn cờ từ phía mình.':(mode==='bot'?'Bạn cầm quân Trắng, bot cầm quân Đen. Chọn độ khó để bot nghĩ sâu hơn.':'Bạn cầm quân Trắng. Bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.');
+$('vip').style.display=(pass.cheat&&mode!=='two'&&mode!=='online')?'':'none';
+if(mode==='online'){flip=(role==='b');st(dc&&dc.readyState==='open'?'Đã kết nối! '+(role==='w'?'Bạn cầm Trắng, đi trước.':'Bạn cầm Đen, chờ Trắng đi.'):'Hãy tạo phòng hoặc vào phòng để kết nối.')}
+else st(mode==='two'?'Lượt Trắng':'Lượt bạn (Trắng)');
+render()}
+function free(){return mode!=='two'&&mode!=='online'&&(revenge||(vipOn&&pass.cheat))}
 function mine(i){return b[i]!=='.'&&isW(b[i])===(turn==='w')}
 function render(){
 var bd=$('bd');bd.innerHTML='';
@@ -265,7 +271,7 @@ if(b[i]!=='.'){var s=document.createElement('span');s.className=isW(b[i])?'w':'k
 d.onclick=(function(x){return function(){clk(x)}})(i);bd.appendChild(d)}}
 function clk(i){
 if(over||busy)return;
-if(mode!=='two'&&turn!=='w')return;
+if(mode==='online'){if(!dc||dc.readyState!=='open'||turn!==role)return}else if(mode!=='two'&&turn!=='w')return;
 if(sel===null){
 if(!mine(i))return;
 sel=i;
@@ -276,19 +282,20 @@ else if(mine(i)){sel=null;clk(i);return}
 else{sel=null;tg=[]}
 render()}
 function mv(f,t,human){
+if(mode==='online'&&human&&dc&&dc.readyState==='open')dc.send(JSON.stringify({k:'mv',f:f,t:t}));
 hist2.push({b:b.slice(),turn:turn,l:last});
 if(human){cheated=false;if(revenge)revenge=false}
 b=ap(b,f,t);last=[f,t];sel=null;tg=[];
 turn=turn==='w'?'b':'w';
 if(mode==='two'&&$('af').checked)flip=(turn==='b');
 render();
-if(!endChk()&&mode!=='two'&&turn==='b'){busy=true;st('Bot đang nghĩ...');setTimeout(function(){busy=false;bot(false)},500)}}
+if(!endChk()&&mode!=='two'&&mode!=='online'&&turn==='b'){busy=true;st('Bot đang nghĩ...');setTimeout(function(){busy=false;bot(false)},500)}}
 function endChk(){
 if(b.indexOf('k')<0){over=true;st('Trắng thắng! (đã bắt được vua đen)');return true}
 if(b.indexOf('K')<0){over=true;st('Đen thắng! (vua trắng bị bắt)');return true}
 var w=turn==='w',ms=legal(b,w);
 if(!ms.length){over=true;st(inChk(b,w)?'Chiếu hết! '+(w?'Đen':'Trắng')+' thắng.':'Hòa cờ (hết nước đi).');return true}
-var who=mode==='two'?(w?'Trắng':'Đen'):'bạn (Trắng)';
+var who=mode==='two'?(w?'Trắng':'Đen'):mode==='online'?(turn===role?'bạn':'đối thủ'):'bạn (Trắng)';
 st('Lượt '+who+(inChk(b,w)?' – đang bị chiếu!':''));return false}
 function bot(noCheat){
 if(over)return;
@@ -361,12 +368,12 @@ if(cheated){revenge=true;cheated=false;st('Bắt quả tang! Bạn được đi 
 else{st('Buộc tội nhầm! Bạn mất lượt.');turn='b';busy=true;setTimeout(function(){busy=false;bot(true)},600)}
 render()};
 $('undo').onclick=function(){
-if(!hist2.length||busy)return;
+if(!hist2.length||busy||mode==='online')return;
 var h=hist2.pop();b=h.b;turn=h.turn;last=h.l;sel=null;tg=[];over=false;cheated=false;revenge=false;
 if(mode!=='two'&&turn==='b'&&hist2.length){var g=hist2.pop();b=g.b;turn=g.turn;last=g.l}
 if(mode==='two'&&$('af').checked)flip=(turn==='b');render();endChk()};
 $('flip').onclick=function(){flip=!flip;render()};
-$('newg').onclick=newGame;$('mode').onchange=newGame;
+$('newg').onclick=function(){newGame();if(mode==='online'&&dc&&dc.readyState==='open')dc.send('{"k":"new"}')};$('mode').onchange=newGame;
 $('vip').onclick=function(){vipOn=!vipOn;$('vip').textContent='Ăn gian VIP: '+(vipOn?'bật':'tắt');sel=null;tg=[];render()};
 
 /* ---- Tab 3: Cửa hàng ---- */
@@ -377,7 +384,7 @@ var h='';ITEMS.forEach(function(it){h+='<div class="gc"><b>'+it.name+'</b><p cla
 $('shop').innerHTML=h;
 $('shop').querySelectorAll('[data-i]').forEach(function(bt){bt.onclick=function(){
 var it=ITEMS.filter(function(x){return x.id===bt.dataset.i})[0];
-if(spend(it.price)){pass[it.id]=true;sv('pass',pass);wal();shop();$('vip').style.display=(pass.cheat&&mode!=='two')?'':'none'}}})}
+if(spend(it.price)){pass[it.id]=true;sv('pass',pass);wal();shop();$('vip').style.display=(pass.cheat&&mode!=='two'&&mode!=='online')?'':'none'}}})}
 
 /* ---- Tab 4: Quảng cáo ---- */
 function ytId(u){var m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null}
@@ -401,6 +408,43 @@ tmr=setInterval(function(){n--;
 if(n>0){$('cd').textContent='Còn '+n+' giây...';return}
 clearInterval(tmr);coins+=150;wal();$('cd').textContent='Hoàn thành! +150 L-Coins';
 setTimeout(closeAd,1200)},1000)};
+
+/* ---- Online 2 thiết bị (WebRTC, ghép mã thủ công) ---- */
+var pc=null,dc=null,role='w';
+function mkPc(){
+if(pc){try{pc.close()}catch(e){}}
+dc=null;
+pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+pc.onconnectionstatechange=function(){if(pc.connectionState==='failed'||pc.connectionState==='disconnected')st('Mất kết nối với đối thủ.')};
+return pc}
+function wire(ch){
+dc=ch;
+ch.onopen=function(){newGame()};
+ch.onmessage=function(e){
+var m=JSON.parse(e.data);
+if(m.k==='new'){newGame();return}
+if(m.k==='mv'&&!over&&turn!==role&&legal(b,turn==='w').some(function(x){return x[0]===m.f&&x[1]===m.t}))mv(m.f,m.t,false)}}
+function gather(){return new Promise(function(res){
+if(pc.iceGatheringState==='complete')return res();
+pc.onicegatheringstatechange=function(){if(pc.iceGatheringState==='complete')res()};
+setTimeout(res,4000)})}
+$('ohost').onclick=async function(){
+try{role='w';mkPc();wire(pc.createDataChannel('g'));
+await pc.setLocalDescription(await pc.createOffer());
+st('Đang tạo mã phòng...');await gather();
+$('oc').value=btoa(JSON.stringify(pc.localDescription));
+st('Gửi mã cho bạn bè, rồi dán mã trả lời của họ vào ô dưới và bấm Kết nối.')}catch(e){st('Lỗi: '+e.message)}};
+$('ojoin').onclick=async function(){
+try{role='b';mkPc();pc.ondatachannel=function(e){wire(e.channel)};
+await pc.setRemoteDescription(JSON.parse(atob($('op').value.trim())));
+await pc.setLocalDescription(await pc.createAnswer());
+st('Đang tạo mã trả lời...');await gather();
+$('oc').value=btoa(JSON.stringify(pc.localDescription));
+st('Gửi mã trả lời này cho chủ phòng, chờ họ bấm Kết nối.')}catch(e){st('Lỗi: '+e.message)}};
+$('ook').onclick=async function(){
+try{if(!pc||role!=='w')throw new Error('Hãy bấm Tạo phòng trước.');
+await pc.setRemoteDescription(JSON.parse(atob($('op').value.trim())))}catch(e){st('Lỗi: '+e.message)}};
+$('ocp').onclick=function(){$('oc').select();try{navigator.clipboard.writeText($('oc').value)}catch(e){document.execCommand('copy')}};
 
 wal();newGame();listGames();adInfo();
 </script>
