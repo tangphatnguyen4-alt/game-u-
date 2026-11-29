@@ -92,8 +92,10 @@ body.royal .sq.l{background:#f0dfa0}body.royal .sq.d{background:#6b3fa0}
 <div id="bd"></div>
 <div id="side">
 <h3>Cờ Vua 8x8</h3>
-<select id="mode"><option value="bot">Đấu Bot Chuẩn</option><option value="two">2 Người Chơi</option><option value="cheat">Cờ Vua Ăn Gian</option></select>
-<div id="status"></div>
+<select id="mode"><option value="bot">Đấu Bot Chuẩn</option><option value="two">Chơi với một người bạn (2 người)</option><option value="cheat">Cờ Vua Ăn Gian</option></select>
+<select id="lvl"><option value="1">Dễ (nghĩ 1 nước)</option><option value="2">Vừa (nghĩ 2 nước)</option><option value="3" selected>Khó (nghĩ 3 nước)</option></select>
+<label id="afw" class="hint" style="display:none"><input type="checkbox" id="af" style="width:auto;margin:0 6px 0 0">Tự xoay bàn cờ mỗi lượt</label>
+<div id="status"></div><div id="think" class="hint" style="min-height:20px"></div>
 <div class="row">
 <button class="b" id="newg">Ván mới</button>
 <button class="b s" id="undo">Đi lại</button>
@@ -101,7 +103,7 @@ body.royal .sq.l{background:#f0dfa0}body.royal .sq.d{background:#6b3fa0}
 <button class="b r" id="catch" style="display:none">Bắt Quả Tang!</button>
 <button class="b s" id="vip" style="display:none">Ăn gian VIP: tắt</button>
 </div>
-<p class="hint">Bạn cầm quân Trắng. Ở chế độ Ăn Gian, bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.</p>
+<p class="hint" id="mh">Bạn cầm quân Trắng. Ở chế độ Ăn Gian, bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.</p>
 </div>
 </div>
 </div>
@@ -247,6 +249,10 @@ b=('rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR').split('');
 turn='w';hist2=[];sel=null;tg=[];last=[];cheated=false;revenge=false;over=false;busy=false;
 mode=$('mode').value;
 $('catch').style.display=mode==='cheat'?'':'none';
+$('lvl').style.display=mode==='two'?'none':'';
+$('afw').style.display=mode==='two'?'':'none';
+$('think').textContent='';
+$('mh').textContent=mode==='two'?'Hai người chơi chung một thiết bị: Trắng đi trước, rồi đến Đen. Bật "Tự xoay bàn cờ" để mỗi người nhìn bàn cờ từ phía mình.':(mode==='bot'?'Bạn cầm quân Trắng, bot cầm quân Đen. Chọn độ khó để bot nghĩ sâu hơn.':'Bạn cầm quân Trắng. Bot có thể đi sai luật; bắt đúng lúc để được đi tới ô bất kỳ, buộc tội nhầm sẽ mất lượt.');
 $('vip').style.display=(pass.cheat&&mode!=='two')?'':'none';
 st(mode==='two'?'Lượt Trắng':'Lượt bạn (Trắng)');render()}
 function free(){return mode!=='two'&&(revenge||(vipOn&&pass.cheat))}
@@ -274,6 +280,7 @@ hist2.push({b:b.slice(),turn:turn,l:last});
 if(human){cheated=false;if(revenge)revenge=false}
 b=ap(b,f,t);last=[f,t];sel=null;tg=[];
 turn=turn==='w'?'b':'w';
+if(mode==='two'&&$('af').checked)flip=(turn==='b');
 render();
 if(!endChk()&&mode!=='two'&&turn==='b'){busy=true;st('Bot đang nghĩ...');setTimeout(function(){busy=false;bot(false)},500)}}
 function endChk(){
@@ -289,13 +296,38 @@ cheated=false;
 if(mode==='cheat'&&!noCheat&&Math.random()<0.35&&cheatMove())return;
 var ms=legal(b,false);
 if(!ms.length){endChk();return}
-var best=-1e9,pick=null;
+var D=+$('lvl').value,best=1e9,pick=null,t0=Date.now();nodes=0;
 ms.forEach(function(m){
-var n=ap(b,m[0],m[1]),g=b[m[1]]==='.'?0:VAL[b[m[1]].toLowerCase()],worst=0;
-legal(n,true).forEach(function(r){var v=n[r[1]]==='.'?0:VAL[n[r[1]].toLowerCase()];if(v>worst)worst=v});
-var s=g-worst+Math.random()*0.5;
-if(s>best){best=s;pick=m}});
+var s=srch(ap(b,m[0],m[1]),D-1,-1e9,1e9,true)+(D===1?Math.random()*300:Math.random()*8);
+if(s<best){best=s;pick=m}});
+var tip=Math.abs(best)>40000?'bot thấy đường chiếu hết':'thế cờ '+(best>0?'Trắng':'Đen')+' hơn '+(Math.abs(best)/100).toFixed(1)+' điểm';
+$('think').textContent='Bot nghĩ trước '+D+' nước: đã xét '+nodes.toLocaleString()+' thế cờ trong '+(Date.now()-t0)+' ms · '+tip;
 mv(pick[0],pick[1],false)}
+var nodes=0,PV={p:100,n:320,b:330,r:500,q:900,k:20000};
+function ev(B){
+var s=0;
+for(var i=0;i<64;i++){var p=B[i];if(p==='.')continue;
+var w=isW(p),t=p.toLowerCase(),r=i>>3,c=i&7,v=PV[t];
+var cen=3.5-Math.abs(c-3.5)+3.5-Math.abs(r-3.5);
+if(t==='p')v+=(w?6-r:r-1)*8+cen*3;else if(t==='n'||t==='b')v+=cen*8;else if(t==='q')v+=cen*2;
+s+=w?v:-v}
+return s}
+function srch(B,d,a,z,w){
+nodes++;
+if(B.indexOf('k')<0)return 50000+d;
+if(B.indexOf('K')<0)return -50000-d;
+if(d<=0)return ev(B);
+var ms=[];
+for(var i=0;i<64;i++){var p=B[i];if(p==='.'||isW(p)!==w)continue;
+pm(B,i).forEach(function(t){ms.push([i,t,B[t]==='.'?0:PV[B[t].toLowerCase()]-PV[p.toLowerCase()]/100])})}
+if(!ms.length)return ev(B);
+ms.sort(function(x,y){return y[2]-x[2]});
+var best=w?-1e9:1e9;
+for(var k=0;k<ms.length;k++){
+var s=srch(ap(B,ms[k][0],ms[k][1]),d-1,a,z,!w);
+if(w){if(s>best)best=s;if(best>a)a=best}else{if(s<best)best=s;if(best<z)z=best}
+if(a>=z)break}
+return best}
 function pickR(a){return a[Math.floor(Math.random()*a.length)]}
 function cheatMove(){
 var kind=Math.floor(Math.random()*3),f=-1,t=-1,i,j;
@@ -332,7 +364,7 @@ $('undo').onclick=function(){
 if(!hist2.length||busy)return;
 var h=hist2.pop();b=h.b;turn=h.turn;last=h.l;sel=null;tg=[];over=false;cheated=false;revenge=false;
 if(mode!=='two'&&turn==='b'&&hist2.length){var g=hist2.pop();b=g.b;turn=g.turn;last=g.l}
-render();endChk()};
+if(mode==='two'&&$('af').checked)flip=(turn==='b');render();endChk()};
 $('flip').onclick=function(){flip=!flip;render()};
 $('newg').onclick=newGame;$('mode').onchange=newGame;
 $('vip').onclick=function(){vipOn=!vipOn;$('vip').textContent='Ăn gian VIP: '+(vipOn?'bật':'tắt');sel=null;tg=[];render()};
