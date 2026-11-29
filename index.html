@@ -20,7 +20,7 @@
   @media(max-width:800px){.grid2{grid-template-columns:1fr}}
   .card{background:#24221f;border-radius:8px;padding:14px;border:1px solid #383531;display:flex;flex-direction:column;gap:8px}
   textarea,input{width:100%;background:#141312;color:#fff;border:1px solid #444;border-radius:6px;padding:8px;font-family:inherit}
-  .box{background:#141312;padding:8px;border-radius:6px;font-family:monospace;font-size:.82rem;color:#a5d6a7;min-height:70px;white-space:pre-wrap}
+  .box{background:#141312;padding:8px;border-radius:6px;font-family:monospace;font-size:.82rem;color:#a5d6a7;min-height:80px;white-space:pre-wrap}
   iframe{width:100%;height:220px;background:#fff;border:none;border-radius:6px}
   .row{display:flex;gap:8px}
   button.act{flex:1;padding:9px;border-radius:6px;border:none;font-weight:bold;cursor:pointer}
@@ -66,7 +66,7 @@
   <div class="grid2">
     <div class="card">
       <b>&#129504; AI Tạo Game (Claude + ChatGPT + Gemini)</b>
-      <textarea id="prm" rows="2" placeholder="Nhập ý tưởng game (VD: Game Bấm Mục Tiêu, Game Hứng Vàng)..."></textarea>
+      <textarea id="prm" rows="2" placeholder="Nhập ý tưởng game (VD: Game Bấm Mục Tiêu, Game Hứng Sao Vàng)..."></textarea>
       <div class="row">
         <button class="act grn" onclick="askAI()">&#128640; Suy Nghĩ &amp; Tạo Code</button>
         <button class="act gry" onclick="document.getElementById('prm').value='Tạo game Hứng Sao Vàng'">Mẫu</button>
@@ -164,7 +164,7 @@ function save() {
 
 function addCoins(n) { coins += n; save(); }
 function go(t) {
-  ['ai','game','shop','ads'].forEach(x => {
+  ['ai','game','shop','ads'].forEach(function(x) {
     document.getElementById('v-'+x).classList.toggle('on', x===t);
     document.getElementById('tb-'+x).classList.toggle('on', x===t);
   });
@@ -176,7 +176,7 @@ function buyGP(id, p) {
 }
 
 function renderShop() {
-  document.getElementById('gpList').innerHTML = GPS.map(g => {
+  document.getElementById('gpList').innerHTML = GPS.map(function(g) {
     const ok = gps.includes(g.id);
     return '<div class="card"><b>'+g.n+'</b><span>'+g.d+'</span><button class="act '+(ok?'grn':'gld')+'" onclick="buyGP(\''+g.id+'\','+g.p+')">'+(ok?'✔ Đã Sở Hữu':'Mua: '+g.p+' Xu')+'</button></div>';
   }).join('');
@@ -191,10 +191,10 @@ coins -= 100; ads.unshift({t:t, v:m, n:0}); save();
 document.getElementById('adTitle').value = ''; document.getElementById('adUrl').value = '';
 }
 function renderAds() {
-document.getElementById('adList').innerHTML = ads.map((a,i) =>
-''+a.t+'
-Lượt xem: '+a.n+'Xem'
-).join('');
+document.getElementById('adList').innerHTML = ads.map(function(a,i) {
+return ''+a.t+'
+Lượt xem: '+a.n+'Xem';
+}).join('');
 }
 let adIv = null;
 function openAd(idx) {
@@ -206,7 +206,7 @@ document.getElementById('adModal').style.display = 'flex';
 const btn = document.getElementById('claimBtn'), tmr = document.getElementById('adTmr');
 let s = 10; btn.disabled = true; btn.className = 'act gry'; tmr.textContent = s+'s';
 clearInterval(adIv);
-adIv = setInterval(() => {
+adIv = setInterval(function() {
 if (--s > 0) { tmr.textContent = s+'s'; btn.textContent = 'Đợi '+s+'s...'; }
 else { clearInterval(adIv); tmr.textContent = 'Xong!'; btn.disabled = false; btn.className = 'act gld'; btn.textContent = '🎁 Nhận +150 Xu!'; }
 }, 1000);
@@ -216,16 +216,25 @@ coins += 150; save();
 document.getElementById('adPlayer').src = '';
 document.getElementById('adModal').style.display = 'none';
 }
+function loadFrame(frameEl, jsLogic, titleText) {
+const doc = frameEl.contentDocument || frameEl.contentWindow.document;
+doc.open();
+doc.write('' + titleText + '');
+doc.close();
+const sc = doc.createElement('script');
+sc.textContent = jsLogic;
+doc.body.appendChild(sc);
+}
 function askAI() {
 const p = document.getElementById('prm').value.trim();
 if (!p) return;
-document.getElementById('thk').textContent = '1. ChatGPT phân tích luật...\n2. Gemini thiết kế đồ họa...\n3. Claude xuất code HTML5!';
+document.getElementById('thk').textContent = '1. ChatGPT phân tích luật...\n2. Gemini thiết kế đồ họa...\n3. Claude xuất code HTML5 sạch!';
 const isCatch = p.toLowerCase().includes('hứng');
-const code = isCatch
-? 'Điểm: 0const c=document.getElementById("c"),x=c.getContext("2d");let px=130,sx=150,sy=0,sc=0;c.onmousemove=e=>px=e.clientX-30;setInterval(()=>{x.clearRect(0,0,320,180);sy+=4;if(sy>180){sy=0;sx=Math.random()*300}if(sy>155&&sx>px&&sx<px+60){sc++;document.getElementById("s").textContent="Điểm: "+sc;sy=0}x.fillStyle="#81b64c";x.fillRect(px,165,60,10);x.fillStyle="#f5b041";x.fillRect(sx,sy,12,12)},25)</script>'
-: 'Điểm: 0 (Bấm ô đỏ!)const c=document.getElementById("c"),x=c.getContext("2d");let tx=150,ty=80,sc=0;c.onclick=e=>{if(Math.hypot(e.offsetX-tx,e.offsetY-ty)<25){sc++;document.getElementById("s").textContent="Điểm: "+sc;tx=30+Math.random()*260;ty=30+Math.random()*120}};setInterval(()=>{x.clearRect(0,0,320,180);x.fillStyle="#ff5252";x.beginPath();x.arc(tx,ty,18,0,7);x.fill()},30)</script>';
-document.getElementById('ed').value = code;
-document.getElementById('frm').srcdoc = code;
+const logic = isCatch
+? 'const c=document.getElementById("c"),x=c.getContext("2d");let px=130,sx=150,sy=0,sc=0;c.onmousemove=function(e){px=e.clientX-30};setInterval(function(){x.clearRect(0,0,320,175);sy+=4;if(sy>175){sy=0;sx=Math.random()*300}if(sy>150&&sx>px&&sx<px+60){sc++;document.getElementById("s").textContent="Điểm: "+sc;sy=0}x.fillStyle="#81b64c";x.fillRect(px,160,60,10);x.fillStyle="#f5b041";x.fillRect(sx,sy,12,12)},25);'
+: 'const c=document.getElementById("c"),x=c.getContext("2d");let tx=150,ty=80,sc=0;c.onclick=function(e){if(Math.hypot(e.offsetX-tx,e.offsetY-ty)<25){sc++;document.getElementById("s").textContent="Điểm: "+sc;tx=30+Math.random()*260;ty=30+Math.random()*115}};setInterval(function(){x.clearRect(0,0,320,175);x.fillStyle="#ff5252";x.beginPath();x.arc(tx,ty,18,0,7);x.fill()},30);';
+document.getElementById('ed').value = logic;
+loadFrame(document.getElementById('frm'), logic, 'Điểm: 0');
 }
 function pubGame() {
 const n = document.getElementById('gname').value.trim(), c = document.getElementById('ed').value.trim();
@@ -235,15 +244,49 @@ document.getElementById('gname').value = ''; go('game');
 }
 function renderShelf() {
 let h = '♟️ Cờ Vua Ăn GianĐang Mở';
-games.forEach((g,i) => {
+games.forEach(function(g,i) {
 h += '🎮 '+g.n+'Đã nạp: '+g.tip+' XuChơiNạp 50';
 });
 document.getElementById('shelf').innerHTML = h;
 }
-function playC(i) { document.getElementById('chessBox').style.display='none'; document.getElementById('cPlayer').style.display='block'; document.getElementById('cpTitle').textContent=games[i].n; document.getElementById('cpFrame').srcdoc=games[i].c; }
+function playC(i) {
+document.getElementById('chessBox').style.display='none';
+document.getElementById('cPlayer').style.display='block';
+document.getElementById('cpTitle').textContent=games[i].n;
+loadFrame(document.getElementById('cpFrame'), games[i].c, 'Điểm: 0');
+}
 function closeCustom() { document.getElementById('cPlayer').style.display='none'; document.getElementById('chessBox').style.display='flex'; }
 function tipC(i) { if(coins<50) return alert('Thiếu xu!'); coins-=50; games[i].tip+=50; save(); }
 // === CỜ VUA ===
 const IC = {R:'♜',N:'♞',B:'♝',Q:'♛',K:'♚',P:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚',p:'♟'};
 let B=[], turn='w', sel=-1, hints=[], stk=[], logs=[], over=false, mode='cheat', lf=-1, lt=-1, bCheat=false, rev=false, flp=false;
-const isW = p => p && p>='A' && p<='Z', isB = p => p && p>='a' && p<='z', same = (a,b) => (isW(a)&&isW(b))||(isB(a)&&isB(b));
+function isW(p){return p&&p>='A'&&p<='Z'}
+function isB(p){return p&&p>='a'&&p<='z'}
+function same(a,b){return(isW(a)&&isW(b))||(isB(a)&&isB(b))}
+function pseudo(bd, i) {
+const p = bd[i]; if (!p) return [];
+const r = Math.floor(i/8), c = i%8, w = isW(p), t = p.toLowerCase(), res = [];
+const push = function(nr, nc) {
+if (nr<0||nr>7||nc<0||nc>7) return false;
+const ni = nr*8+nc, tg = bd[ni];
+if (!tg) { res.push({f:i,t:ni,cap:false}); return true; }
+if (!same(p, tg)) res.push({f:i,t:ni,cap:true});
+return false;
+};
+if (t==='p') {
+const d=w?-1:1, sr=w?6:1;
+if (r+d>=0&&r+d<=7&&!bd[(r+d)*8+c]) { res.push({f:i,t:(r+d)8+c,cap:false}); if(r===sr&&!bd[(r+2d)8+c]) res.push({f:i,t:(r+2d)*8+c,cap:false}); }
+if (c>0&&r+d>=0&&r+d<=7&&bd[(r+d)*8+c-1]&&!same(p,bd[(r+d)*8+c-1])) res.push({f:i,t:(r+d)*8+c-1,cap:true});
+if (c<7&&r+d>=0&&r+d<=7&&bd[(r+d)*8+c+1]&&!same(p,bd[(r+d)*8+c+1])) res.push({f:i,t:(r+d)8+c+1,cap:true});
+} else if (t==='n') {
+for(let dr=-2;dr<=2;dr++) for(let dc=-2;dc<=2;dc++) if(Math.abs(drdc)===2) push(r+dr,c+dc);
+} else if (t==='k') {
+for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) if(dr||dc) push(r+dr,c+dc);
+} else {
+for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) {
+if((!dr&&!dc)||(t==='r'&&dr&&dc)||(t==='b'&&(!dr||!dc))) continue;
+let nr=r+dr, nc=c+dc; while(push(nr,nc)){nr+=dr;nc+=dc;}
+}
+}
+return res;
+}
