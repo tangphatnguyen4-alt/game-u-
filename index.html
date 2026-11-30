@@ -1,2778 +1,417 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>lightningandlight</title>
 <meta name="theme-color" content="#1a1917">
-<meta name="description" content="lightningandlight: chơi cờ vua, tạo game bằng AI, tùy chỉnh nhân vật Bean với hơn 5.000 vật phẩm, kết bạn và kiếm xu miễn phí.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="lightningandlight">
+<title>lightningandlight</title>
 <style>
-:root{
-  --bg:#1a1917;
-  --pn:#24221f;
-  --pn2:#2e2b27;
-  --gr:#81b64c;
-  --tx:#e8e6e1;
-  --mu:#9a968e;
-  --rd:#d9534f;
-  --yl:#f0ad4e;
-  --bl:#4aa3ff;
-  --bd:#ffffff14;
-}
+:root{--bg:#1a1917;--pn:#24221f;--ln:#3a3733;--tx:#e8e6e1;--mu:#9b978f;--gr:#81b64c}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh}
-body{
-  background:
-    radial-gradient(1100px 560px at 15% -10%,#2b3320 0,transparent 60%),
-    radial-gradient(900px 500px at 100% 0,#1d2a36 0,transparent 55%),
-    var(--bg);
-}
-body[data-th="slate"]{--bg:#12161c;--pn:#1b222b;--pn2:#242d38}
-body[data-th="light"]{--bg:#f1efe9;--pn:#ffffff;--pn2:#ece9e1;--tx:#1d1b18;--mu:#6b665c;--bd:#00000018;background:var(--bg)}
-
-header{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:10px 16px;background:color-mix(in srgb,var(--pn) 92%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);
-}
-header h1{
-  margin:0;font-size:20px;font-weight:800;letter-spacing:-.2px;
-  background:linear-gradient(90deg,var(--gr),#f7d54a);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-#wallet{
-  background:var(--bg);border:1px solid var(--gr);border-radius:999px;
-  padding:5px 13px;font-weight:700;color:var(--gr);white-space:nowrap;
-}
-nav{
-  display:flex;gap:6px;padding:10px 12px 4px;background:transparent;
-  overflow-x:auto;-webkit-overflow-scrolling:touch;
-}
-nav button{
-  border:0;border-radius:999px;background:var(--pn2);color:var(--mu);
-  padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;min-height:40px;
-  transition:background .15s,color .15s;
-}
-nav button.on{background:var(--gr);color:#10200a}
-
-main{max-width:1180px;margin:0 auto;padding:14px}
-.tab{display:none}.tab.on{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-
-.card{
-  background:var(--pn);border:1px solid var(--bd);border-radius:14px;
-  padding:15px;margin-bottom:14px;box-shadow:0 8px 24px #00000044;
-}
-.card h2,.card h3,.card h4{margin:0 0 10px}
-input,select,textarea{
-  width:100%;background:var(--bg);color:var(--tx);
-  border:1px solid #3d3a35;border-radius:8px;padding:8px 10px;
-  font:inherit;margin-bottom:8px;min-height:40px;
-}
-body[data-th="light"] input,body[data-th="light"] select,body[data-th="light"] textarea{border-color:#c9c4b8}
-button.b{
-  background:var(--gr);color:#10200a;border:0;border-radius:10px;
-  padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;
-  box-shadow:0 3px 0 #4e7a2a;min-height:40px;transition:filter .15s,transform .08s;
-}
-button.b:hover{filter:brightness(1.08)}
-button.b:active{transform:translateY(2px);box-shadow:0 1px 0 #4e7a2a}
-button.b.s{background:var(--pn2);color:var(--tx);box-shadow:0 3px 0 #00000066}
-button.b.r{background:var(--rd);color:#fff;box-shadow:0 3px 0 #7a2a28}
-button.b.w{background:var(--yl);color:#1f1606;box-shadow:0 3px 0 #8a5d18}
-button.b.on{outline:2px solid var(--gr)}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.hint{color:var(--mu);font-size:13px}
-.price{color:var(--gr);font-weight:700}
-
-.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.gc{
-  background:var(--pn2);border:1px solid var(--bd);border-radius:12px;padding:12px;
-  transition:transform .15s,box-shadow .15s;
-}
-.gc:hover{transform:translateY(-2px);box-shadow:0 8px 20px #00000055}
-.gc b{display:block;margin-bottom:5px}
-.gc.av.on{outline:2px solid var(--gr)}
-.th{
-  height:84px;border-radius:8px;background:var(--bg);
-  display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px;
-}
-
-#log{height:290px;overflow-y:auto;background:var(--bg);border-radius:8px;padding:8px;margin-bottom:8px;border:1px solid var(--bd)}
-.m{padding:7px 10px;border-radius:8px;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
-.m.u{background:#3a3e2f;color:#f3f5ee}.m.a{background:var(--pn2)}
-iframe.pv{width:100%;height:350px;border:1px solid #3d3a35;border-radius:8px;background:#fff}
-
-/* Cờ vua 8x8 */
-#chessWrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
-#bd{
-  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));
-  width:min(92vw,500px);aspect-ratio:1;border:6px solid #3a2f22;border-radius:6px;
-  box-shadow:0 8px 24px #000a;touch-action:manipulation;
-}
-.sq{
-  overflow:hidden;line-height:1;display:flex;align-items:center;justify-content:center;
-  position:relative;cursor:pointer;font-size:min(8vw,46px);user-select:none;
-}
-.sq.l{background:#eeeed2}.sq.d{background:#769656}
-body.royal .sq.l{background:#f0dfa0}body.royal .sq.d{background:#6b3fa0}
-body[data-bd="wood"] .sq.l{background:#f0d9b5}body[data-bd="wood"] .sq.d{background:#b58863}
-body[data-bd="gray"] .sq.l{background:#e4e4e4}body[data-bd="gray"] .sq.d{background:#8a8a8a}
-body[data-bd="blue"] .sq.l{background:#dee3e6}body[data-bd="blue"] .sq.d{background:#8ca2ad}
-.sq.lst{box-shadow:inset 0 0 0 100px #f7ec5a66}
-body.nohl .sq.lst{box-shadow:none}
-.sq.sel{box-shadow:inset 0 0 0 100px #4aa3ff88}
-.sq.tg::after{content:"";width:28%;height:28%;border-radius:50%;background:#00000055;position:absolute}
-.sq span.w{color:#ffffff;text-shadow:0 0 2px #000,0 0 2px #000,1px 2px 3px #000}
-.sq span.k{color:#16130f;text-shadow:0 0 1px #fff8,1px 2px 3px #0008}
-#side{min-width:250px;flex:1;max-width:380px}
-#status{background:var(--bg);border-radius:8px;padding:10px;margin-bottom:10px;min-height:44px;font-weight:600;border:1px solid var(--bd)}
-
-/* Cửa hàng gói nạp */
-.pk{
-  background:linear-gradient(135deg,#2e3a1f,#1f2a33);border:1px solid #ffffff22;
-  border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:transform .15s;color:#e8e6e1;
-}
-.pk:hover{transform:translateY(-2px)}.pk.on{outline:2px solid var(--gr)}.pk b{font-size:17px;display:block}
-
-/* Cài đặt & Nhật ký */
-.sg{display:grid;grid-template-columns:220px 1fr;gap:14px}
-@media(max-width:720px){.sg{grid-template-columns:1fr}}
-#sm button{display:block;width:100%;margin-bottom:6px;text-align:left}
-.si{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
-.si input,.si select{width:auto;margin:0}
-
-.pill{
-  display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;
-  background:var(--pn2);border:1px solid var(--bd);
-}
-.pill.ok{color:var(--gr);border-color:var(--gr)}
-.pill.warn{color:var(--yl);border-color:var(--yl)}
-.pill.bad{color:var(--rd);border-color:var(--rd)}
-
-.logbox{
-  max-height:240px;overflow-y:auto;background:var(--bg);
-  border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:13px;
-}
-.logitem{padding:7px 8px;border-bottom:1px solid var(--bd)}
-.logitem:last-child{border-bottom:0}
-
-/* Puzzle Fair Play */
-.puzzle-grid{display:grid;grid-template-columns:repeat(3,minmax(68px,1fr));gap:8px;max-width:270px;margin:10px 0}
-.pcell{
-  aspect-ratio:1;border-radius:10px;border:2px solid #ffffff22;
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
-  cursor:pointer;background:var(--pn2);color:var(--tx);user-select:none;
-}
-.pcell.picked{outline:3px solid var(--gr);background:#334224}
-
-/* Phòng chống phá game */
-.room-canvas{
-  display:grid;grid-template-columns:repeat(8,minmax(28px,1fr));gap:4px;
-  max-width:340px;background:var(--bg);padding:8px;border-radius:8px;margin:10px 0;border:1px solid var(--bd);
-}
-.rtile{
-  aspect-ratio:1;border-radius:5px;background:var(--pn2);border:1px solid var(--bd);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;user-select:none;color:var(--tx);
-}
-
-/* Modal & Toast */
-.mod{position:fixed;inset:0;background:#000000cc;display:none;align-items:center;justify-content:center;z-index:40;padding:12px}
-.mod.on{display:flex}
-.mod .in{background:var(--pn);padding:16px;border-radius:14px;width:min(94vw,660px);max-height:90vh;overflow-y:auto;border:1px solid var(--bd)}
-.mod .in.dlg{width:min(92vw,420px)}
-.fl{display:block;color:var(--mu);font-size:13px;margin-bottom:10px}
-#toast{
-  position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(30px);
-  background:var(--pn2);color:var(--tx);border:1px solid var(--gr);
-  padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
-  transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 8px 24px #000a;
-}
-#toast.on{opacity:1;transform:translateX(-50%)}
-
-body.rm *{transition:none!important;animation:none!important}
-body.rm .card,body.rm .gc,body.rm .pk{box-shadow:none!important}
-#lbC,#lbG{white-space:pre-wrap}
-@media(max-width:540px){
-  header{padding:8px 10px}
-  header h1{font-size:17px}
-  #hs{width:118px!important}
-  main{padding:10px}
-  .card{padding:11px}
-}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--pn);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--gr);color:#10200a;display:grid;place-items:center}
+h1{font-size:18px;margin:0;flex:1}
+#coin{border:1px solid var(--ln);background:var(--bg);border-radius:20px;padding:4px 12px;font-weight:700;color:var(--gr)}
+nav{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;max-width:640px;margin:0 auto;scrollbar-width:none}
+main{max-width:640px;margin:0 auto;padding:0 16px 96px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:var(--ln);color:var(--tx);white-space:nowrap}
+button:hover{background:#4a4640}
+button.on,button.go{background:var(--gr);color:#10200a;font-weight:700}
+button.go:hover{background:#95c95f}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+input{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px;font:inherit;min-width:0}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:12px}
+.mu{color:var(--mu);margin:4px 0;font-size:14px}
+.bar,.row{display:flex;gap:6px;align-items:center}
+.bar{justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+.lob{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.lob .card{margin:0;display:flex;flex-direction:column;gap:4px}
+.lob button{margin-top:auto}
+.ic{font-size:34px;line-height:1}
+.grid{display:grid;gap:6px;margin:12px auto 4px;max-width:360px;touch-action:none}
+.t{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:var(--ln);font-weight:700;font-size:clamp(16px,6vw,26px);user-select:none;cursor:pointer}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;margin:12px auto 0;border-radius:6px;overflow:hidden}
+.sq{display:grid;place-items:center;font-size:clamp(24px,9vw,46px);line-height:1;cursor:pointer;position:relative}
+.sq.l{background:#ebecd0}.sq.d{background:#779556}.sq.sl{background:#f5f682}
+.sq.mv::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28)}
+.w{color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000}.k{color:#1a1917}
+.col{display:grid;gap:6px;margin:8px 0}
+.al{max-height:300px;overflow:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.al div{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px}
+.gf{width:100%;height:360px;border:1px solid var(--ln);border-radius:8px;background:#fff;margin-top:10px}
+#fab{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:var(--gr);color:#10200a;font-size:22px;padding:0;z-index:9;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#fab:hover{background:#95c95f}
+#bd{position:absolute;top:-4px;right:-4px;background:#e5534b;color:#fff;font:700 12px/18px system-ui;min-width:18px;border-radius:9px;font-style:normal}
+#chat{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:var(--pn);border:1px solid var(--ln);border-radius:12px;z-index:10;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ch button{padding:4px 10px}
+#log{height:240px;overflow:auto;font-size:14px;word-break:break-word;padding:4px 2px 8px}
+#nm{width:84px}
+#msg{flex:1}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--gr);color:#10200a;padding:8px 16px;border-radius:20px;font-weight:700;z-index:20}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>⚡ lightningandlight</h1>
-  <div class="row">
-    <input id="hs" placeholder="🔍 Tìm game..." style="width:150px;margin:0" aria-label="Tìm game nhanh">
-    <div id="wallet">0 L-Coins</div>
-    <button type="button" class="b s" id="quickCompat">📱 Tương thích</button>
-    <button type="button" class="b s" id="pchip">🙂 Khách</button>
-    <button type="button" class="b s" id="lg">Đăng nhập</button>
-  </div>
-</header>
-
-<nav id="nav" aria-label="Điều hướng chính">
-  <button type="button" data-t="t9" class="on">🏠 Trang chủ</button>
-  <button type="button" data-t="t8">🧑‍🎤 Nhân vật</button>
-  <button type="button" data-t="t1">1 · AI Chat &amp; Tạo Game</button>
-  <button type="button" data-t="t2">2 · Kho Game &amp; Cờ Vua</button>
-  <button type="button" data-t="t3">3 · Cửa Hàng &amp; Nạp</button>
-  <button type="button" data-t="t4">4 · Quảng Cáo</button>
-  <button type="button" data-t="t7">5 · Bạn bè</button>
-  <button type="button" data-t="t6">6 · Hồ sơ &amp; Cài đặt</button>
-  <button type="button" data-t="t5" id="n5">7 · Quản trị &amp; Anti-Cheat</button>
-</nav>
-
-<main>
-  <!-- TAB 9: TRANG CHỦ -->
-  <section class="tab on" id="t9">
-    <div class="card" style="text-align:center;padding:24px">
-      <h2 style="font-size:28px;margin:0 0 6px">⚡ lightningandlight</h2>
-      <p class="hint">Chơi cờ vua, tạo game bằng AI, tùy chỉnh nhân vật Bean (5.100+ vật phẩm), kết bạn, bảo vệ công bằng &amp; đa thiết bị.</p>
-      <div id="hAvBox" style="margin:10px 0"></div>
-      <div id="hDeviceBar" class="row" style="justify-content:center;margin-bottom:12px"></div>
-      <div class="row" style="justify-content:center">
-        <button type="button" class="b" id="hPlay">♟ Chơi cờ vua</button>
-        <button type="button" class="b s" id="hAv">🧑‍🎤 Tạo nhân vật</button>
-        <button type="button" class="b s" id="hAi">🤖 Tạo game với AI</button>
-        <button type="button" class="b s" id="hPuzzle">🧩 Puzzle Fair Play</button>
-        <button type="button" class="b s" id="hShare">📣 Chia sẻ</button>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h3>🎁 Quà mỗi ngày</h3>
-        <p class="hint" id="dlyT"></p>
-        <button type="button" class="b" id="dlyB">Nhận quà hôm nay</button>
-      </div>
-      <div class="card">
-        <h3>📰 Tin tức &amp; Công bằng nền tảng</h3>
-        <div id="news" class="hint"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🔥 Game nổi bật</h3>
-      <div class="glist" id="hFeat"></div>
-    </div>
-
-    <div class="card">
-      <h3>🏆 Bảng xếp hạng (Dữ liệu xác thực trong phiên)</h3>
-      <div class="grid">
-        <div><b>Giàu nhất</b><div id="lbC" class="hint"></div></div>
-        <div><b>Game được chơi nhiều</b><div id="lbG" class="hint"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 8: NHÂN VẬT BEAN -->
-  <section class="tab" id="t8">
-    <div class="grid">
-      <div class="card" style="text-align:center">
-        <h3>🧑‍🎤 Nhân vật Bean của bạn</h3>
-        <div id="avBig"></div>
-        <div class="row" style="justify-content:center;margin-top:8px">
-          <button type="button" class="b s" id="avRnd">🎲 Ngẫu nhiên</button>
-          <button type="button" class="b s" id="avRst">Đặt lại</button>
-          <button type="button" class="b s" id="avSvPng">Lưu ảnh PNG</button>
-        </div>
-        <p class="hint" style="margin-top:10px">Nhân vật "Bean" là thiết kế gốc của lightningandlight. Danh mục hơn 5.100 vật phẩm: 5.000+ món miễn phí và 100 món cao cấp mua bằng L-Coins.</p>
-      </div>
-
-      <div class="card">
-        <h3>👕 Tủ đồ Bean</h3>
-        <div class="row" id="avC" style="margin-bottom:8px"></div>
-        <div class="row" style="margin-bottom:8px">
-          <input id="avQ" placeholder="Tìm vật phẩm..." style="flex:1;min-width:140px;margin:0">
-          <select id="avF" style="width:auto;margin:0">
-            <option value="all">Tất cả</option>
-            <option value="own">Đã sở hữu</option>
-            <option value="free">Miễn phí</option>
-            <option value="prem">Cao cấp</option>
-          </select>
-        </div>
-        <div class="glist" id="avG"></div>
-        <div class="row" id="avP" style="margin-top:10px;justify-content:center"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 1: AI CHAT & TẠO GAME -->
-  <section class="tab" id="t1">
-    <div class="grid">
-      <div class="card">
-        <h3>Chat với lightningandlight</h3>
-        <input id="key" type="password" placeholder="API Key (tùy chọn, lưu localStorage)" autocomplete="off">
-        <input id="ep" placeholder="Endpoint chat completions">
-        <input id="model" list="ml" value="gpt-4o-mini" placeholder="Tên model">
-        <datalist id="ml">
-          <option>gpt-4o-mini</option>
-          <option>gpt-4o</option>
-          <option>claude-3-5-sonnet</option>
-          <option>gemini-2.0-flash</option>
-        </datalist>
-        <div id="log"></div>
-        <textarea id="msg" rows="3" placeholder="Ví dụ: Tạo game giải đố trí nhớ bằng HTML/JS"></textarea>
-        <div class="row">
-          <button type="button" class="b" id="send">Gửi</button>
-          <button type="button" class="b s" id="clr">Xóa chat</button>
-          <button type="button" class="b s" id="ping">Kiểm tra kết nối</button>
-          <button type="button" class="b s" id="mic">🎤 Nói</button>
-          <label class="hint"><input type="checkbox" id="tts" style="width:auto;margin:0 4px 0 0">AI đọc to</label>
-        </div>
-        <p class="hint">Key chỉ lưu cục bộ trong trình duyệt của bạn. Không thu thập thông tin riêng tư ngoài phạm vi trò chơi.</p>
-      </div>
-
-      <div class="card">
-        <h3>Chạy thử &amp; Đăng Game</h3>
-        <iframe class="pv" id="pv" sandbox="allow-scripts allow-modals allow-pointer-lock" title="Khung chạy thử game"></iframe>
-        <div class="row" style="margin-top:8px">
-          <input id="gname" placeholder="Tên game" style="flex:1;margin:0">
-          <select id="gcat" style="width:auto;margin:0">
-            <option>Hành động</option>
-            <option>Giải đố</option>
-            <option>Chiến thuật</option>
-            <option>Khác</option>
-          </select>
-          <button type="button" class="b" id="post">Đăng Game</button>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <label class="hint"><input type="checkbox" id="pubFairPlay" style="width:auto;margin:0 6px 0 0">Bật Puzzle Fair Play cho game giải đố</label>
-          <select id="pubSensitivity" style="width:auto;margin:0">
-            <option value="low">Mức kiểm tra: Thấp</option>
-            <option value="medium" selected>Mức kiểm tra: Trung bình</option>
-            <option value="high">Mức kiểm tra: Cao</option>
-          </select>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <button type="button" class="b s" id="run">Chạy thử</button>
-          <button type="button" class="b s" id="sfxAddBtn">Thêm âm thanh SFX nội bộ</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: KHO GAME, CỜ VUA 8x8, PUZZLE FAIR PLAY & PHÒNG CHỐNG PHÁ GAME -->
-  <section class="tab" id="t2">
-    <div class="card">
-      <h3>🎮 Khám phá game</h3>
-      <div class="row" style="margin-bottom:10px">
-        <input id="gq" placeholder="Tìm game hoặc tác giả..." style="flex:1;min-width:160px;margin:0">
-        <select id="gs" style="width:auto;margin:0">
-          <option value="ft">Nổi bật</option>
-          <option value="nw">Mới nhất</option>
-          <option value="pl">Nhiều lượt chơi</option>
-          <option value="lk">Được thích nhất</option>
-        </select>
-        <select id="gc" style="width:auto;margin:0">
-          <option value="">Mọi thể loại</option>
-          <option>Hành động</option>
-          <option>Giải đố</option>
-          <option>Chiến thuật</option>
-          <option>Khác</option>
-        </select>
-      </div>
-      <div class="row" style="margin-bottom:10px">
-        <button type="button" class="b s" id="gup">Tải game .html lên</button>
-        <button type="button" class="b s" id="jumpPuzzle">🧩 Puzzle Fair Play</button>
-        <button type="button" class="b s" id="jumpRoom">🛡️ Phòng Chống Phá Game</button>
-        <input type="file" id="gf" accept=".html,text/html" style="display:none">
-      </div>
-      <div class="glist" id="glist"></div>
-    </div>
-
-    <div class="card" id="playCard" style="display:none">
-      <div class="row" style="justify-content:space-between">
-        <h3 id="playTitle">Đang chơi</h3>
-        <button type="button" class="b s" id="closePlay">Đóng</button>
-      </div>
-      <div id="playMeta" class="hint" style="margin-bottom:8px"></div>
-      <iframe class="pv" id="playFrame" sandbox="allow-scripts allow-modals allow-pointer-lock" title="Khung chơi game"></iframe>
-    </div>
-
-    <!-- CỜ VUA 8x8 -->
-    <div class="card" id="chessCard">
-      <div id="chessWrap">
-        <div id="bd" role="grid" aria-label="Bàn cờ vua 8x8"></div>
-        <div id="side">
-          <h3>♟ Cờ Vua 8x8</h3>
-          <select id="mode">
-            <option value="bot">Đấu Bot Chuẩn</option>
-            <option value="two">Chơi 2 người (cùng máy)</option>
-            <option value="cheat">Cờ Vua Ăn Gian</option>
-          </select>
-          <select id="lvl">
-            <option value="1">Dễ (nghĩ 1 nước)</option>
-            <option value="2" selected>Vừa (nghĩ 2 nước)</option>
-            <option value="3">Khó (nghĩ 3 nước)</option>
-          </select>
-          <label id="afw" class="hint" style="display:none"><input type="checkbox" id="af" style="width:auto;margin:0 6px 0 0">Tự xoay bàn cờ mỗi lượt</label>
-          <div id="status"></div>
-          <div id="think" class="hint" style="min-height:20px"></div>
-          <div class="row">
-            <button type="button" class="b" id="newg">Ván mới</button>
-            <button type="button" class="b s" id="undo">Đi lại</button>
-            <button type="button" class="b s" id="flip">Xoay bàn cờ</button>
-            <button type="button" class="b r" id="catch" style="display:none">Bắt Quả Tang!</button>
-          </div>
-          <div class="row" style="margin-top:8px">
-            <button type="button" class="b s" id="bh">Gợi ý (−10 xu)</button>
-            <button type="button" class="b s" id="sndt">🔊 Âm thanh: bật</button>
-          </div>
-          <p class="hint" id="mh" style="margin-top:8px">Bạn cầm quân Trắng. Ở chế độ Cờ Vua Ăn Gian, Bot có thể đi sai luật; nhấn "Bắt Quả Tang!" đúng lúc để được đi tự do 1 lượt, buộc tội nhầm sẽ mất lượt.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- PUZZLE FAIR PLAY -->
-    <div class="card" id="puzzleCard">
-      <div class="row" style="justify-content:space-between">
-        <h3>🧩 Puzzle Fair Play (Chống gian lận game giải đố)</h3>
-        <span class="pill ok">Biến thể theo phiên</span>
-      </div>
-      <p class="hint" style="background:var(--bg);padding:10px;border-radius:8px;border-left:4px solid var(--gr)">
-        “Trò chơi này đang bật chế độ Puzzle Fair Play. Hãy tự giải câu đố và hoàn thành các bước theo quy định. Một số hành vi bất thường có thể khiến lượt chơi được kiểm tra lại.”
-      </p>
-      <div class="grid">
-        <div>
-          <div class="row">
-            <select id="pzlDiff" style="width:auto;margin:0">
-              <option value="easy">Cơ bản (2 bước)</option>
-              <option value="medium" selected>Chuẩn thi đấu (3 bước)</option>
-              <option value="hard">Nâng cao (4 bước)</option>
-            </select>
-            <select id="pzlMode" style="width:auto;margin:0">
-              <option value="practice">Luyện tập tự do</option>
-              <option value="timed">Thi đấu giới hạn 60s</option>
-            </select>
-            <button type="button" class="b" id="pzlNew">Tạo biến thể phiên mới</button>
-          </div>
-          <div id="pzlPrompt" style="margin-top:10px;font-weight:700"></div>
-          <div id="pzlTimer" class="hint"></div>
-          <div class="puzzle-grid" id="pzlBoard"></div>
-          <div class="row">
-            <button type="button" class="b s" id="pzlStepBtn">Xác nhận bước suy luận</button>
-            <button type="button" class="b" id="pzlSubmitBtn">Nộp bài giải</button>
-          </div>
-          <div id="pzlStatus" class="hint" style="margin-top:8px"></div>
-        </div>
-        <div>
-          <b>Nhật ký mốc tiến trình &amp; Thời gian giải</b>
-          <p class="hint">Đáp án bí mật của phiên không lưu trong DOM hay biến toàn cục; hệ thống kiểm tra tuần tự từng bước suy luận và không tự ban từ một dấu hiệu đơn lẻ.</p>
-          <div class="logbox" id="pzlTrace"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PHÒNG CHỐNG PHÁ GAME -->
-    <div class="card" id="roomCard">
-      <div class="row" style="justify-content:space-between">
-        <h3>🛡️ Phòng Chống Phá Game (Sandbox Building Room)</h3>
-        <span class="pill ok" id="roomRoleBadge">Quyền: Host</span>
-      </div>
-      <div class="row" style="margin-bottom:8px">
-        <label class="hint">Quyền người thao tác:
-          <select id="roomRoleSel" style="width:auto;margin:0 0 0 6px">
-            <option value="Host">Host (Chủ phòng)</option>
-            <option value="Builder">Builder (Xây dựng)</option>
-            <option value="Editor">Editor (Chỉnh sửa)</option>
-            <option value="Player">Player (Chỉ chơi)</option>
-          </select>
-        </label>
-        <label class="hint">Quyền vào phòng:
-          <select id="roomAccessSel" style="width:auto;margin:0 0 0 6px">
-            <option value="public">Công khai</option>
-            <option value="friends">Chỉ bạn bè &amp; người được mời</option>
-          </select>
-        </label>
-        <label class="hint">Giới hạn hành động/5s:
-          <input id="roomRateInput" type="number" min="3" max="40" value="10" style="width:74px;margin:0 0 0 6px">
-        </label>
-      </div>
-      <div class="row" style="margin-bottom:8px">
-        <button type="button" class="b s" id="rToolWall">🧱 Đặt tường</button>
-        <button type="button" class="b s" id="rToolStar">⭐ Đặt điểm sáng</button>
-        <button type="button" class="b r" id="rToolErase">🧹 Xóa ô</button>
-        <button type="button" class="b w" id="rUndo">↩ Hoàn tác (Undo)</button>
-        <button type="button" class="b s" id="rRestore">⏪ Khôi phục bản lưu tự động</button>
-        <button type="button" class="b r" id="rReport">🚩 Báo cáo phá game</button>
-      </div>
-      <div class="grid">
-        <div>
-          <div class="room-canvas" id="roomGrid"></div>
-          <div id="roomMeta" class="hint"></div>
-        </div>
-        <div>
-          <b>Lịch sử chỉnh sửa (Có tên người thực hiện)</b>
-          <div class="logbox" id="roomLog"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: CỬA HÀNG, NẠP L-COINS & SỔ CÁI MINH BẠCH -->
-  <section class="tab" id="t3">
-    <div class="card">
-      <h3>🎟️ Cửa Hàng Gamepass</h3>
-      <div class="glist" id="shop"></div>
-    </div>
-
-    <div class="card">
-      <h3>💎 100 Vật Phẩm Nhân Vật Cao Cấp</h3>
-      <p class="hint">Mua bằng L-Coins và mặc ngay trong tab Nhân vật Bean.</p>
-      <div class="row" id="spF" style="margin-bottom:10px"></div>
-      <div class="glist" id="spG"></div>
-      <div class="row" id="spP" style="margin-top:10px;justify-content:center"></div>
-    </div>
-
-    <div class="card">
-      <h3>💳 Nạp L-Coins &amp; Nhập Mã Quà Tặng</h3>
-      <p class="hint">Chọn gói bên dưới để xem hướng dẫn chuyển khoản, hoặc nhập mã quà tặng hợp lệ (ví dụ: <b>LL-WELCOME</b>, <b>LL-FAIRPLAY</b> — mỗi mã chỉ dùng 1 lần/tài khoản).</p>
-      <div class="glist" id="pks"></div>
-      <div id="payBox" class="gc" style="display:none;margin-top:12px">
-        <b id="payT"></b>
-        <p class="hint" id="payI"></p>
-        <div class="row">
-          <input id="payC" readonly style="flex:1;margin:0">
-          <button type="button" class="b s" id="payCp">Sao chép nội dung</button>
-        </div>
-        <p class="hint" style="margin-top:6px">Giao dịch nạp tiền thật chỉ hiển thị thành công sau khi được xác nhận hợp lệ ở phía máy chủ.</p>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <input id="rc" placeholder="Nhập mã quà tặng (LL-WELCOME hoặc LL-FAIRPLAY)" style="flex:1;margin:0">
-        <button type="button" class="b" id="rb">Áp dụng mã</button>
-        <button type="button" class="b s" id="simTxErr">Mô phỏng lỗi giao dịch &amp; hoàn trả</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🧾 Sổ Cái Giao Dịch Minh Bạch (Ledger)</h3>
-      <p class="hint">Lưu đầy đủ mã giao dịch, người gửi, người nhận, thời gian, giá trị, trạng thái và hỗ trợ khiếu nại tranh chấp.</p>
-      <div class="logbox" id="txLedger"></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: QUẢNG CÁO -->
-  <section class="tab" id="t4">
-    <div class="grid">
-      <div class="card">
-        <h3>📣 Quảng bá video YouTube / website</h3>
-        <input id="yurl" placeholder="Dán link YouTube hoặc website (https://...)">
-        <button type="button" class="b" id="yadd">Đăng quảng cáo (−100 Xu)</button>
-        <p class="hint" id="ycount"></p>
-      </div>
-      <div class="card">
-        <h3>🎬 Xem quảng cáo kiếm xu</h3>
-        <p>Xem trọn bộ đếm 10 giây thật để nhận +150 L-Coins (có kiểm tra tần suất chống tự động hóa).</p>
-        <button type="button" class="b" id="ywatch">Xem Quảng Cáo (+150 Xu)</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 7: BẠN BÈ -->
-  <section class="tab" id="t7">
-    <div class="card" style="border-left:4px solid var(--yl)">
-      <b>🛡️ Nhắc nhở an toàn cộng đồng:</b>
-      <span class="hint">Không bao giờ chia sẻ mật khẩu, mã OTP, thông tin cá nhân hoặc chuyển sang nền tảng lạ để giao dịch ngoài hệ thống.</span>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h3>👥 Tìm người chơi &amp; Gửi lời mời kết bạn</h3>
-        <div class="row">
-          <input id="frSearch" placeholder="Nhập tên người chơi..." style="flex:1;margin:0">
-          <button type="button" class="b" id="frInviteBtn">Gửi lời mời kết bạn</button>
-        </div>
-        <h4 style="margin-top:12px">Lời mời đang chờ</h4>
-        <div id="frPending"></div>
-      </div>
-      <div class="card">
-        <h3>💬 Danh sách bạn bè</h3>
-        <div id="frList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 6: HỒ SƠ, CÀI ĐẶT & KIỂM TRA TƯƠNG THÍCH -->
-  <section class="tab" id="t6">
-    <div class="sg">
-      <div class="card" id="sm">
-        <button type="button" class="b s on" data-s="sp_acc">👤 Hồ sơ &amp; Đồng bộ</button>
-        <button type="button" class="b s" data-s="sp_ui">🎨 Giao diện &amp; Tiết kiệm</button>
-        <button type="button" class="b s" data-s="sp_dev">📱 Kiểm tra tương thích</button>
-        <button type="button" class="b s" data-s="sp_sec">⚖️ Lệnh phạt &amp; Kháng nghị</button>
-        <button type="button" class="b s" data-s="sp_qa">✅ Báo cáo kiểm thử</button>
-      </div>
-
-      <div>
-        <div class="card sp" id="sp_acc">
-          <h3>👤 Hồ sơ tài khoản &amp; Đồng bộ tiến trình</h3>
-          <label class="fl">Tên hiển thị
-            <input id="profNameInput" placeholder="Nhập tên hiển thị">
-          </label>
-          <label class="fl">Vai trò thử nghiệm phân quyền (dùng để kiểm thử Creator / Moderator / Admin)
-            <select id="profRoleSelect">
-              <option value="player">Player (Người chơi thường)</option>
-              <option value="creator">Creator (Nhà sáng tạo - chỉ quản lý game của mình)</option>
-              <option value="moderator">Moderator (Điều phối viên - không tự nâng quyền Admin)</option>
-              <option value="admin">Admin (Quản trị viên nền tảng)</option>
-            </select>
-          </label>
-          <div class="row">
-            <button type="button" class="b" id="saveProfBtn">Lưu hồ sơ</button>
-            <button type="button" class="b s" id="syncPushBtn">Đồng bộ tiến trình (Kiểm tra xung đột)</button>
-            <button type="button" class="b s" id="syncPullBtn">Khôi phục bản đồng bộ (Chống ghi đè mới)</button>
-          </div>
-          <div id="syncInfo" class="hint" style="margin-top:8px"></div>
-        </div>
-
-        <div class="card sp" id="sp_ui" style="display:none">
-          <h3>🎨 Giao diện, Tiết kiệm pin &amp; Thiết bị yếu</h3>
-          <div class="si"><span>Chủ đề giao diện</span><select id="thSel"><option value="dark">Tối mặc định (#1a1917)</option><option value="slate">Slate Dark</option><option value="light">Sáng (Light)</option></select></div>
-          <div class="si"><span>Màu bàn cờ vua</span><select id="bdSel"><option value="green">Cổ điển xanh</option><option value="wood">Gỗ ấm</option><option value="gray">Xám trung tính</option><option value="blue">Xanh lam</option><option value="royal">Hoàng gia</option></select></div>
-          <div class="si"><span>Chế độ tiết kiệm pin &amp; giảm chuyển động</span><input type="checkbox" id="rmChk"></div>
-          <div class="si"><span>Chế độ tiết kiệm dữ liệu &amp; cấu hình thiết bị yếu</span><input type="checkbox" id="lowChk"></div>
-          <div class="si"><span>Ẩn đánh dấu nước đi cuối</span><input type="checkbox" id="nohlChk"></div>
-        </div>
-
-        <div class="card sp" id="sp_dev" style="display:none">
-          <h3>📱 Trang Kiểm Tra Tương Thích Đa Thiết Bị</h3>
-          <p class="hint">Chỉ báo cáo những tính năng thực sự kiểm tra được trên trình duyệt/thiết bị hiện tại. Không suy đoán các thiết bị chưa kiểm tra và không thu thập dấu vân tay phần cứng xâm phạm quyền riêng tư.</p>
-          <div class="row" style="margin-bottom:8px">
-            <button type="button" class="b" id="runCompatBtn">Kiểm tra lại ngay</button>
-            <button type="button" class="b s" id="checkPadBtn">Đọc trạng thái tay cầm (Gamepad)</button>
-          </div>
-          <div id="padLive" class="hint" style="margin-bottom:8px"></div>
-          <div class="logbox" id="compatList"></div>
-        </div>
-
-        <div class="card sp" id="sp_sec" style="display:none">
-          <h3>⚖️ Trạng Thái Xử Phạt &amp; Gửi Kháng Nghị (Anti-Ban)</h3>
-          <div id="mySanctionList" class="logbox"></div>
-          <h4 style="margin-top:12px">Gửi kháng nghị xem xét lại</h4>
-          <textarea id="appealInput" rows="2" placeholder="Nhập lý do kháng nghị (ví dụ: sự cố mạng, thiết bị cảm ứng lag, nhầm lẫn)..."></textarea>
-          <button type="button" class="b" id="sendAppealBtn">Gửi kháng nghị</button>
-        </div>
-
-        <div class="card sp" id="sp_qa" style="display:none">
-          <h3>✅ Báo Cáo Kiểm Thử Bắt Buộc (Trung thực theo từng hạng mục)</h3>
-          <div class="logbox" id="qaReportBox"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: CREATOR MODERATION PANEL & ANTI-CHEAT DASHBOARD -->
-  <section class="tab" id="t5">
-    <div class="card">
-      <h3>📊 Bảng Điều Khiển Anti-Cheat &amp; Kiểm Duyệt</h3>
-      <p class="hint">Số liệu bên dưới được tính trực tiếp từ hoạt động thực tế trong hệ thống (không dùng số liệu giả). Trên môi trường web tĩnh như GitHub Pages, các bước kiểm tra ở trình duyệt mang tính hỗ trợ; xác thực tiền tệ, Elo và chống né ban cấp tài khoản cần backend + cơ sở dữ liệu thực.</p>
-      <div class="grid3" id="acStats"></div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h3>🎛️ Creator Moderation Panel (6 Mức Xử Lý)</h3>
-        <p class="hint">Quy tắc phân quyền: Creator chỉ được xử lý trong trò chơi của mình (không ban toàn nền tảng); Moderator không thể tự cấp quyền Admin; mọi hành động bắt buộc có lý do, bằng chứng, thời gian, người thực hiện và lưu nhật ký kiểm toán không thể xóa.</p>
-        <select id="modTarget">
-          <option value="Người chơi A">Người chơi A</option>
-          <option value="Người chơi B">Người chơi B</option>
-          <option value="MinhAnh">MinhAnh</option>
-          <option value="GiaBao">GiaBao</option>
-        </select>
-        <select id="modScope">
-          <option value="g_chess_quest">Game của Creator: Chiến Thuật Mã Đi Tuần</option>
-          <option value="g_logic_pulse">Game của Creator: Mật Mã Ánh Sáng</option>
-          <option value="platform_all">Toàn nền tảng LightningAndLight (Chỉ Admin)</option>
-        </select>
-        <select id="modLevel">
-          <option value="1">1 · Nhắc nhở</option>
-          <option value="2">2 · Cảnh cáo</option>
-          <option value="3">3 · Kiểm tra bổ sung</option>
-          <option value="4">4 · Kick (Đưa khỏi phòng chơi)</option>
-          <option value="5">5 · Tạm cấm tham gia game</option>
-          <option value="6">6 · Cấm dài hạn hoặc vĩnh viễn</option>
-        </select>
-        <input id="modReason" placeholder="Lý do xử lý (bắt buộc)">
-        <input id="modEvidence" placeholder="Bằng chứng cụ thể (mã sự kiện, nhật ký hành động...)">
-        <div class="row">
-          <button type="button" class="b" id="modExecBtn">Áp dụng xử lý</button>
-          <button type="button" class="b s" id="modUnbanBtn">Gỡ cấm / Khôi phục</button>
-          <button type="button" class="b w" id="modSelfPromoteBtn">Thử tự nâng quyền Admin</button>
-        </div>
-        <div id="modMsg" class="hint" style="margin-top:8px"></div>
-      </div>
-
-      <div class="card">
-        <h3>🤖 Trợ Lý AI Phân Tích Hành Vi (Có Kiểm Soát)</h3>
-        <p class="hint">AI giải thích lý do đánh dấu, phân biệt rõ bằng chứng với suy đoán, đề xuất mức xử lý phù hợp và không bao giờ tự ý xóa tài khoản, dữ liệu hay tài sản.</p>
-        <textarea id="aiAnalyzeInput" rows="3" placeholder="Nhập mô tả tình huống (ví dụ: hoàn thành câu đố nhanh bất thường trong 0.8s)..."></textarea>
-        <button type="button" class="b" id="aiAnalyzeBtn">Phân tích &amp; đề xuất</button>
-        <div id="aiAnalyzeOut" class="logbox" style="margin-top:8px"></div>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h3>📜 Nhật Ký Kiểm Toán &amp; Sự Kiện Anti-Cheat (Không thể xóa)</h3>
-        <div class="logbox" id="auditLog"></div>
-      </div>
-      <div class="card">
-        <h3>📨 Hàng Đợi Kháng Nghị Của Người Chơi</h3>
-        <div class="logbox" id="appealQueue"></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- MODAL ĐĂNG NHẬP -->
-<div class="mod" id="mLogin">
-  <div class="in dlg">
-    <h3>Đăng nhập LightningAndLight</h3>
-    <label class="fl">Tên tài khoản<input id="loginName" placeholder="Nhập tên của bạn"></label>
-    <label class="fl">Vai trò trong phiên
-      <select id="loginRole">
-        <option value="player">Player (Người chơi)</option>
-        <option value="creator">Creator (Nhà sáng tạo)</option>
-        <option value="moderator">Moderator (Điều phối viên)</option>
-        <option value="admin">Admin (Quản trị nền tảng)</option>
-      </select>
-    </label>
-    <div class="row">
-      <button type="button" class="b" id="loginConfirm">Đăng nhập</button>
-      <button type="button" class="b s" id="logoutConfirm">Về chế độ Khách</button>
-      <button type="button" class="b s" id="loginClose">Đóng</button>
-    </div>
-  </div>
+<header><div class="logo">⚡</div><h1>lightningandlight</h1><span id="coin"></span></header>
+<nav></nav>
+<main></main>
+<div id="toast" hidden></div>
+<button id="fab" aria-label="Mở chat người chơi">💬<i id="bd" hidden>0</i></button>
+<div id="chat" hidden>
+  <div class="ch"><b>Chat người chơi</b><span><button id="cfg" title="Máy chủ chat" aria-label="Máy chủ chat">⚙</button> <button id="x" aria-label="Đóng chat">✕</button></span></div>
+  <div id="log" aria-live="polite"></div>
+  <div class="row"><input id="nm" maxlength="16" aria-label="Tên của bạn"><input id="msg" maxlength="200" placeholder="Nhắn cho người chơi..." aria-label="Tin nhắn"><button id="send" class="go">Gửi</button></div>
 </div>
-
-<!-- MODAL XEM QUẢNG CÁO -->
-<div class="mod" id="mAd">
-  <div class="in dlg" style="text-align:center">
-    <h3>🎬 Đang phát quảng cáo</h3>
-    <p id="adCountdown" style="font-weight:700">Còn 10 giây...</p>
-    <p id="adTargetUrl" class="hint"></p>
-    <button type="button" class="b s" id="adCancel">Đóng</button>
-  </div>
-</div>
-
-<div id="toast" role="status" aria-live="polite"></div>
-
 <script>
-(function(){
-"use strict";
-
-/* ============================================================================
- * NAMESPACE DUY NHẤT & QUẢN LÝ TRẠNG THÁI AN TOÀN
- * ============================================================================ */
-const STORAGE_KEY = "lal_clean_v2";
-const byId = (id) => document.getElementById(id);
-
-function notify(text){
-  const el = byId("toast");
-  if(!el) return;
-  el.textContent = text;
-  el.classList.add("on");
-  clearTimeout(notify._t);
-  notify._t = setTimeout(() => el.classList.remove("on"), 3000);
+const $=s=>document.querySelector(s);
+const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let C=L('lal_c')===null?100:(+L('lal_c')||0),cur=0;
+const showC=()=>{$('#coin').textContent='⚡ '+C+' L-Coins'};
+function toast(t){const d=$('#toast');d.textContent=t;d.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{d.hidden=true},2200)}
+function coin(n){C+=n;S('lal_c',C);showC();toast((n>0?'+':'')+n+' L-Coins')}
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function box(s,title,hint){
+  s.innerHTML='<div class="card"><b>'+title+'</b><p class="mu">'+hint+'</p><div class="bar"><span class="st"></span><button class="go">Ván mới</button></div><div class="grid"></div></div>';
+  return [s.querySelector('.grid'),s.querySelector('.st'),s.querySelector('.go')];
 }
+const paint=(g,a,f)=>{g.innerHTML='';a.forEach((v,i)=>{const t=el('div','t');f(t,v,i);g.append(t)})};
 
-function nowStr(){
-  return new Date().toISOString().replace("T", " ").slice(0, 19);
-}
-
-function uid(prefix){
-  return prefix + "-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-}
-
-const INITIAL_GAMES = [
-  {
-    id: "g_chess_quest",
-    title: "Chiến Thuật Mã Đi Tuần",
-    author: "CreatorDemo",
-    cat: "Chiến thuật",
-    plays: 14,
-    likes: 9,
-    fairPlay: false,
-    sensitivity: "medium",
-    code: `<!doctype html><html><body style="background:#1a1917;color:#e8e6e1;font-family:sans-serif;text-align:center;padding:24px"><h3>♞ Chiến Thuật Mã Đi Tuần</h3><p>Luyện tập nước đi chữ L của quân Mã trên bàn cờ.</p><button onclick="go()" style="padding:10px 18px;border-radius:8px;border:0;background:#81b64c;color:#10200a;font-weight:700;cursor:pointer">Đi nước Mã</button><p id="o" style="margin-top:12px;color:#f7d54a"></p><script>let c=0;function go(){c++;document.getElementById('o').textContent='Đã thực hiện bước Mã hợp lệ #'+c;}<\/script></body></html>`
-  },
-  {
-    id: "g_logic_pulse",
-    title: "Mật Mã Ánh Sáng (Puzzle Fair Play)",
-    author: "CreatorDemo",
-    cat: "Giải đố",
-    plays: 11,
-    likes: 7,
-    fairPlay: true,
-    sensitivity: "high",
-    code: `<!doctype html><html><body style="background:#1a1917;color:#e8e6e1;font-family:sans-serif;text-align:center;padding:24px"><h3>🧩 Mật Mã Ánh Sáng</h3><p>Trò chơi bật Puzzle Fair Play: giải theo từng bước tuần tự.</p><button onclick="s()" style="padding:10px 18px;border-radius:8px;border:0;background:#81b64c;color:#10200a;font-weight:700;cursor:pointer">Hoàn thành 1 bước</button><p id="m" style="margin-top:12px"></p><script>let k=0;function s(){k++;document.getElementById('m').textContent='Đã ghi nhận bước suy luận #'+k;}<\/script></body></html>`
-  }
-];
-
-function createDefaultState(){
-  return {
-    syncVersion: 1,
-    updatedAt: Date.now(),
-    user: { name: "Khách", role: "player", loggedIn: false },
-    coins: 250,
-    dailyDate: "",
-    redeemedCodes: [],
-    ownedPasses: [],
-    ownedItems: ["skin_warm", "hat_free_1", "top_free_1"],
-    equipped: {
-      skin: "#e8b878",
-      hat: "hat_free_1",
-      eye: "eye_classic",
-      mouth: "mouth_smile",
-      top: "top_free_1",
-      acc: ""
-    },
-    settings: {
-      theme: "dark",
-      board: "green",
-      reducedMotion: false,
-      lowSpec: false,
-      noHighlight: false,
-      soundOn: true,
-      ttsOn: false
-    },
-    ai: {
-      key: "",
-      endpoint: "https://api.megallm.io/v1/chat/completions",
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "assistant", text: "Xin chào! Tôi là trợ lý LightningAndLight. Hãy mô tả ý tưởng game HTML/JS hoặc yêu cầu hỗ trợ thiết kế công bằng." }
-      ],
-      draftCode: `<!doctype html>\n<html>\n<body style="background:#1a1917;color:#e8e6e1;font-family:sans-serif;text-align:center;padding:24px">\n  <h2>⚡ Thử Thách Phản Xạ</h2>\n  <p id="p">Điểm: 0</p>\n  <button onclick="hit()" style="padding:10px 18px;border-radius:8px;border:0;background:#81b64c;color:#10200a;font-weight:700;cursor:pointer">Ghi điểm (+10)</button>\n  <script>\n    let s = 0;\n    function hit(){ s += 10; document.getElementById('p').textContent = 'Điểm: ' + s; }\n  <\/script>\n</body>\n</html>`
-    },
-    games: INITIAL_GAMES.slice(),
-    ads: [
-      { id: "AD-01", url: "https://lightningandlight.example/fairplay", owner: "lightningandlight", at: nowStr() }
-    ],
-    friends: ["MinhAnh", "GiaBao"],
-    pendingInvites: ["ThanhTruc"],
-    ledger: [
-      { txId: "TX-INIT-01", sender: "System", receiver: "Khách", amount: 250, type: "Số dư khởi tạo", status: "Đã xác nhận", at: nowStr() }
-    ],
-    sanctions: [],
-    appeals: [],
-    auditLogs: [
-      { eventId: "EVT-INIT-01", severity: "info", actor: "System", target: "Platform", scope: "All", action: "Khởi động hệ thống bảo vệ công bằng & sổ cái", evidence: "State verified", at: nowStr() }
-    ],
-    metrics: {
-      checkedSessions: 1,
-      cheatAlerts: 0,
-      pendingReviews: 0,
-      kicks: 0,
-      unbans: 0,
-      suspiciousTx: 0
-    }
-  };
-}
-
-let state = loadState();
-let remoteSnapshot = JSON.parse(JSON.stringify(state));
-
-function loadState(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return createDefaultState();
-    const p = JSON.parse(raw);
-    const d = createDefaultState();
-    return {
-      ...d,
-      ...p,
-      user: { ...d.user, ...(p.user || {}) },
-      equipped: { ...d.equipped, ...(p.equipped || {}) },
-      settings: { ...d.settings, ...(p.settings || {}) },
-      ai: { ...d.ai, ...(p.ai || {}) },
-      metrics: { ...d.metrics, ...(p.metrics || {}) }
-    };
-  }catch(e){
-    return createDefaultState();
-  }
-}
-
-function saveState(){
-  state.updatedAt = Date.now();
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }catch(e){
-    notify("Bộ nhớ trình duyệt đầy, không thể lưu thêm.");
-  }
-}
-
-function logAudit(severity, actor, target, scope, action, evidence){
-  state.auditLogs.unshift({
-    eventId: uid("EVT"),
-    severity,
-    actor,
-    target,
-    scope,
-    action,
-    evidence,
-    at: nowStr()
-  });
-  if(state.auditLogs.length > 150) state.auditLogs.length = 150;
-  saveState();
-  renderAdminPanel();
-}
-
-function addLedger(sender, receiver, amount, type, status){
-  const tx = {
-    txId: uid("TX"),
-    sender,
-    receiver,
-    amount,
-    type,
-    status: status || "Đã xác nhận",
-    at: nowStr()
-  };
-  state.ledger.unshift(tx);
-  if(state.ledger.length > 100) state.ledger.length = 100;
-  saveState();
-  renderLedger();
-  return tx;
-}
-
-/* ============================================================================
- * GIỚI HẠN TẦN SUẤT HÀNH ĐỘNG (CHỐNG SPAM / AUTO-CLICK)
- * ============================================================================ */
-const actionRates = new Map();
-function allowRate(bucket, maxPer5s){
-  const now = Date.now();
-  const list = (actionRates.get(bucket) || []).filter((t) => now - t < 5000);
-  if(list.length >= maxPer5s){
-    state.metrics.cheatAlerts += 1;
-    state.metrics.pendingReviews += 1;
-    logAudit("warning", state.user.name, bucket, "RateLimiter", "Vượt tần suất thao tác (" + maxPer5s + "/5s) — chưa tự ban", "Count=" + list.length + " in 5s");
-    return false;
-  }
-  list.push(now);
-  actionRates.set(bucket, list);
-  return true;
-}
-
-/* ============================================================================
- * DANH MỤC NHÂN VẬT BEAN (5.000+ MÓN MIỄN PHÍ + 100 MÓN CAO CẤP)
- * ============================================================================ */
-const BEAN_SKINS = [
-  { id: "skin_warm", name: "Da Ấm", color: "#e8b878" },
-  { id: "skin_ivory", name: "Da Sáng", color: "#f5d6b4" },
-  { id: "skin_cocoa", name: "Da Nâu", color: "#9e6b43" },
-  { id: "skin_mint", name: "Da Bạc Hà", color: "#9fd6b0" }
-];
-
-const BEAN_CATALOG = (function(){
-  const items = [];
-  const cats = ["hat", "eye", "mouth", "top", "acc"];
-  const labels = { hat: "Mũ/Tóc", eye: "Mắt", mouth: "Biểu cảm", top: "Áo", acc: "Phụ kiện" };
-  const emojis = { hat: "🧢", eye: "👀", mouth: "😄", top: "👕", acc: "🎒" };
-
-  // 100 vật phẩm cao cấp mua bằng L-Coins
-  for(let i = 1; i <= 100; i++){
-    const cat = cats[(i - 1) % cats.length];
-    const price = 40 + ((i * 11) % 361);
-    items.push({
-      id: `${cat}_prem_${i}`,
-      cat,
-      name: `${labels[cat]} VIP #${i}`,
-      price,
-      free: false,
-      emoji: "💎"
-    });
-  }
-
-  // 5.050 vật phẩm miễn phí tạo theo công thức (tổng 5.150 món)
-  for(let i = 1; i <= 5050; i++){
-    const cat = cats[(i - 1) % cats.length];
-    items.push({
-      id: `${cat}_free_${i}`,
-      cat,
-      name: `${labels[cat]} Bean #${i}`,
-      price: 0,
-      free: true,
-      emoji: emojis[cat]
-    });
-  }
-  return items;
-})();
-
-let wardrobeFilter = { cat: "all", q: "", tier: "all", page: 1, perPage: 12 };
-let shopPremFilter = { tier: "all", page: 1, perPage: 12 };
-
-function buildBeanSvg(size){
-  const eq = state.equipped;
-  const skin = eq.skin || "#e8b878";
-  const hasCrown = eq.hat && eq.hat.includes("prem");
-  const hasHat = Boolean(eq.hat);
-  const hasTop = Boolean(eq.top);
-  const hasAcc = Boolean(eq.acc);
-  const happyMouth = !eq.mouth || !eq.mouth.endsWith("2");
-
-  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nhân vật Bean">
-    ${hasAcc ? `<circle cx="60" cy="64" r="47" fill="none" stroke="#81b64c" stroke-width="3" stroke-dasharray="6 4"/>` : ""}
-    <ellipse cx="60" cy="66" rx="28" ry="36" fill="${skin}" stroke="#1a1917" stroke-width="3"/>
-    <circle cx="50" cy="56" r="4" fill="#1a1917"/>
-    <circle cx="70" cy="56" r="4" fill="#1a1917"/>
-    ${happyMouth
-      ? `<path d="M51 70 Q60 78 69 70" fill="none" stroke="#1a1917" stroke-width="3" stroke-linecap="round"/>`
-      : `<line x1="52" y1="72" x2="68" y2="72" stroke="#1a1917" stroke-width="3" stroke-linecap="round"/>`}
-    ${hasTop ? `<path d="M35 81 Q60 93 85 81 L81 103 L39 103 Z" fill="#4aa3ff" stroke="#1a1917" stroke-width="2.5"/>` : ""}
-    ${hasHat ? (hasCrown
-      ? `<polygon points="38,38 44,20 53,32 60,18 67,32 76,20 82,38" fill="#f7d54a" stroke="#1a1917" stroke-width="2"/>`
-      : `<path d="M33 39 Q60 17 87 39 Z" fill="#81b64c" stroke="#1a1917" stroke-width="2.5"/>`) : ""}
-  </svg>`;
-}
-
-function renderAvatars(){
-  if(byId("hAvBox")) byId("hAvBox").innerHTML = buildBeanSvg(116);
-  if(byId("avBig")) byId("avBig").innerHTML = buildBeanSvg(168);
-}
-
-function renderWardrobe(){
-  const catBar = byId("avC");
-  if(catBar){
-    const cats = [
-      { id: "all", t: "Tất cả" },
-      { id: "hat", t: "Mũ/Tóc" },
-      { id: "eye", t: "Mắt" },
-      { id: "mouth", t: "Biểu cảm" },
-      { id: "top", t: "Áo" },
-      { id: "acc", t: "Phụ kiện" }
-    ];
-    const skinBtns = BEAN_SKINS.map((s) =>
-      `<button type="button" class="b s ${state.equipped.skin === s.color ? "on" : ""}" data-skin="${s.color}" title="${s.name}">🎨 ${s.name}</button>`
-    ).join("");
-    const catBtns = cats.map((c) =>
-      `<button type="button" class="b s ${wardrobeFilter.cat === c.id ? "on" : ""}" data-wcat="${c.id}">${c.t}</button>`
-    ).join("");
-    catBar.innerHTML = skinBtns + catBtns;
-
-    catBar.querySelectorAll("[data-skin]").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.equipped.skin = b.dataset.skin;
-        saveState();
-        renderAvatars();
-        renderWardrobe();
-      });
-    });
-    catBar.querySelectorAll("[data-wcat]").forEach((b) => {
-      b.addEventListener("click", () => {
-        wardrobeFilter.cat = b.dataset.wcat;
-        wardrobeFilter.page = 1;
-        renderWardrobe();
-      });
-    });
-  }
-
-  const q = (byId("avQ")?.value || "").trim().toLowerCase();
-  const tier = byId("avF")?.value || "all";
-  const list = BEAN_CATALOG.filter((it) => {
-    if(wardrobeFilter.cat !== "all" && it.cat !== wardrobeFilter.cat) return false;
-    if(q && !it.name.toLowerCase().includes(q) && !it.id.toLowerCase().includes(q)) return false;
-    const own = it.free || state.ownedItems.includes(it.id);
-    if(tier === "own" && !own) return false;
-    if(tier === "free" && !it.free) return false;
-    if(tier === "prem" && it.free) return false;
-    return true;
-  });
-
-  const totalPages = Math.max(1, Math.ceil(list.length / wardrobeFilter.perPage));
-  if(wardrobeFilter.page > totalPages) wardrobeFilter.page = totalPages;
-  const pageItems = list.slice((wardrobeFilter.page - 1) * wardrobeFilter.perPage, wardrobeFilter.page * wardrobeFilter.perPage);
-
-  const grid = byId("avG");
-  if(grid){
-    grid.innerHTML = pageItems.map((it) => {
-      const own = it.free || state.ownedItems.includes(it.id);
-      const eq = state.equipped[it.cat] === it.id;
-      return `<div class="gc av ${eq ? "on" : ""}">
-        <div class="th">${it.emoji}</div>
-        <b>${it.name}</b>
-        <div class="hint">${it.free ? "Miễn phí" : `<span class="price">${it.price} L-Coins</span>`}</div>
-        <div class="row" style="margin-top:8px">
-          ${own
-            ? `<button type="button" class="b ${eq ? "s" : ""}" data-weq="${it.id}">${eq ? "Đang mặc" : "Mặc"}</button>`
-            : `<button type="button" class="b" data-wbuy="${it.id}">Mua (${it.price})</button>`}
-        </div>
-      </div>`;
-    }).join("");
-
-    grid.querySelectorAll("[data-weq]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const it = BEAN_CATALOG.find((x) => x.id === b.dataset.weq);
-        if(!it) return;
-        state.equipped[it.cat] = state.equipped[it.cat] === it.id ? "" : it.id;
-        saveState();
-        renderAvatars();
-        renderWardrobe();
-      });
-    });
-
-    grid.querySelectorAll("[data-wbuy]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const it = BEAN_CATALOG.find((x) => x.id === b.dataset.wbuy);
-        if(!it) return;
-        if(state.coins < it.price){ notify("Không đủ L-Coins."); return; }
-        state.coins -= it.price;
-        state.ownedItems.push(it.id);
-        state.equipped[it.cat] = it.id;
-        addLedger(state.user.name, "BeanWardrobe", it.price, "Mua vật phẩm " + it.name, "Đã xác nhận");
-        renderHeader();
-        renderAvatars();
-        renderWardrobe();
-        renderShop();
-        notify("Đã mua và mặc " + it.name);
-      });
-    });
-  }
-
-  const pag = byId("avP");
-  if(pag){
-    pag.innerHTML = `
-      <button type="button" class="b s" id="avPrevBtn" ${wardrobeFilter.page <= 1 ? "disabled" : ""}>◀ Trước</button>
-      <span class="hint">Trang ${wardrobeFilter.page}/${totalPages} (${list.length} món)</span>
-      <button type="button" class="b s" id="avNextBtn" ${wardrobeFilter.page >= totalPages ? "disabled" : ""}>Sau ▶</button>
-    `;
-    byId("avPrevBtn")?.addEventListener("click", () => { wardrobeFilter.page--; renderWardrobe(); });
-    byId("avNextBtn")?.addEventListener("click", () => { wardrobeFilter.page++; renderWardrobe(); });
-  }
-}
-
-function downloadBeanPng(){
-  const svgMarkup = buildBeanSvg(240);
-  const img = new Image();
-  const svgBlob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(svgBlob);
-  img.onload = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 240;
-    canvas.height = 240;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#1a1917";
-    ctx.fillRect(0, 0, 240, 240);
-    ctx.drawImage(img, 0, 0);
-    URL.revokeObjectURL(url);
-    canvas.toBlob((pngBlob) => {
-      if(!pngBlob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(pngBlob);
-      a.download = "bean-avatar.png";
-      a.click();
-      notify("Đã tải ảnh PNG nhân vật Bean!");
-    }, "image/png");
-  };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-    notify("Không thể xuất PNG trên trình duyệt này.");
-  };
-  img.src = url;
-}
-
-/* ============================================================================
- * CỜ VUA 8x8 HOÀN CHỈNH (BOT, 2 NGƯỜI, CHẾ ĐỘ ĂN GIAN & BẮT QUẢ TANG)
- * ============================================================================ */
-const CHESS_GLYPHS = {
-  wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
-  bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
-};
-const PIECE_SCORE = { K: 20000, Q: 900, R: 500, B: 330, N: 320, P: 100 };
-
-function createChessBoard(){
-  const b = Array.from({ length: 8 }, () => Array(8).fill(null));
-  const row0 = ["R", "N", "B", "Q", "K", "B", "N", "R"];
-  for(let c = 0; c < 8; c++){
-    b[0][c] = "b" + row0[c];
-    b[1][c] = "bP";
-    b[6][c] = "wP";
-    b[7][c] = "w" + row0[c];
-  }
-  return b;
-}
-
-let chess = {
-  board: createChessBoard(),
-  turn: "w",
-  flipped: false,
-  selected: null,
-  lastMove: null,
-  history: [],
-  botCheated: false,
-  freeMoveUnlocked: false,
-  over: false
-};
-
-function beep(freq){
-  if(!state.settings.soundOn) return;
-  try{
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if(!AC) return;
-    const ctx = new AC();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = freq;
-    gain.gain.value = 0.04;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.08);
-    setTimeout(() => ctx.close().catch(() => {}), 140);
-  }catch(e){}
-}
-
-function rawMoves(board, r, c){
-  const p = board[r][c];
-  if(!p) return [];
-  const col = p[0];
-  const tp = p[1];
-  const res = [];
-  const inside = (x, y) => x >= 0 && x < 8 && y >= 0 && y < 8;
-  const slide = (dr, dc) => {
-    let nr = r + dr, nc = c + dc;
-    while(inside(nr, nc)){
-      if(!board[nr][nc]) res.push([nr, nc]);
-      else{
-        if(board[nr][nc][0] !== col) res.push([nr, nc]);
-        break;
-      }
-      nr += dr; nc += dc;
-    }
-  };
-
-  if(tp === "P"){
-    const dir = col === "w" ? -1 : 1;
-    const start = col === "w" ? 6 : 1;
-    if(inside(r + dir, c) && !board[r + dir][c]){
-      res.push([r + dir, c]);
-      if(r === start && !board[r + 2 * dir][c]) res.push([r + 2 * dir, c]);
-    }
-    for(const dc of [-1, 1]){
-      const nr = r + dir, nc = c + dc;
-      if(inside(nr, nc) && board[nr][nc] && board[nr][nc][0] !== col) res.push([nr, nc]);
-    }
-  }else if(tp === "N"){
-    for(const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){
-      const nr = r + dr, nc = c + dc;
-      if(inside(nr, nc) && (!board[nr][nc] || board[nr][nc][0] !== col)) res.push([nr, nc]);
-    }
-  }else if(tp === "B"){
-    for(const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) slide(dr, dc);
-  }else if(tp === "R"){
-    for(const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) slide(dr, dc);
-  }else if(tp === "Q"){
-    for(const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]) slide(dr, dc);
-  }else if(tp === "K"){
-    for(const [dr, dc] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]){
-      const nr = r + dr, nc = c + dc;
-      if(inside(nr, nc) && (!board[nr][nc] || board[nr][nc][0] !== col)) res.push([nr, nc]);
-    }
-  }
-  return res;
-}
-
-function kingChecked(board, col){
-  let kr = -1, kc = -1;
-  for(let r = 0; r < 8; r++) for(let c = 0; c < 8; c++){
-    if(board[r][c] === col + "K"){ kr = r; kc = c; break; }
-  }
-  if(kr < 0) return false;
-  const opp = col === "w" ? "b" : "w";
-  for(let r = 0; r < 8; r++) for(let c = 0; c < 8; c++){
-    if(board[r][c] && board[r][c][0] === opp){
-      if(rawMoves(board, r, c).some(([mr, mc]) => mr === kr && mc === kc)) return true;
-    }
-  }
-  return false;
-}
-
-function legalMovesForPiece(board, r, c){
-  const p = board[r][c];
-  if(!p) return [];
-  const col = p[0];
-  return rawMoves(board, r, c).filter(([nr, nc]) => {
-    const copy = board.map((row) => row.slice());
-    copy[nr][nc] = copy[r][c];
-    copy[r][c] = null;
-    return !kingChecked(copy, col);
-  });
-}
-
-function allColorMoves(board, col){
-  const list = [];
-  for(let r = 0; r < 8; r++) for(let c = 0; c < 8; c++){
-    if(board[r][c] && board[r][c][0] === col){
-      for(const [tr, tc] of legalMovesForPiece(board, r, c)){
-        list.push({ fr: r, fc: c, tr, tc });
+/* ===== Cờ vua ===== */
+const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],RK=[[1,0],[-1,0],[0,1],[0,-1]],BS=[[1,1],[1,-1],[-1,1],[-1,-1]],KG=RK.concat(BS),VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
+const own=(p,w)=>p!=='.'&&(p===p.toUpperCase())===w;
+const mk=(b,m)=>{const n=b.slice(),p=n[m[0]];n[m[1]]=p;n[m[0]]='.';if(p=='P'&&m[1]<8)n[m[1]]='Q';if(p=='p'&&m[1]>55)n[m[1]]='q';return n};
+function gen(b,w){
+  const o=[];
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!own(p,w))continue;
+    const r=i>>3,c=i&7,t=p.toLowerCase();
+    if(t=='p'){
+      const d=w?-1:1,r1=r+d;
+      if(r1<0||r1>7)continue;
+      if(b[r1*8+c]=='.'){o.push([i,r1*8+c]);if(r==(w?6:1)&&b[(r+2*d)*8+c]=='.')o.push([i,(r+2*d)*8+c])}
+      for(const dc of [-1,1]){const cc=c+dc,q=b[r1*8+cc];if(cc>=0&&cc<8&&q!='.'&&!own(q,w))o.push([i,r1*8+cc])}
+    }else{
+      const dr=t=='n'?KN:t=='b'?BS:t=='r'?RK:KG,sl=t=='n'||t=='k';
+      for(const [a,e] of dr){
+        let rr=r+a,cc=c+e;
+        while(rr>=0&&rr<8&&cc>=0&&cc<8){
+          const q=b[rr*8+cc];
+          if(q=='.'||!own(q,w))o.push([i,rr*8+cc]);
+          if(q!='.'||sl)break;
+          rr+=a;cc+=e;
+        }
       }
     }
   }
-  return list;
+  return o;
 }
-
-function evalChess(board){
-  let total = 0;
-  for(let r = 0; r < 8; r++) for(let c = 0; c < 8; c++){
-    const p = board[r][c];
-    if(!p) continue;
-    const val = PIECE_SCORE[p[1]] || 0;
-    total += p[0] === "b" ? val : -val;
-  }
-  return total;
+const chk=(b,w)=>{const k=b.indexOf(w?'K':'k');return k<0||gen(b,!w).some(m=>m[1]==k)};
+const leg=(b,w)=>gen(b,w).filter(m=>!chk(mk(b,m),w));
+function ev(b,w){
+  let s=0;
+  for(let i=0;i<64;i++){const p=b[i];if(p=='.')continue;const t=p.toLowerCase(),v=VAL[t]+(t=='k'?0:(4-Math.abs(3.5-(i&7))-Math.abs(3.5-(i>>3)))*4);s+=own(p,w)?v:-v}
+  return s;
 }
-
-function searchChess(board, depth, maxing, alpha, beta){
-  if(depth <= 0) return evalChess(board);
-  const col = maxing ? "b" : "w";
-  const moves = allColorMoves(board, col);
-  if(!moves.length) return kingChecked(board, col) ? (maxing ? -99999 : 99999) : 0;
-  if(maxing){
-    let best = -Infinity;
-    for(const m of moves){
-      const next = board.map((row) => row.slice());
-      next[m.tr][m.tc] = next[m.fr][m.fc];
-      if(next[m.tr][m.tc] === "bP" && m.tr === 7) next[m.tr][m.tc] = "bQ";
-      next[m.fr][m.fc] = null;
-      const sc = searchChess(next, depth - 1, false, alpha, beta);
-      if(sc > best) best = sc;
-      if(sc > alpha) alpha = sc;
-      if(beta <= alpha) break;
-    }
-    return best;
-  }else{
-    let best = Infinity;
-    for(const m of moves){
-      const next = board.map((row) => row.slice());
-      next[m.tr][m.tc] = next[m.fr][m.fc];
-      if(next[m.tr][m.tc] === "wP" && m.tr === 0) next[m.tr][m.tc] = "wQ";
-      next[m.fr][m.fc] = null;
-      const sc = searchChess(next, depth - 1, true, alpha, beta);
-      if(sc < best) best = sc;
-      if(sc < beta) beta = sc;
-      if(beta <= alpha) break;
-    }
-    return best;
-  }
-}
-
-function chooseBotMove(board, depth){
-  const moves = allColorMoves(board, "b");
-  if(!moves.length) return null;
-  let best = moves[0];
-  let bestScore = -Infinity;
-  for(const m of moves){
-    const next = board.map((row) => row.slice());
-    next[m.tr][m.tc] = next[m.fr][m.fc];
-    if(next[m.tr][m.tc] === "bP" && m.tr === 7) next[m.tr][m.tc] = "bQ";
-    next[m.fr][m.fc] = null;
-    const sc = searchChess(next, Math.max(0, depth - 1), false, -Infinity, Infinity);
-    if(sc > bestScore || (sc === bestScore && Math.random() < 0.25)){
-      bestScore = sc;
-      best = m;
-    }
+function neg(b,w,d,a,be){
+  if(!d)return ev(b,w);
+  const ms=gen(b,w);if(!ms.length)return 0;
+  ms.sort((x,y)=>(b[y[1]]!='.')-(b[x[1]]!='.'));
+  let best=-1e9;
+  for(const m of ms){
+    const sc=b[m[1]].toLowerCase()=='k'?20000+d:-neg(mk(b,m),!w,d-1,-be,-a);
+    if(sc>best)best=sc;if(best>a)a=best;if(a>=be)break;
   }
   return best;
 }
-
-function renderChessBoard(){
-  const bd = byId("bd");
-  if(!bd) return;
-  bd.innerHTML = "";
-  const mode = byId("mode")?.value || "bot";
-  if(byId("lvl")) byId("lvl").style.display = (mode === "bot" || mode === "cheat") ? "" : "none";
-  if(byId("afw")) byId("afw").style.display = mode === "two" ? "" : "none";
-  if(byId("catch")) byId("catch").style.display = mode === "cheat" ? "" : "none";
-
-  let targets = [];
-  if(chess.selected){
-    if(chess.freeMoveUnlocked && chess.turn === "w"){
-      for(let r = 0; r < 8; r++) for(let c = 0; c < 8; c++){
-        if((r !== chess.selected.r || c !== chess.selected.c) && (!chess.board[r][c] || chess.board[r][c][0] !== "w")){
-          targets.push([r, c]);
-        }
-      }
-    }else{
-      targets = legalMovesForPiece(chess.board, chess.selected.r, chess.selected.c);
-    }
+function pick(b,w){let best=null,bs=-1e9;for(const m of leg(b,w)){const sc=-neg(mk(b,m),!w,2,-1e9,1e9)+Math.random()*3;if(sc>bs){bs=sc;best=m}}return best}
+function chess(s){
+  s.innerHTML='<div class="card"><b>Cờ vua</b><div class="row md" style="margin:8px 0"></div><div class="bar"><span class="st"></span><span class="row"><button class="ud">Đi lại</button><button class="cx">Xoá quân (30)</button><button class="go nw">Ván mới</button></span></div><div class="board"></div></div>';
+  const q=x=>s.querySelector(x),bd=q('.board'),st=q('.st'),cx=q('.cx');
+  let b,turn,mode='bot',sel,mvs,over,hist,del;
+  const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟\uFE0E'};
+  const md=[['bot','Đấu máy'],['two','2 người'],['cheat','Ăn gian']].map(([k,n])=>{const x=el('button','',n);x.onclick=()=>{mode=k;nw()};q('.md').append(x);return [k,x]});
+  function draw(){
+    bd.innerHTML='';
+    b.forEach((p,i)=>{
+      const e=el('div','sq '+((((i>>3)+(i&7))&1)?'d':'l')+(i==sel?' sl':'')+(mvs.some(m=>m[1]==i)?' mv':''));
+      if(p!='.'){e.textContent=G[p.toLowerCase()];e.classList.add(own(p,true)?'w':'k')}
+      e.onclick=()=>tap(i);bd.append(e);
+    });
+    const n=leg(b,turn).length,k=chk(b,turn);over=!n;
+    st.textContent=over?(k?'Chiếu hết! '+(turn?'Đen':'Trắng')+' thắng':'Hòa (hết nước đi)'):(turn?'Lượt Trắng':'Lượt Đen')+(k?' (đang bị chiếu)':'');
   }
-
-  for(let vr = 0; vr < 8; vr++){
-    for(let vc = 0; vc < 8; vc++){
-      const r = chess.flipped ? 7 - vr : vr;
-      const c = chess.flipped ? 7 - vc : vc;
-      const sq = document.createElement("div");
-      sq.className = "sq " + ((r + c) % 2 === 0 ? "l" : "d");
-      if(chess.lastMove && ((chess.lastMove.fr === r && chess.lastMove.fc === c) || (chess.lastMove.tr === r && chess.lastMove.tc === c))){
-        sq.classList.add("lst");
-      }
-      if(chess.selected && chess.selected.r === r && chess.selected.c === c){
-        sq.classList.add("sel");
-      }
-      if(targets.some(([tr, tc]) => tr === r && tc === c)){
-        sq.classList.add("tg");
-      }
-      const p = chess.board[r][c];
-      if(p){
-        const span = document.createElement("span");
-        span.className = p[0] === "w" ? "w" : "k";
-        span.textContent = CHESS_GLYPHS[p] || "";
-        sq.appendChild(span);
-      }
-      sq.addEventListener("click", () => onSquareTap(r, c));
-      bd.appendChild(sq);
-    }
-  }
-
-  const moves = allColorMoves(chess.board, chess.turn);
-  const inCheck = kingChecked(chess.board, chess.turn);
-  if(!chess.over && !moves.length){
-    chess.over = true;
-    byId("status").textContent = inCheck
-      ? (chess.turn === "w" ? "Chiếu hết! Bên Đen thắng." : "Chiếu hết! Bên Trắng thắng.")
-      : "Hòa cờ (Hết nước đi hợp lệ).";
-  }else if(!chess.over){
-    byId("status").textContent = (chess.turn === "w" ? "Lượt Trắng" : "Lượt Đen") + (inCheck ? " · ĐANG BỊ CHIẾU!" : "");
-  }
-}
-
-function executeChessMove(fr, fc, tr, tc, allowCheat){
-  const p = chess.board[fr][fc];
-  if(!p) return false;
-  const legal = legalMovesForPiece(chess.board, fr, fc).some(([r, c]) => r === tr && c === tc);
-  if(!legal && !allowCheat) return false;
-
-  chess.history.push({
-    board: chess.board.map((row) => row.slice()),
-    turn: chess.turn,
-    lastMove: chess.lastMove ? { ...chess.lastMove } : null,
-    botCheated: chess.botCheated
-  });
-
-  chess.board[tr][tc] = p;
-  if(p === "wP" && tr === 0) chess.board[tr][tc] = "wQ";
-  if(p === "bP" && tr === 7) chess.board[tr][tc] = "bQ";
-  chess.board[fr][fc] = null;
-  chess.lastMove = { fr, fc, tr, tc };
-  chess.selected = null;
-  chess.turn = chess.turn === "w" ? "b" : "w";
-  beep(legal ? 520 : 250);
-
-  if(byId("mode")?.value === "two" && byId("af")?.checked){
-    chess.flipped = chess.turn === "b";
-  }
-  renderChessBoard();
-  return true;
-}
-
-function onSquareTap(r, c){
-  if(chess.over) return;
-  const mode = byId("mode")?.value || "bot";
-  if((mode === "bot" || mode === "cheat") && chess.turn !== "w") return;
-
-  const p = chess.board[r][c];
-  if(chess.selected){
-    const moved = executeChessMove(chess.selected.r, chess.selected.c, r, c, chess.freeMoveUnlocked && chess.turn === "w");
-    if(moved){
-      chess.freeMoveUnlocked = false;
-      if((mode === "bot" || mode === "cheat") && !chess.over && chess.turn === "b"){
-        runBotTurn();
-      }
+  function tap(i){
+    if(over||(mode!='two'&&!turn))return;
+    const p=b[i];
+    if(del){
+      if(p!='.'&&!own(p,true)&&p.toLowerCase()!='k'){hist.push([b.slice(),turn]);b[i]='.';coin(-30);del=false;sel=null;mvs=[];draw()}
       return;
     }
+    if(sel!=null){const m=mvs.find(x=>x[1]==i);if(m)return play(m)}
+    if(own(p,turn)){sel=i;mvs=leg(b,turn).filter(x=>x[0]==i)}else{sel=null;mvs=[]}
+    draw();
   }
-  if(p && p[0] === chess.turn){
-    chess.selected = { r, c };
-    renderChessBoard();
-  }else{
-    chess.selected = null;
-    renderChessBoard();
+  function play(m){
+    hist.push([b,turn]);b=mk(b,m);turn=!turn;sel=null;mvs=[];draw();
+    if(over&&chk(b,turn)&&!turn&&mode!='two')coin(25);
+    if(!over&&mode!='two'&&!turn)setTimeout(()=>{if(turn||over)return;const m=pick(b,false);if(m)play(m)},80);
   }
+  function nw(){
+    b=[...('rnbqkbnrpppppppp'+'.'.repeat(32)+'PPPPPPPPRNBQKBNR')];turn=true;sel=null;mvs=[];hist=[];del=false;
+    md.forEach(([k,x])=>x.classList.toggle('on',k==mode));cx.hidden=mode!='cheat';draw();
+  }
+  q('.nw').onclick=nw;
+  q('.ud').onclick=()=>{let h=hist.pop();if(mode!='two'&&h&&!h[1])h=hist.pop()||h;if(h){b=h[0];turn=h[1];sel=null;mvs=[];draw()}};
+  cx.onclick=()=>{if(over||!turn)return;if(C<30)return toast('Chưa đủ L-Coins');del=true;toast('Chạm vào quân địch (trừ vua) để xoá')};
+  nw();
 }
 
-function runBotTurn(){
-  const mode = byId("mode")?.value || "bot";
-  const depth = Number(byId("lvl")?.value) || 2;
-  byId("think").textContent = "Bot đang suy nghĩ...";
-  setTimeout(() => {
-    byId("think").textContent = "";
-    if(chess.over || chess.turn !== "b") return;
-    if(mode === "cheat" && Math.random() < 0.35){
-      const blackSquares = [];
-      for(let r = 0; r < 8; r++) for(let c = 0; c < 8; c++){
-        if(chess.board[r][c] && chess.board[r][c][0] === "b") blackSquares.push([r, c]);
-      }
-      for(let i = 0; i < 25; i++){
-        const [fr, fc] = blackSquares[Math.floor(Math.random() * blackSquares.length)];
-        const tr = Math.floor(Math.random() * 8);
-        const tc = Math.floor(Math.random() * 8);
-        if(fr === tr && fc === tc) continue;
-        const isValid = legalMovesForPiece(chess.board, fr, fc).some(([a, b]) => a === tr && b === tc);
-        if(!isValid && (!chess.board[tr][tc] || chess.board[tr][tc][0] !== "b")){
-          executeChessMove(fr, fc, tr, tc, true);
-          chess.botCheated = true;
-          byId("status").textContent = "Lượt Trắng · Bot vừa đi nước đáng ngờ! Nhấn 'Bắt Quả Tang!' nếu thấy sai luật.";
-          return;
-        }
-      }
+/* ===== Game giải đố ===== */
+function g2048(s){
+  const [g,st,nb]=box(s,'2048','Phím mũi tên hoặc vuốt để ghép ô. Đạt 256 nhận 20 L-Coins.');
+  let b,sc,won,x,y;g.style.gridTemplateColumns='repeat(4,1fr)';
+  const put=()=>{const e=[];b.forEach((v,i)=>{if(!v)e.push(i)});if(e.length)b[e[Math.random()*e.length|0]]=Math.random()<.9?2:4};
+  const line=a=>{a=a.filter(Boolean);for(let i=0;i<a.length-1;i++)if(a[i]==a[i+1]){a[i]*=2;sc+=a[i];a.splice(i+1,1)}while(a.length<4)a.push(0);return a};
+  const draw=()=>{paint(g,b,(t,v)=>{t.textContent=v||'';if(v)t.style.background='hsl('+(110-Math.log2(v)*10)+' 40% '+Math.max(25,55-Math.log2(v)*2)+'%)'});st.textContent='Điểm: '+sc};
+  s.mv=d=>{
+    const o=b.join();
+    for(let k=0;k<4;k++){
+      const ix=[0,1,2,3].map(j=>d<2?k*4+j:j*4+k);if(d%2)ix.reverse();
+      const r=line(ix.map(i=>b[i]));ix.forEach((i,j)=>{b[i]=r[j]});
     }
-    const mv = chooseBotMove(chess.board, depth);
-    if(mv) executeChessMove(mv.fr, mv.fc, mv.tr, mv.tc, false);
-  }, 200);
+    if(b.join()==o)return;
+    put();draw();
+    if(!won&&Math.max(...b)>=256){won=1;coin(20)}
+    if(!b.includes(0)&&!b.some((v,i)=>(i%4<3&&v==b[i+1])||(i<12&&v==b[i+4])))st.textContent+=' (hết nước đi)';
+  };
+  const nw=()=>{b=Array(16).fill(0);sc=0;won=0;put();put();draw()};
+  nb.onclick=nw;nw();
+  g.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+  g.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))>25)s.mv(Math.abs(dx)>Math.abs(dy)?(dx>0?1:0):(dy>0?3:2))};
 }
-
-/* ============================================================================
- * PUZZLE FAIR PLAY (BIẾN THỂ PHIÊN, KHÔNG LỘ ĐÁP ÁN TRONG DOM/BIẾN TOÀN CỤC)
- * ============================================================================ */
-let activePuzzle = null;
-let puzzleTimerHandle = null;
-
-function startPuzzleSession(){
-  const diff = byId("pzlDiff")?.value || "medium";
-  const mode = byId("pzlMode")?.value || "practice";
-  const stepsNeeded = diff === "easy" ? 2 : (diff === "hard" ? 4 : 3);
-  const symbolSets = [
-    ["▲", "●", "■"],
-    ["◆", "★", "⬟"],
-    ["☀", "☾", "✦"]
-  ];
-  const sym = symbolSets[Math.floor(Math.random() * symbolSets.length)];
-  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-  for(let i = order.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-
-  // Đáp án bí mật nằm trong closure cục bộ của hàm verifyStep, không gắn ra DOM hay window
-  const secretSteps = order.slice(0, stepsNeeded);
-  const sessionStart = Date.now();
-  let lastActionTime = sessionStart;
-
-  activePuzzle = {
-    nonce: uid("PZL"),
-    stepsNeeded,
-    cells: order.map((v, idx) => ({
-      idx,
-      label: `${sym[idx % sym.length]} #${(v % 9) + 1}`
-    })),
-    picked: [],
-    progress: [],
-    finished: false,
-    verifyCurrentStep(selectedIndices){
-      const now = Date.now();
-      const dt = now - lastActionTime;
-      lastActionTime = now;
-      const stepIndex = this.progress.length;
-      const expectedCell = secretSteps[stepIndex];
-      const fastFlag = dt < 280;
-      const matched = selectedIndices.includes(expectedCell);
-      return { dt, fastFlag, matched, stepIndex: stepIndex + 1, totalMs: now - sessionStart };
+function g15(s){
+  const [g,st,nb]=box(s,'Xếp số','Xếp 1–15 theo thứ tự, ô trống nằm cuối. Hoàn thành nhận 30 L-Coins.');
+  let a,m,d;g.style.gridTemplateColumns='repeat(4,1fr)';
+  const nbr=i=>{const r=[];if(i%4)r.push(i-1);if(i%4<3)r.push(i+1);if(i>3)r.push(i-4);if(i<12)r.push(i+4);return r};
+  const draw=()=>{
+    paint(g,a,(t,v,i)=>{
+      t.textContent=v||'';if(!v)t.style.background='transparent';
+      t.onclick=()=>{
+        const z=a.indexOf(0);if(!nbr(i).includes(z))return;
+        [a[i],a[z]]=[a[z],a[i]];m++;draw();
+        if(!d&&a.every((x,k)=>x==(k<15?k+1:0))){d=1;coin(30);st.textContent+=' (hoàn thành!)'}
+      };
+    });
+    st.textContent='Bước: '+m;
+  };
+  const nw=()=>{
+    a=[...Array(15)].map((_,i)=>i+1).concat(0);let z=15;
+    for(let k=0;k<200;k++){const r=nbr(z),j=r[Math.random()*r.length|0];[a[z],a[j]]=[a[j],a[z]];z=j}
+    m=0;d=0;draw();
+  };
+  nb.onclick=nw;nw();
+}
+function gMem(s){
+  const [g,st,nb]=box(s,'Lật hình','Lật từng cặp thẻ giống nhau. Tìm đủ 8 cặp nhận 15 L-Coins.');
+  let c,op,fd,m,lock;g.style.gridTemplateColumns='repeat(4,1fr)';
+  const E=['⚡','🌙','🔥','🍀','💎','🎲','🚀','🐙'];
+  const draw=()=>{
+    paint(g,c,(t,v,i)=>{
+      const f=fd.includes(i),sh=f||op.includes(i);
+      t.textContent=sh?v:'?';t.style.background=f?'#3d5a27':sh?'#4a4640':'';t.onclick=()=>flip(i);
+    });
+    st.textContent='Lượt: '+m;
+  };
+  const flip=i=>{
+    if(lock||op.includes(i)||fd.includes(i))return;
+    op.push(i);draw();
+    if(op.length==2){
+      m++;lock=1;
+      setTimeout(()=>{
+        if(c[op[0]]==c[op[1]])fd.push(op[0],op[1]);
+        op=[];lock=0;draw();
+        if(fd.length==16){coin(15);st.textContent+=' (hoàn thành!)'}
+      },600);
     }
   };
-
-  state.metrics.checkedSessions += 1;
-  clearInterval(puzzleTimerHandle);
-  if(mode === "timed"){
-    let remain = 60;
-    byId("pzlTimer").textContent = `⏱ Thi đấu giới hạn thời gian: còn ${remain}s`;
-    puzzleTimerHandle = setInterval(() => {
-      remain -= 1;
-      if(remain <= 0){
-        clearInterval(puzzleTimerHandle);
-        if(activePuzzle) activePuzzle.finished = true;
-        byId("pzlTimer").textContent = "⏱ Hết thời gian 60s của phiên thi đấu.";
-      }else{
-        byId("pzlTimer").textContent = `⏱ Thi đấu giới hạn thời gian: còn ${remain}s`;
-      }
-    }, 1000);
-  }else{
-    byId("pzlTimer").textContent = "Chế độ luyện tập tự do: giải tuần tự từng bước suy luận.";
-  }
-
-  byId("pzlPrompt").textContent = `Phiên ${activePuzzle.nonce}: Chọn ô phù hợp cho từng bước (${stepsNeeded} bước) và nhấn "Xác nhận bước suy luận".`;
-  byId("pzlStatus").textContent = "Đã tạo câu đố biến thể mới cho phiên này.";
-  renderPuzzleUI();
+  const nw=()=>{c=[...E,...E].sort(()=>Math.random()-.5);op=[];fd=[];m=0;lock=0;draw()};
+  nb.onclick=nw;nw();
 }
-
-function renderPuzzleUI(){
-  const grid = byId("pzlBoard");
-  const trace = byId("pzlTrace");
-  if(!grid || !trace || !activePuzzle) return;
-
-  grid.innerHTML = "";
-  activePuzzle.cells.forEach((cell) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "pcell" + (activePuzzle.picked.includes(cell.idx) ? " picked" : "");
-    b.textContent = cell.label;
-    b.addEventListener("click", () => {
-      if(activePuzzle.finished) return;
-      const pos = activePuzzle.picked.indexOf(cell.idx);
-      if(pos >= 0) activePuzzle.picked.splice(pos, 1);
-      else activePuzzle.picked = [cell.idx];
-      renderPuzzleUI();
-    });
-    grid.appendChild(b);
-  });
-
-  trace.innerHTML = activePuzzle.progress.length
-    ? activePuzzle.progress.map((p) =>
-        `<div class="logitem"><b>Bước ${p.step}</b> · +${p.dt}ms · <span class="pill ${p.fastFlag ? "warn" : "ok"}">${p.note}</span></div>`
-      ).join("")
-    : `<div class="hint">Chưa có mốc tiến trình nào trong phiên này.</div>`;
-}
-
-/* ============================================================================
- * PHÒNG CHỐNG PHÁ GAME (HOST / BUILDER / EDITOR / PLAYER, UNDO, SNAPSHOT)
- * ============================================================================ */
-let roomData = {
-  tiles: Array(64).fill("·"),
-  undoStack: [],
-  autoBackup: Array(64).fill("·"),
-  tool: "🧱",
-  logs: [{ who: "Host", role: "Host", text: "Khởi tạo bản đồ phòng chơi an toàn", at: nowStr() }]
-};
-
-function renderRoom(){
-  const grid = byId("roomGrid");
-  const logEl = byId("roomLog");
-  if(!grid || !logEl) return;
-  const role = byId("roomRoleSel")?.value || "Host";
-  const access = byId("roomAccessSel")?.value || "public";
-  if(byId("roomRoleBadge")) byId("roomRoleBadge").textContent = "Quyền: " + role;
-  if(byId("roomMeta")) byId("roomMeta").textContent = `Chế độ vào phòng: ${access === "friends" ? "Chỉ bạn bè & người được mời" : "Công khai"}`;
-
-  grid.innerHTML = "";
-  roomData.tiles.forEach((val, idx) => {
-    const t = document.createElement("button");
-    t.type = "button";
-    t.className = "rtile";
-    t.textContent = val;
-    t.addEventListener("click", () => {
-      const curRole = byId("roomRoleSel")?.value || "Player";
-      const cap = Math.max(3, Math.min(40, Number(byId("roomRateInput")?.value) || 10));
-      if(curRole === "Player"){
-        notify("Vai trò Player chỉ được chơi, không được chỉnh sửa hoặc xóa công trình.");
-        return;
-      }
-      if(!allowRate("room_" + state.user.name, cap)){
-        notify(`Vượt giới hạn ${cap} hành động/5s. Vui lòng thao tác chậm lại.`);
-        return;
-      }
-      roomData.undoStack.push(roomData.tiles.slice());
-      if(roomData.undoStack.length > 25) roomData.undoStack.shift();
-      // Bản lưu tự động trước thao tác xóa có nguy cơ phá hỏng bản đồ
-      if(roomData.tool === "🧹"){
-        roomData.autoBackup = roomData.tiles.slice();
-      }
-      roomData.tiles[idx] = roomData.tool === "🧹" ? "·" : roomData.tool;
-      roomData.logs.unshift({
-        who: state.user.name,
-        role: curRole,
-        text: `${roomData.tool === "🧹" ? "Xóa ô" : "Đặt " + roomData.tool} tại ô #${idx + 1}`,
-        at: nowStr()
-      });
-      if(roomData.logs.length > 60) roomData.logs.length = 60;
-      renderRoom();
-    });
-    grid.appendChild(t);
-  });
-
-  logEl.innerHTML = roomData.logs.map((l) =>
-    `<div class="logitem"><b>${l.who}</b> <span class="pill">${l.role}</span> · ${l.text} <span class="hint">(${l.at})</span></div>`
-  ).join("");
-}
-
-/* ============================================================================
- * CỬA HÀNG GAMEPASS, NẠP XU & SỔ CÁI MINH BẠCH
- * ============================================================================ */
-const PASS_LIST = [
-  { id: "pass_royal", name: "Royal Board", price: 120, desc: "Mở khóa giao diện bàn cờ Hoàng gia tím vàng." },
-  { id: "pass_hint", name: "VIP Chess Hint", price: 150, desc: "Huy hiệu phân tích cờ vua nâng cao (không phá luật chơi)." },
-  { id: "pass_creator", name: "Creator Plus", price: 200, desc: "Công cụ quản trị phòng và kiểm tra giải đố mở rộng." }
-];
-
-const PACKAGES = [
-  { id: "pkg_100", coins: 100, vnd: "10.000đ", note: "LAL-NAP100" },
-  { id: "pkg_500", coins: 500, vnd: "45.000đ", note: "LAL-NAP500" },
-  { id: "pkg_1200", coins: 1200, vnd: "100.000đ", note: "LAL-NAP1200" }
-];
-
-const GIFT_CODES = {
-  "LL-WELCOME": 150,
-  "LL-FAIRPLAY": 200
-};
-
-let activePkgId = "";
-
-function renderShop(){
-  const sBox = byId("shop");
-  if(sBox){
-    sBox.innerHTML = PASS_LIST.map((gp) => {
-      const owned = state.ownedPasses.includes(gp.id);
-      return `<div class="gc">
-        <b>${gp.name}</b>
-        <div class="hint">${gp.desc}</div>
-        <div class="price" style="margin:6px 0">${gp.price} L-Coins</div>
-        <button type="button" class="b ${owned ? "s" : ""}" data-buypass="${gp.id}" ${owned ? "disabled" : ""}>${owned ? "Đã sở hữu" : "Mua Gamepass"}</button>
-      </div>`;
-    }).join("");
-
-    sBox.querySelectorAll("[data-buypass]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const gp = PASS_LIST.find((x) => x.id === btn.dataset.buypass);
-        if(!gp || state.ownedPasses.includes(gp.id)) return;
-        if(state.coins < gp.price){ notify("Không đủ L-Coins."); return; }
-        state.coins -= gp.price;
-        state.ownedPasses.push(gp.id);
-        addLedger(state.user.name, "GamePassShop", gp.price, "Mua " + gp.name, "Đã xác nhận");
-        renderHeader();
-        renderShop();
-        notify("Đã mua thành công " + gp.name);
-      });
-    });
-  }
-
-  // 100 vật phẩm cao cấp
-  const prems = BEAN_CATALOG.filter((x) => !x.free);
-  const fBar = byId("spF");
-  if(fBar){
-    const tiers = [
-      { id: "all", t: "Tất cả (100)" },
-      { id: "low", t: "Dưới 150 Xu" },
-      { id: "mid", t: "150–300 Xu" },
-      { id: "high", t: "Trên 300 Xu" }
-    ];
-    fBar.innerHTML = tiers.map((x) =>
-      `<button type="button" class="b s ${shopPremFilter.tier === x.id ? "on" : ""}" data-sptier="${x.id}">${x.t}</button>`
-    ).join("");
-    fBar.querySelectorAll("[data-sptier]").forEach((b) => {
-      b.addEventListener("click", () => {
-        shopPremFilter.tier = b.dataset.sptier;
-        shopPremFilter.page = 1;
-        renderShop();
-      });
-    });
-  }
-
-  const filtered = prems.filter((x) => {
-    if(shopPremFilter.tier === "low") return x.price < 150;
-    if(shopPremFilter.tier === "mid") return x.price >= 150 && x.price <= 300;
-    if(shopPremFilter.tier === "high") return x.price > 300;
-    return true;
-  });
-  const totalP = Math.max(1, Math.ceil(filtered.length / shopPremFilter.perPage));
-  if(shopPremFilter.page > totalP) shopPremFilter.page = totalP;
-  const slice = filtered.slice((shopPremFilter.page - 1) * shopPremFilter.perPage, shopPremFilter.page * shopPremFilter.perPage);
-
-  const spG = byId("spG");
-  if(spG){
-    spG.innerHTML = slice.map((it) => {
-      const owned = state.ownedItems.includes(it.id);
-      return `<div class="gc">
-        <div class="th">💎</div>
-        <b>${it.name}</b>
-        <div class="price">${it.price} L-Coins</div>
-        <button type="button" class="b ${owned ? "s" : ""}" style="margin-top:8px" data-spitem="${it.id}" ${owned ? "disabled" : ""}>${owned ? "Đã sở hữu" : "Mua & Mặc"}</button>
-      </div>`;
-    }).join("");
-    spG.querySelectorAll("[data-spitem]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const it = BEAN_CATALOG.find((x) => x.id === b.dataset.spitem);
-        if(!it || state.ownedItems.includes(it.id)) return;
-        if(state.coins < it.price){ notify("Không đủ L-Coins."); return; }
-        state.coins -= it.price;
-        state.ownedItems.push(it.id);
-        state.equipped[it.cat] = it.id;
-        addLedger(state.user.name, "PremiumCatalog", it.price, "Mua " + it.name, "Đã xác nhận");
-        renderHeader();
-        renderAvatars();
-        renderWardrobe();
-        renderShop();
-        notify("Đã mua và mặc " + it.name);
-      });
-    });
-  }
-
-  const spP = byId("spP");
-  if(spP){
-    spP.innerHTML = `
-      <button type="button" class="b s" id="spPrevBtn" ${shopPremFilter.page <= 1 ? "disabled" : ""}>◀</button>
-      <span class="hint">Trang ${shopPremFilter.page}/${totalP}</span>
-      <button type="button" class="b s" id="spNextBtn" ${shopPremFilter.page >= totalP ? "disabled" : ""}>▶</button>
-    `;
-    byId("spPrevBtn")?.addEventListener("click", () => { shopPremFilter.page--; renderShop(); });
-    byId("spNextBtn")?.addEventListener("click", () => { shopPremFilter.page++; renderShop(); });
-  }
-
-  const pks = byId("pks");
-  if(pks){
-    pks.innerHTML = PACKAGES.map((pk) =>
-      `<div class="pk ${activePkgId === pk.id ? "on" : ""}" data-pkg="${pk.id}">
-        <b>+${pk.coins} L-Coins</b>
-        <span class="price">${pk.vnd}</span>
-        <div class="hint">Chờ xác nhận máy chủ</div>
-      </div>`
-    ).join("");
-    pks.querySelectorAll("[data-pkg]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const pk = PACKAGES.find((x) => x.id === el.dataset.pkg);
-        if(!pk) return;
-        activePkgId = pk.id;
-        byId("payBox").style.display = "block";
-        byId("payT").textContent = `Gói +${pk.coins} L-Coins (${pk.vnd})`;
-        byId("payI").textContent = `Nội dung chuyển khoản: ${pk.note} ${state.user.name}`;
-        byId("payC").value = `${pk.note} ${state.user.name}`;
-        renderShop();
-      });
-    });
-  }
-}
-
-function renderLedger(){
-  const box = byId("txLedger");
-  if(!box) return;
-  box.innerHTML = state.ledger.map((tx) => {
-    const cls = tx.status.includes("Hoàn trả") ? "warn" : (tx.status.includes("Tranh chấp") ? "bad" : "ok");
-    return `<div class="logitem">
-      <b>${tx.txId}</b> · <span class="price">${tx.amount} L-Coins</span> · ${tx.type}
-      <span class="pill ${cls}">${tx.status}</span>
-      <div class="hint">Người gửi: ${tx.sender} → Người nhận: ${tx.receiver} · ${tx.at}</div>
-      <button type="button" class="b s" style="padding:3px 9px;min-height:28px;font-size:12px;margin-top:4px" data-txdisp="${tx.txId}">Khiếu nại giao dịch</button>
-    </div>`;
-  }).join("");
-
-  box.querySelectorAll("[data-txdisp]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tx = state.ledger.find((x) => x.txId === btn.dataset.txdisp);
-      if(!tx) return;
-      tx.status = "Đang giải quyết tranh chấp";
-      logAudit("info", state.user.name, tx.txId, "Economy", "Mở khiếu nại giao dịch " + tx.txId, "Amount=" + tx.amount);
-      saveState();
-      renderLedger();
-      notify("Đã ghi nhận tranh chấp cho mã " + tx.txId);
-    });
-  });
-}
-
-/* ============================================================================
- * KHO GAME, TRANG CHỦ, BẠN BÈ, HỒ SƠ, TƯƠNG THÍCH & QUẢN TRỊ ANTI-CHEAT
- * ============================================================================ */
-function isBannedInGame(userName, gameId){
-  return state.sanctions.some((s) =>
-    s.active && s.target === userName && s.level >= 5 && (s.scope === "platform_all" || s.scope === gameId)
-  );
-}
-
-function renderGames(){
-  const q = (byId("gq")?.value || byId("hs")?.value || "").trim().toLowerCase();
-  const sort = byId("gs")?.value || "ft";
-  const cat = byId("gc")?.value || "";
-
-  let list = state.games.filter((g) => {
-    if(cat && g.cat !== cat) return false;
-    if(q && !g.title.toLowerCase().includes(q) && !g.author.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  if(sort === "pl") list.sort((a, b) => b.plays - a.plays);
-  else if(sort === "lk") list.sort((a, b) => b.likes - a.likes);
-  else if(sort === "nw") list = list.slice().reverse();
-
-  const box = byId("glist");
-  if(!box) return;
-  box.innerHTML = list.map((g) => `
-    <div class="gc">
-      <b>${g.title}</b>
-      <div class="hint">Tác giả: ${g.author} · ${g.cat}</div>
-      <div class="hint">▶ ${g.plays} lượt chơi · ❤ ${g.likes} thích ${g.fairPlay ? '· <span class="pill ok">Puzzle Fair Play</span>' : ""}</div>
-      <div class="row" style="margin-top:8px">
-        <button type="button" class="b" data-gplay="${g.id}">Chơi</button>
-        <button type="button" class="b s" data-glike="${g.id}">❤ Thích</button>
-      </div>
-    </div>
-  `).join("");
-
-  box.querySelectorAll("[data-gplay]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const g = state.games.find((x) => x.id === btn.dataset.gplay);
-      if(!g) return;
-      if(isBannedInGame(state.user.name, g.id)){
-        notify("Tài khoản của bạn hiện đang bị cấm tham gia trò chơi này.");
-        return;
-      }
-      g.plays += 1;
-      state.metrics.checkedSessions += 1;
-      byId("playCard").style.display = "block";
-      byId("playTitle").textContent = g.title;
-      byId("playMeta").textContent = g.fairPlay
-        ? "Trò chơi này đang bật chế độ Puzzle Fair Play. Hãy tự giải câu đố và hoàn thành các bước theo quy định. Một số hành vi bất thường có thể khiến lượt chơi được kiểm tra lại."
-        : `Tác giả: ${g.author} · Thể loại: ${g.cat}`;
-      byId("playFrame").srcdoc = g.code;
-      saveState();
-      renderGames();
-      renderHome();
-      renderAdminPanel();
-    });
-  });
-
-  box.querySelectorAll("[data-glike]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const g = state.games.find((x) => x.id === btn.dataset.glike);
-      if(!g || !allowRate("like_" + state.user.name, 12)) return;
-      g.likes += 1;
-      saveState();
-      renderGames();
-    });
-  });
-}
-
-function renderHeader(){
-  if(byId("wallet")) byId("wallet").textContent = `${state.coins} L-Coins`;
-  if(byId("pchip")) byId("pchip").textContent = state.user.loggedIn ? `⚡ ${state.user.name} (${state.user.role})` : "🙂 Khách";
-  if(byId("lg")) byId("lg").textContent = state.user.loggedIn ? "Tài khoản" : "Đăng nhập";
-  const showAdminTab = state.user.role === "admin" || state.user.role === "creator" || state.user.role === "moderator";
-  if(byId("n5")) byId("n5").style.display = showAdminTab ? "" : "none";
-}
-
-function renderHome(){
-  renderAvatars();
-  const touch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
-  const orient = window.innerWidth >= window.innerHeight ? "Ngang" : "Dọc";
-  if(byId("hDeviceBar")){
-    byId("hDeviceBar").innerHTML = `
-      <span class="pill ok">Màn hình: ${window.innerWidth}×${window.innerHeight} (${orient})</span>
-      <span class="pill">${touch ? "Hỗ trợ cảm ứng + Chuột/Phím" : "Chuột/Bàn phím"}</span>
-      <span class="pill ${state.settings.lowSpec ? "warn" : ""}">${state.settings.lowSpec ? "Tiết kiệm dữ liệu/yếu: BẬT" : "Hiệu năng chuẩn"}</span>
-    `;
-  }
-
-  const today = new Date().toISOString().slice(0, 10);
-  const done = state.dailyDate === today;
-  if(byId("dlyT")) byId("dlyT").textContent = done ? "Bạn đã nhận +100 L-Coins hôm nay." : "Nhận miễn phí +100 L-Coins mỗi ngày.";
-  if(byId("dlyB")){
-    byId("dlyB").disabled = done;
-    byId("dlyB").textContent = done ? "Đã nhận hôm nay" : "Nhận quà hôm nay (+100 Xu)";
-  }
-
-  if(byId("news")){
-    byId("news").innerHTML = "• Hỗ trợ đa thiết bị &amp; kiểm tra tương thích thật trong Hồ sơ.<br>• Chế độ Puzzle Fair Play &amp; Phòng chống phá game bảo vệ trải nghiệm công bằng.<br>• Không thu thập dấu vân tay phần cứng xâm phạm quyền riêng tư.";
-  }
-
-  if(byId("hFeat")){
-    byId("hFeat").innerHTML = state.games.map((g) =>
-      `<div class="gc"><b>${g.title}</b><div class="hint">${g.cat} · ▶ ${g.plays} lượt chơi</div></div>`
-    ).join("");
-  }
-
-  if(byId("lbC")) byId("lbC").textContent = `${state.user.name}: ${state.coins} L-Coins`;
-  if(byId("lbG")) byId("lbG").textContent = state.games.slice().sort((a, b) => b.plays - a.plays).map((g) => `${g.title}: ${g.plays} lượt`).join("\n");
-}
-
-function renderFriends(){
-  const pBox = byId("frPending");
-  const lBox = byId("frList");
-  if(pBox){
-    pBox.innerHTML = state.pendingInvites.length
-      ? state.pendingInvites.map((nm) => `<div class="si"><span><b>${nm}</b> (Đã gửi lời mời)</span><button type="button" class="b s" data-facc="${nm}">Chấp nhận</button></div>`).join("")
-      : `<div class="hint">Không có lời mời nào đang chờ.</div>`;
-    pBox.querySelectorAll("[data-facc]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const nm = b.dataset.facc;
-        state.pendingInvites = state.pendingInvites.filter((x) => x !== nm);
-        if(!state.friends.includes(nm)) state.friends.push(nm);
-        saveState();
-        renderFriends();
-        notify("Đã kết bạn với " + nm);
-      });
-    });
-  }
-  if(lBox){
-    lBox.innerHTML = state.friends.length
-      ? state.friends.map((nm) => `<div class="si"><span><b>${nm}</b> <span class="pill ok">Bạn bè</span></span><button type="button" class="b s" data-fdel="${nm}">Hủy kết bạn</button></div>`).join("")
-      : `<div class="hint">Danh sách bạn bè trống.</div>`;
-    lBox.querySelectorAll("[data-fdel]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const nm = b.dataset.fdel;
-        state.friends = state.friends.filter((x) => x !== nm);
-        saveState();
-        renderFriends();
-      });
-    });
-  }
-}
-
-function runCompatibilitySuite(){
-  const touch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
-  const hasPadApi = typeof navigator.getGamepads === "function";
-  const hasAudio = Boolean(window.AudioContext || window.webkitAudioContext);
-  const hasSw = "serviceWorker" in navigator;
-  let hasStorage = false;
-  try{ localStorage.setItem("__lal_probe", "1"); localStorage.removeItem("__lal_probe"); hasStorage = true; }catch(e){}
-
-  const rows = [
-    { name: "Kích thước khung nhìn & Hướng màn hình", ok: true, detail: `${window.innerWidth}×${window.innerHeight}px · ${window.innerWidth >= window.innerHeight ? "Ngang (Landscape)" : "Dọc (Portrait)"}` },
-    { name: "Màn hình cảm ứng (Touch Events)", ok: touch, detail: touch ? "Đã phát hiện hỗ trợ cảm ứng trên trình duyệt này." : "Không phát hiện cảm ứng trực tiếp (đang dùng chuột/bàn phím)." },
-    { name: "Bàn phím & Chuột / Con trỏ", ok: true, detail: "Hỗ trợ sự kiện click, con trỏ và bàn phím chuẩn." },
-    { name: "Tay cầm chơi game (Gamepad API)", ok: hasPadApi, detail: hasPadApi ? "API khả dụng — nhấn nút 'Đọc trạng thái tay cầm' sau khi bấm nút trên tay cầm." : "Trình duyệt không hỗ trợ Gamepad API." },
-    { name: "Âm thanh WebAudio", ok: hasAudio, detail: hasAudio ? "WebAudio khả dụng (âm thanh nội bộ không cần tệp ngoài)." : "Không hỗ trợ WebAudio." },
-    { name: "Lưu trữ cục bộ (localStorage)", ok: hasStorage, detail: hasStorage ? "Hoạt động bình thường." : "Bị chặn hoặc không khả dụng." },
-    { name: "Service Worker / PWA", ok: hasSw && window.isSecureContext, detail: hasSw ? (window.isSecureContext ? "Hỗ trợ PWA trong ngữ cảnh bảo mật." : "Có API nhưng cần HTTPS để cài đặt PWA.") : "Trình duyệt chưa hỗ trợ Service Worker." },
-    { name: "Thiết bị & Trình duyệt vật lý khác", ok: null, detail: "Chưa kiểm tra trực tiếp trên các thiết bị bên ngoài phiên trình duyệt này — không tự khẳng định tương thích khi chưa đo kiểm." }
-  ];
-
-  const box = byId("compatList");
-  if(box){
-    box.innerHTML = rows.map((r) => {
-      const cls = r.ok === null ? "warn" : (r.ok ? "ok" : "");
-      const label = r.ok === null ? "Chưa kiểm tra" : (r.ok ? "Khả dụng" : "Không phát hiện");
-      return `<div class="logitem"><span class="pill ${cls}">${label}</span> <b>${r.name}</b><div class="hint">${r.detail}</div></div>`;
-    }).join("");
-  }
-}
-
-function renderProfileAndQa(){
-  if(byId("profNameInput")) byId("profNameInput").value = state.user.name;
-  if(byId("profRoleSelect")) byId("profRoleSelect").value = state.user.role;
-  if(byId("thSel")) byId("thSel").value = state.settings.theme;
-  if(byId("bdSel")) byId("bdSel").value = state.settings.board;
-  if(byId("rmChk")) byId("rmChk").checked = Boolean(state.settings.reducedMotion);
-  if(byId("lowChk")) byId("lowChk").checked = Boolean(state.settings.lowSpec);
-  if(byId("nohlChk")) byId("nohlChk").checked = Boolean(state.settings.noHighlight);
-
-  const sList = byId("mySanctionList");
-  if(sList){
-    const mine = state.sanctions.filter((s) => s.target === state.user.name || s.target === "Người chơi A");
-    sList.innerHTML = mine.length
-      ? mine.map((s) => `<div class="logitem"><b>Mức ${s.level}</b> · Phạm vi: ${s.scope} · <span class="pill ${s.active ? "bad" : "ok"}">${s.active ? "Đang hiệu lực" : "Đã gỡ"}</span><div class="hint">Lý do: ${s.reason} · Bằng chứng: ${s.evidence} · ${s.at}</div></div>`).join("")
-      : `<div class="hint">Không có lệnh xử phạt nào đang áp dụng.</div>`;
-  }
-
-  const qa = [
-    ["1. Giao diện đa kích thước & cảm ứng/chuột/phím", "Đã triển khai · Đã kiểm tra cú pháp"],
-    ["2. Kiểm tra tương thích & Gamepad API thật", "Đã triển khai · Đã kiểm tra cú pháp"],
-    ["3. Chặn tài khoản bị cấm tham gia game tương ứng", "Đã triển khai (đồng bộ liên máy chủ cần backend)"],
-    ["4. Luồng gửi kháng nghị & gỡ ban chống ban oan", "Đã triển khai"],
-    ["5. Giới hạn quyền Creator (không ban toàn nền tảng) & Moderator (không tự nâng Admin)", "Đã triển khai · Xác thực token thật cần backend"],
-    ["6. Cờ vua 8x8, Puzzle Fair Play (biến thể phiên, ẩn đáp án) & Phòng chống phá game", "Đã triển khai · Đã kiểm tra cú pháp"],
-    ["7. Sổ cái kinh tế, chống dùng trùng mã quà tặng & hoàn trả lỗi", "Đã triển khai · Thanh toán thật cần backend"],
-    ["8. Kiểm thử vật lý trên iPhone/Android/iPad/Chromebook/Linux thực tế", "Chưa thể xác minh trực tiếp ngoài trình duyệt này"]
-  ];
-  if(byId("qaReportBox")){
-    byId("qaReportBox").innerHTML = qa.map(([k, v]) => `<div class="logitem"><b>${k}</b><div class="hint">${v}</div></div>`).join("");
-  }
-}
-
-function renderAdminPanel(){
-  const activeBans = state.sanctions.filter((s) => s.active && s.level >= 5).length;
-  const stats = [
-    ["Lượt chơi đã kiểm tra", state.metrics.checkedSessions],
-    ["Cảnh báo hành vi", state.metrics.cheatAlerts],
-    ["Chờ xem xét", state.metrics.pendingReviews],
-    ["Số lượt Kick", state.metrics.kicks],
-    ["Lệnh cấm đang hiệu lực", activeBans],
-    ["Số kháng nghị", state.appeals.length],
-    ["Số lượt gỡ cấm", state.metrics.unbans],
-    ["Giao dịch đáng ngờ", state.metrics.suspiciousTx]
-  ];
-  if(byId("acStats")){
-    byId("acStats").innerHTML = stats.map(([k, v]) => `<div class="gc"><div class="hint">${k}</div><b style="font-size:18px;margin-top:4px">${v}</b></div>`).join("");
-  }
-
-  if(byId("auditLog")){
-    byId("auditLog").innerHTML = state.auditLogs.map((a) => {
-      const cls = a.severity === "critical" ? "bad" : (a.severity === "warning" ? "warn" : "ok");
-      return `<div class="logitem"><b>${a.eventId}</b> · <span class="pill ${cls}">${a.severity}</span> · <b>${a.action}</b><div class="hint">Người thực hiện: ${a.actor} → ${a.target} (${a.scope}) · ${a.at}</div><div class="hint">Bằng chứng: ${a.evidence}</div></div>`;
-    }).join("");
-  }
-
-  const appBox = byId("appealQueue");
-  if(appBox){
-    appBox.innerHTML = state.appeals.length
-      ? state.appeals.map((ap) => `
-          <div class="logitem">
-            <b>${ap.id}</b> · Từ: <b>${ap.user}</b> · <span class="pill ${ap.status === "Chờ xem xét" ? "warn" : "ok"}">${ap.status}</span>
-            <div>${ap.reason}</div>
-            <div class="hint">${ap.at}</div>
-            ${ap.status === "Chờ xem xét" ? `<div class="row" style="margin-top:4px"><button type="button" class="b" style="padding:3px 8px;min-height:28px;font-size:12px" data-apok="${ap.id}">Chấp thuận &amp; Gỡ phạt</button></div>` : ""}
-          </div>
-        `).join("")
-      : `<div class="hint">Chưa có kháng nghị nào.</div>`;
-
-    appBox.querySelectorAll("[data-apok]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const ap = state.appeals.find((x) => x.id === btn.dataset.apok);
-        if(!ap) return;
-        ap.status = "Đã chấp thuận";
-        state.sanctions.forEach((s) => {
-          if(s.target === ap.user && s.active){
-            s.active = false;
-            state.metrics.unbans += 1;
-          }
-        });
-        logAudit("info", state.user.name, ap.user, "Appeal", "Chấp thuận kháng nghị " + ap.id + " & gỡ phạt", ap.reason);
-        saveState();
-        renderAdminPanel();
-        renderProfileAndQa();
-      });
-    });
-  }
-}
-
-function applyThemeAndBoard(){
-  document.body.dataset.th = state.settings.theme || "dark";
-  document.body.dataset.bd = state.settings.board || "green";
-  document.body.classList.toggle("royal", state.settings.board === "royal");
-  document.body.classList.toggle("rm", Boolean(state.settings.reducedMotion || state.settings.lowSpec));
-  document.body.classList.toggle("nohl", Boolean(state.settings.noHighlight));
-}
-
-function openTab(tabId){
-  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === tabId));
-  document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === tabId));
-  if(tabId === "t8") renderWardrobe();
-  if(tabId === "t2"){ renderGames(); renderChessBoard(); renderRoom(); }
-  if(tabId === "t3"){ renderShop(); renderLedger(); }
-  if(tabId === "t7") renderFriends();
-  if(tabId === "t6"){ runCompatibilitySuite(); renderProfileAndQa(); }
-  if(tabId === "t5") renderAdminPanel();
-}
-
-/* ============================================================================
- * GẮN TOÀN BỘ SỰ KIỆN DOM AN TOÀN
- * ============================================================================ */
-function wireEvents(){
-  byId("nav")?.querySelectorAll("button").forEach((btn) => {
-    btn.addEventListener("click", () => openTab(btn.dataset.t));
-  });
-
-  byId("quickCompat")?.addEventListener("click", () => {
-    openTab("t6");
-    byId("sm")?.querySelector('[data-s="sp_dev"]')?.click();
-  });
-
-  byId("hs")?.addEventListener("input", () => {
-    if(byId("gq")) byId("gq").value = byId("hs").value;
-    renderGames();
-  });
-
-  // Đăng nhập / Đổi vai trò
-  byId("lg")?.addEventListener("click", () => {
-    if(byId("loginName")) byId("loginName").value = state.user.loggedIn ? state.user.name : "";
-    if(byId("loginRole")) byId("loginRole").value = state.user.role;
-    byId("mLogin")?.classList.add("on");
-  });
-  byId("loginClose")?.addEventListener("click", () => byId("mLogin")?.classList.remove("on"));
-  byId("loginConfirm")?.addEventListener("click", () => {
-    const nm = (byId("loginName")?.value || "").trim() || "NgườiChơi_" + Math.floor(100 + Math.random() * 900);
-    const rl = byId("loginRole")?.value || "player";
-    state.user = { name: nm, role: rl, loggedIn: true };
-    saveState();
-    renderHeader();
-    renderHome();
-    renderProfileAndQa();
-    byId("mLogin")?.classList.remove("on");
-    notify(`Đã đăng nhập: ${nm} (${rl})`);
-  });
-  byId("logoutConfirm")?.addEventListener("click", () => {
-    state.user = { name: "Khách", role: "player", loggedIn: false };
-    saveState();
-    renderHeader();
-    renderHome();
-    byId("mLogin")?.classList.remove("on");
-    notify("Đã chuyển về chế độ Khách.");
-  });
-
-  // Trang chủ
-  byId("hPlay")?.addEventListener("click", () => openTab("t2"));
-  byId("hAv")?.addEventListener("click", () => openTab("t8"));
-  byId("hAi")?.addEventListener("click", () => openTab("t1"));
-  byId("hPuzzle")?.addEventListener("click", () => {
-    openTab("t2");
-    byId("puzzleCard")?.scrollIntoView({ behavior: "smooth" });
-  });
-  byId("hShare")?.addEventListener("click", () => {
-    const ta = document.createElement("textarea");
-    ta.value = "LightningAndLight — Cờ vua, tạo game AI, nhân vật Bean & Puzzle Fair Play";
-    document.body.appendChild(ta);
-    ta.select();
-    try{ document.execCommand("copy"); notify("Đã sao chép nội dung chia sẻ!"); }catch(e){}
-    document.body.removeChild(ta);
-  });
-  byId("dlyB")?.addEventListener("click", () => {
-    const today = new Date().toISOString().slice(0, 10);
-    if(state.dailyDate === today){ notify("Hôm nay bạn đã nhận quà rồi."); return; }
-    state.dailyDate = today;
-    state.coins += 100;
-    addLedger("DailyReward", state.user.name, 100, "Quà mỗi ngày", "Đã xác nhận");
-    renderHeader();
-    renderHome();
-    notify("Đã nhận +100 L-Coins!");
-  });
-
-  // Tab 8: Nhân vật Bean
-  byId("avRnd")?.addEventListener("click", () => {
-    const freeItems = BEAN_CATALOG.filter((x) => x.free || state.ownedItems.includes(x.id));
-    for(const cat of ["hat", "eye", "mouth", "top", "acc"]){
-      const pool = freeItems.filter((x) => x.cat === cat);
-      if(pool.length) state.equipped[cat] = pool[Math.floor(Math.random() * pool.length)].id;
-    }
-    state.equipped.skin = BEAN_SKINS[Math.floor(Math.random() * BEAN_SKINS.length)].color;
-    saveState();
-    renderAvatars();
-    renderWardrobe();
-  });
-  byId("avRst")?.addEventListener("click", () => {
-    state.equipped = { skin: "#e8b878", hat: "", eye: "eye_classic", mouth: "mouth_smile", top: "", acc: "" };
-    saveState();
-    renderAvatars();
-    renderWardrobe();
-  });
-  byId("avSvPng")?.addEventListener("click", downloadBeanPng);
-  byId("avQ")?.addEventListener("input", () => { wardrobeFilter.page = 1; renderWardrobe(); });
-  byId("avF")?.addEventListener("change", () => { wardrobeFilter.page = 1; renderWardrobe(); });
-
-  // Tab 1: AI Chat & Tạo Game
-  const renderChatLog = () => {
-    const box = byId("log");
-    if(!box) return;
-    box.innerHTML = state.ai.messages.map((m) => `<div class="m ${m.role === "user" ? "u" : "a"}">${m.text}</div>`).join("");
-    box.scrollTop = box.scrollHeight;
+function gLights(s){
+  const [g,st,nb]=box(s,'Tắt đèn','Bấm một ô sẽ đổi cả các ô kề bên. Tắt hết đèn để nhận 15 L-Coins.');
+  let a,d;g.style.gridTemplateColumns='repeat(5,1fr)';
+  const press=i=>{
+    const x=i%5,y=i/5|0;
+    [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([p,q])=>{const X=x+p,Y=y+q;if(X>=0&&X<5&&Y>=0&&Y<5)a[Y*5+X]^=1});
   };
-  if(byId("key")) byId("key").value = state.ai.key || "";
-  if(byId("ep")) byId("ep").value = state.ai.endpoint || "https://api.megallm.io/v1/chat/completions";
-  if(byId("model")) byId("model").value = state.ai.model || "gpt-4o-mini";
-  if(byId("pv")) byId("pv").srcdoc = state.ai.draftCode;
-  renderChatLog();
+  const draw=()=>{
+    paint(g,a,(t,v,i)=>{
+      if(v)t.style.background='#81b64c';
+      t.onclick=()=>{press(i);draw();if(!d&&!a.includes(1)){d=1;coin(15)}};
+    });
+    st.textContent=a.includes(1)?'Đèn sáng: '+a.filter(Boolean).length:'Hoàn thành!';
+  };
+  const nw=()=>{a=Array(25).fill(0);d=0;for(let k=0;k<14;k++)press(Math.random()*25|0);if(!a.includes(1))press(12);draw()};
+  nb.onclick=nw;nw();
+}
+addEventListener('keydown',e=>{
+  const d=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key),s=$('main').children[cur];
+  if(d<0||!s||!s.mv||e.target.tagName==='INPUT')return;
+  e.preventDefault();s.mv(d);
+});
 
-  byId("run")?.addEventListener("click", () => {
-    byId("pv").srcdoc = state.ai.draftCode;
-    notify("Đã chạy thử mã game.");
-  });
-  byId("sfxAddBtn")?.addEventListener("click", () => {
-    const sfxCode = `<script>window.lalBeep=function(f){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),o=c.createOscillator();o.frequency.value=f||520;o.connect(c.destination);o.start();o.stop(c.currentTime+0.07)}catch(e){}};<\/script>`;
-    if(!state.ai.draftCode.includes("lalBeep")){
-      state.ai.draftCode = state.ai.draftCode.replace("</body>", sfxCode + "</body>");
-      byId("pv").srcdoc = state.ai.draftCode;
-      saveState();
-    }
-    notify("Đã tích hợp hàm âm thanh nội bộ lalBeep().");
-  });
-  byId("post")?.addEventListener("click", () => {
-    const title = (byId("gname")?.value || "").trim() || "Game Mới #" + (state.games.length + 1);
-    const cat = byId("gcat")?.value || "Khác";
-    const fairPlay = Boolean(byId("pubFairPlay")?.checked);
-    const sensitivity = byId("pubSensitivity")?.value || "medium";
-    const g = {
-      id: "g_" + Date.now().toString(36),
-      title,
-      author: state.user.name,
-      cat,
-      plays: 0,
-      likes: 0,
-      fairPlay,
-      sensitivity,
-      code: state.ai.draftCode
-    };
-    state.games.unshift(g);
-    logAudit("info", state.user.name, g.id, title, "Đăng game mới · PuzzleFairPlay=" + fairPlay, "Sensitivity=" + sensitivity);
-    saveState();
-    renderGames();
-    renderHome();
-    if(byId("gname")) byId("gname").value = "";
-    notify(`Đã đăng "${title}" lên Kho Game!`);
-  });
-  byId("send")?.addEventListener("click", async () => {
-    const text = (byId("msg")?.value || "").trim();
-    if(!text || !allowRate("ai_" + state.user.name, 10)) return;
-    state.ai.key = (byId("key")?.value || "").trim();
-    state.ai.endpoint = (byId("ep")?.value || "").trim();
-    state.ai.model = (byId("model")?.value || "").trim();
-    state.ai.messages.push({ role: "user", text });
-    byId("msg").value = "";
-    renderChatLog();
-
-    if(!state.ai.key){
-      const reply = `Trả lời cục bộ (chưa cấu hình API Key): Đã nhận yêu cầu "${text}". Nếu tạo game giải đố, bạn có thể bật Puzzle Fair Play để biến đổi câu đố theo từng phiên.`;
-      state.ai.messages.push({ role: "assistant", text: reply });
-      saveState();
-      renderChatLog();
-      return;
-    }
-
+/* ===== Trợ lý AI + tạo game ===== */
+function ai(s){
+  s.innerHTML='<div class="card"><b>Trợ lý AI</b><details><summary class="mu">Cài đặt API (MegaLLM)</summary><div class="col"><input class="ep" placeholder="Địa chỉ API"><input class="ak" type="password" placeholder="API key"><input class="mo" placeholder="Tên model"></div></details><div class="al"></div><div class="row"><input class="aq" style="flex:1" placeholder="Hỏi AI hoặc mô tả game cần tạo..."><button class="go as">Gửi</button></div><div class="bar"><button class="gm">Chế độ tạo game: Tắt</button></div><iframe class="gf" sandbox="allow-scripts" title="Game do AI tạo" hidden></iframe></div>';
+  const q=x=>s.querySelector(x),lg=q('.al'),his=[];let gm=false;
+  [['ep','lal_ep','https://ai.megallm.io/v1/chat/completions'],['ak','lal_ak',''],['mo','lal_md','']].forEach(([c,k,d])=>{const i=q('.'+c);i.value=L(k)||d;i.onchange=()=>S(k,i.value.trim())});
+  const add=(w,t)=>{lg.append(el('div','',w+': '+t));lg.scrollTop=lg.scrollHeight};
+  q('.gm').onclick=e=>{gm=!gm;e.target.textContent='Chế độ tạo game: '+(gm?'Bật':'Tắt')};
+  async function ask(){
+    const i=q('.aq'),t=i.value.trim();if(!t)return;
+    i.value='';add('Bạn',t);his.push({role:'user',content:t});
+    const sys=gm?'Bạn là chuyên gia làm game. Trả về MỘT file HTML hoàn chỉnh (HTML, CSS, JS thuần, không thư viện ngoài, không ảnh ngoài) trong một khối ```html.':'Bạn là trợ lý của nền tảng game lightningandlight. Trả lời ngắn gọn bằng tiếng Việt.';
     try{
-      const res = await fetch(state.ai.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.ai.key },
-        body: JSON.stringify({
-          model: state.ai.model,
-          messages: state.ai.messages.slice(-8).map((m) => ({ role: m.role, content: m.text }))
-        })
-      });
-      const json = await res.json();
-      const reply = json?.choices?.[0]?.message?.content || "Không có nội dung phản hồi.";
-      state.ai.messages.push({ role: "assistant", text: reply });
-      const htmlBlock = reply.match(/<!doctype html>[\s\S]*?<\/html>/i) || reply.match(/<html>[\s\S]*?<\/html>/i);
-      if(htmlBlock){
-        state.ai.draftCode = htmlBlock[0];
-        byId("pv").srcdoc = state.ai.draftCode;
-      }
-      saveState();
-      renderChatLog();
-    }catch(err){
-      state.ai.messages.push({ role: "assistant", text: "Lỗi kết nối API: " + (err.message || "không xác định") });
-      saveState();
-      renderChatLog();
-    }
-  });
-  byId("clr")?.addEventListener("click", () => {
-    state.ai.messages = [{ role: "assistant", text: "Đã xóa lịch sử trò chuyện." }];
-    saveState();
-    renderChatLog();
-  });
-  byId("ping")?.addEventListener("click", () => notify("Endpoint hiện tại: " + (byId("ep")?.value || "chưa đặt")));
-  byId("mic")?.addEventListener("click", () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(!SR){ notify("Trình duyệt không hỗ trợ nhận diện giọng nói."); return; }
-    try{
-      const r = new SR();
-      r.lang = "vi-VN";
-      r.onresult = (e) => { byId("msg").value = e.results[0][0].transcript; };
-      r.start();
-    }catch(e){ notify("Không thể bật micro."); }
-  });
+      const r=await fetch(q('.ep').value.trim(),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+q('.ak').value.trim()},body:JSON.stringify({model:q('.mo').value.trim(),messages:[{role:'system',content:sys}].concat(his.slice(-10))})});
+      const j=await r.json();
+      if(!r.ok)throw new Error(j.error&&j.error.message||('HTTP '+r.status));
+      const a=j.choices[0].message.content;his.push({role:'assistant',content:a});add('AI',a);
+      const m=gm&&a.match(/```html\n([\s\S]*?)```/);
+      if(m){const f=q('.gf');f.srcdoc=m[1];f.hidden=false}
+    }catch(e){add('Lỗi',e.message+' (kiểm tra địa chỉ API, key và tên model)')}
+  }
+  q('.as').onclick=ask;q('.aq').onkeydown=e=>{if(e.key==='Enter')ask()};
+}
 
-  // Tab 2: Kho game, Cờ vua, Puzzle Fair Play & Phòng chống phá game
-  byId("gq")?.addEventListener("input", renderGames);
-  byId("gs")?.addEventListener("change", renderGames);
-  byId("gc")?.addEventListener("change", renderGames);
-  byId("closePlay")?.addEventListener("click", () => {
-    byId("playCard").style.display = "none";
-    byId("playFrame").srcdoc = "";
-  });
-  byId("gup")?.addEventListener("click", () => byId("gf")?.click());
-  byId("gf")?.addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.ai.draftCode = String(reader.result || "");
-      if(byId("gname")) byId("gname").value = file.name.replace(/\.html?$/i, "");
-      openTab("t1");
-      byId("pv").srcdoc = state.ai.draftCode;
-      notify("Đã tải tệp " + file.name + " vào khung chạy thử.");
-    };
-    reader.readAsText(file);
-  });
-  byId("jumpPuzzle")?.addEventListener("click", () => byId("puzzleCard")?.scrollIntoView({ behavior: "smooth" }));
-  byId("jumpRoom")?.addEventListener("click", () => byId("roomCard")?.scrollIntoView({ behavior: "smooth" }));
-
-  // Cờ vua 8x8
-  const resetChessGame = () => {
-    chess = { board: createChessBoard(), turn: "w", flipped: false, selected: null, lastMove: null, history: [], botCheated: false, freeMoveUnlocked: false, over: false };
-    if(byId("think")) byId("think").textContent = "";
-    renderChessBoard();
+/* ===== Xem video nhận L-Coins ===== */
+function ads(s){
+  s.innerHTML='<div class="card"><b>Xem video nhận L-Coins</b><p class="mu">Dán link YouTube và xem đủ 30 giây để nhận 10 L-Coins.</p><div class="row"><input class="yt" style="flex:1" placeholder="Link YouTube"><button class="go">Xem</button></div><div class="vf"></div><p class="mu cd"></p></div>';
+  const q=x=>s.querySelector(x),yt=q('.yt'),cd=q('.cd');let tm;
+  yt.value=L('lal_yt')||'';
+  q('.go').onclick=()=>{
+    const m=yt.value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+    if(!m)return toast('Link YouTube không hợp lệ');
+    S('lal_yt',yt.value.trim());
+    const f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1';f.allow='autoplay; encrypted-media';f.allowFullscreen=true;f.title='Video';
+    f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:10px';
+    const v=q('.vf');v.innerHTML='';v.append(f);
+    clearInterval(tm);let n=30;cd.textContent='Còn 30 giây...';
+    tm=setInterval(()=>{
+      if(document.hidden||s.hidden)return;
+      n--;cd.textContent=n>0?'Còn '+n+' giây...':'';
+      if(n<=0){clearInterval(tm);coin(10)}
+    },1000);
   };
-  byId("newg")?.addEventListener("click", resetChessGame);
-  byId("mode")?.addEventListener("change", resetChessGame);
-  byId("flip")?.addEventListener("click", () => { chess.flipped = !chess.flipped; renderChessBoard(); });
-  byId("undo")?.addEventListener("click", () => {
-    const snap = chess.history.pop();
-    if(!snap){ notify("Không có nước đi trước để hoàn tác."); return; }
-    chess.board = snap.board;
-    chess.turn = snap.turn;
-    chess.lastMove = snap.lastMove;
-    chess.botCheated = snap.botCheated;
-    chess.selected = null;
-    chess.over = false;
-    renderChessBoard();
-  });
-  byId("catch")?.addEventListener("click", () => {
-    if(chess.botCheated){
-      chess.botCheated = false;
-      chess.freeMoveUnlocked = true;
-      byId("status").textContent = "Bắt quả tang chính xác! Bạn được đi tới ô bất kỳ (trừ ô có quân Trắng) trong lượt này.";
-      beep(780);
-    }else{
-      chess.turn = "b";
-      byId("status").textContent = "Buộc tội nhầm! Bạn mất lượt Trắng — tới lượt Đen.";
-      runBotTurn();
-    }
-    renderChessBoard();
-  });
-  byId("bh")?.addEventListener("click", () => {
-    if(state.coins < 10){ notify("Cần 10 L-Coins để gợi ý."); return; }
-    const mvs = allColorMoves(chess.board, chess.turn);
-    if(!mvs.length) return;
-    state.coins -= 10;
-    addLedger(state.user.name, "ChessHint", 10, "Gợi ý nước đi cờ vua", "Đã xác nhận");
-    const m = mvs[Math.floor(Math.random() * mvs.length)];
-    chess.selected = { r: m.fr, c: m.fc };
-    renderHeader();
-    renderChessBoard();
-    notify(`Gợi ý quân tại hàng ${m.fr + 1}, cột ${m.fc + 1} → hàng ${m.tr + 1}, cột ${m.tc + 1}`);
-  });
-  byId("sndt")?.addEventListener("click", () => {
-    state.settings.soundOn = !state.settings.soundOn;
-    byId("sndt").textContent = state.settings.soundOn ? "🔊 Âm thanh: bật" : "🔇 Âm thanh: tắt";
-    saveState();
-  });
-
-  // Puzzle Fair Play
-  byId("pzlNew")?.addEventListener("click", startPuzzleSession);
-  byId("pzlStepBtn")?.addEventListener("click", () => {
-    if(!activePuzzle || activePuzzle.finished) return;
-    if(!activePuzzle.picked.length){ notify("Hãy chọn một ô trên lưới câu đố trước."); return; }
-    const res = activePuzzle.verifyCurrentStep(activePuzzle.picked);
-    if(res.fastFlag){
-      state.metrics.cheatAlerts += 1;
-      state.metrics.pendingReviews += 1;
-      logAudit("warning", state.user.name, activePuzzle.nonce, "PuzzleFairPlay", "Thao tác bước giải nhanh bất thường — nhắc nhở/kiểm tra bổ sung", `Step=${res.stepIndex}, dt=${res.dt}ms`);
-    }
-    activePuzzle.progress.push({
-      step: res.stepIndex,
-      dt: res.dt,
-      fastFlag: res.fastFlag,
-      note: res.fastFlag ? "Nhịp nhanh bất thường (ghi nhận kiểm tra thêm)" : "Đã ghi nhận mốc suy luận"
-    });
-    activePuzzle.picked = [];
-    byId("pzlStatus").textContent = res.fastFlag
-      ? "Nhắc nhở: Lượt giải diễn ra rất nhanh. Hệ thống ghi nhận mốc kiểm tra bổ sung và không tự kết luận đơn lẻ."
-      : `Đã xác nhận mốc bước ${res.stepIndex}/${activePuzzle.stepsNeeded}.`;
-    renderPuzzleUI();
-  });
-  byId("pzlSubmitBtn")?.addEventListener("click", () => {
-    if(!activePuzzle || activePuzzle.finished) return;
-    if(activePuzzle.progress.length < activePuzzle.stepsNeeded){
-      notify(`Cần hoàn thành đủ ${activePuzzle.stepsNeeded} bước suy luận trước khi nộp bài.`);
-      return;
-    }
-    clearInterval(puzzleTimerHandle);
-    activePuzzle.finished = true;
-    state.coins += 25;
-    addLedger("PuzzleFairPlay", state.user.name, 25, "Hoàn thành câu đố hợp lệ (" + activePuzzle.nonce + ")", "Đã xác nhận");
-    logAudit("info", state.user.name, activePuzzle.nonce, "PuzzleFairPlay", "Hoàn tất quá trình giải đố", `Steps=${activePuzzle.progress.length}`);
-    renderHeader();
-    renderHome();
-    byId("pzlStatus").textContent = "Đã hoàn tất câu đố hợp lệ! Cộng +25 L-Coins.";
-    renderPuzzleUI();
-  });
-
-  // Phòng chống phá game
-  byId("roomRoleSel")?.addEventListener("change", renderRoom);
-  byId("roomAccessSel")?.addEventListener("change", renderRoom);
-  byId("rToolWall")?.addEventListener("click", () => { roomData.tool = "🧱"; notify("Công cụ: Đặt tường"); });
-  byId("rToolStar")?.addEventListener("click", () => { roomData.tool = "⭐"; notify("Công cụ: Đặt điểm sáng"); });
-  byId("rToolErase")?.addEventListener("click", () => { roomData.tool = "🧹"; notify("Công cụ: Xóa ô"); });
-  byId("rUndo")?.addEventListener("click", () => {
-    const prev = roomData.undoStack.pop();
-    if(!prev){ notify("Không còn bước nào để hoàn tác."); return; }
-    roomData.tiles = prev;
-    roomData.logs.unshift({ who: state.user.name, role: byId("roomRoleSel")?.value || "Host", text: "Hoàn tác thay đổi vừa thực hiện (Undo)", at: nowStr() });
-    logAudit("info", state.user.name, "RoomMap", "AntiGriefing", "Hoàn tác bản đồ phòng chơi (Undo)", "Undo stack restored");
-    renderRoom();
-  });
-  byId("rRestore")?.addEventListener("click", () => {
-    roomData.undoStack.push(roomData.tiles.slice());
-    roomData.tiles = roomData.autoBackup.slice();
-    roomData.logs.unshift({ who: state.user.name, role: byId("roomRoleSel")?.value || "Host", text: "Khôi phục bản lưu tự động trước đó", at: nowStr() });
-    logAudit("info", state.user.name, "RoomMap", "AntiGriefing", "Khôi phục bản sao lưu tự động", "Backup restored");
-    renderRoom();
-    notify("Đã khôi phục bản lưu tự động.");
-  });
-  byId("rReport")?.addEventListener("click", () => {
-    state.metrics.pendingReviews += 1;
-    logAudit("warning", state.user.name, "RoomSession", "AntiGriefing", "Báo cáo nghi ngờ phá game (không tự kết tội, chờ kiểm tra)", "Manual report submitted");
-    notify("Đã gửi báo cáo phá game để xem xét (không tự kết tội người chơi).");
-  });
-
-  // Tab 3: Cửa hàng & Nạp
-  byId("payCp")?.addEventListener("click", () => {
-    byId("payC")?.select();
-    try{ document.execCommand("copy"); notify("Đã sao chép nội dung chuyển khoản."); }catch(e){}
-  });
-  byId("rb")?.addEventListener("click", () => {
-    const code = (byId("rc")?.value || "").trim().toUpperCase();
-    if(!code){ notify("Vui lòng nhập mã nạp."); return; }
-    if(state.redeemedCodes.includes(code)){
-      state.metrics.suspiciousTx += 1;
-      logAudit("warning", state.user.name, code, "Economy", "Phát hiện nhập trùng mã nạp đã sử dụng", "Duplicate code=" + code);
-      notify("Mã này đã được sử dụng trên tài khoản của bạn.");
-      return;
-    }
-    const val = GIFT_CODES[code];
-    if(!val){ notify("Mã không hợp lệ. Thử LL-WELCOME hoặc LL-FAIRPLAY."); return; }
-    state.redeemedCodes.push(code);
-    state.coins += val;
-    addLedger("GiftCodeSystem", state.user.name, val, "Nạp mã " + code, "Đã xác nhận");
-    if(byId("rc")) byId("rc").value = "";
-    renderHeader();
-    renderHome();
-    notify(`Nạp thành công +${val} L-Coins!`);
-  });
-  byId("simTxErr")?.addEventListener("click", () => {
-    addLedger(state.user.name, "PaymentGateway", 50, "Giao dịch thử nghiệm lỗi kết nối", "Đã hoàn trả tự động");
-    notify("Đã ghi nhận giao dịch lỗi và hoàn trả 100% vào sổ cái.");
-  });
-
-  // Tab 4: Quảng cáo
-  byId("yadd")?.addEventListener("click", () => {
-    const url = (byId("yurl")?.value || "").trim();
-    if(!/^https?:\/\//i.test(url)){ notify("Vui lòng nhập đường dẫn hợp lệ (http:// hoặc https://)."); return; }
-    if(state.coins < 100){ notify("Cần 100 L-Coins để đăng quảng cáo."); return; }
-    state.coins -= 100;
-    state.ads.unshift({ id: uid("AD"), url, owner: state.user.name, at: nowStr() });
-    addLedger(state.user.name, "AdCenter", 100, "Đăng quảng cáo liên kết", "Đã xác nhận");
-    if(byId("yurl")) byId("yurl").value = "";
-    if(byId("ycount")) byId("ycount").textContent = `Hiện có ${state.ads.length} quảng cáo đang hoạt động.`;
-    renderHeader();
-    notify("Đã đăng quảng cáo (−100 L-Coins).");
-  });
-  byId("ywatch")?.addEventListener("click", () => {
-    if(!allowRate("watch_ad_" + state.user.name, 5)){
-      notify("Bạn thao tác quá nhanh, vui lòng đợi vài giây.");
-      return;
-    }
-    const ad = state.ads[0] || { url: "https://lightningandlight.example" };
-    byId("mAd")?.classList.add("on");
-    if(byId("adTargetUrl")) byId("adTargetUrl").textContent = "Đang hiển thị: " + ad.url;
-    let sec = 10;
-    if(byId("adCountdown")) byId("adCountdown").textContent = `Còn ${sec} giây...`;
-    clearInterval(wireEvents._adTimer);
-    wireEvents._adTimer = setInterval(() => {
-      sec -= 1;
-      if(sec > 0){
-        if(byId("adCountdown")) byId("adCountdown").textContent = `Còn ${sec} giây...`;
-      }else{
-        clearInterval(wireEvents._adTimer);
-        byId("mAd")?.classList.remove("on");
-        state.coins += 150;
-        addLedger("AdReward", state.user.name, 150, "Thưởng xem quảng cáo 10s", "Đã xác nhận");
-        renderHeader();
-        renderHome();
-        notify("Hoàn thành xem quảng cáo! Cộng +150 L-Coins.");
-      }
-    }, 1000);
-  });
-  byId("adCancel")?.addEventListener("click", () => {
-    clearInterval(wireEvents._adTimer);
-    byId("mAd")?.classList.remove("on");
-  });
-
-  // Tab 7: Bạn bè
-  byId("frInviteBtn")?.addEventListener("click", () => {
-    const nm = (byId("frSearch")?.value || "").trim();
-    if(!nm || !allowRate("friend_" + state.user.name, 8)) return;
-    if(state.friends.includes(nm) || state.pendingInvites.includes(nm)){
-      notify("Người chơi này đã có trong danh sách hoặc lời mời.");
-      return;
-    }
-    state.pendingInvites.push(nm);
-    if(byId("frSearch")) byId("frSearch").value = "";
-    saveState();
-    renderFriends();
-    notify("Đã gửi lời mời kết bạn tới " + nm);
-  });
-
-  // Tab 6: Hồ sơ, Cài đặt & Tương thích
-  byId("sm")?.querySelectorAll("button").forEach((b) => {
-    b.addEventListener("click", () => {
-      byId("sm").querySelectorAll("button").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
-      document.querySelectorAll(".sp").forEach((p) => (p.style.display = "none"));
-      byId(b.dataset.s).style.display = "block";
-    });
-  });
-  byId("saveProfBtn")?.addEventListener("click", () => {
-    const nm = (byId("profNameInput")?.value || "").trim() || state.user.name;
-    const rl = byId("profRoleSelect")?.value || "player";
-    state.user = { name: nm, role: rl, loggedIn: true };
-    saveState();
-    renderHeader();
-    renderHome();
-    renderProfileAndQa();
-    notify(`Đã cập nhật hồ sơ: ${nm} (${rl})`);
-  });
-  byId("syncPushBtn")?.addEventListener("click", () => {
-    if(state.updatedAt < remoteSnapshot.updatedAt){
-      byId("syncInfo").textContent = "Phát hiện xung đột: bản lưu trên máy chủ mới hơn bản hiện tại. Không tự ghi đè.";
-      notify("Cảnh báo xung đột đồng bộ!");
-      return;
-    }
-    remoteSnapshot = JSON.parse(JSON.stringify(state));
-    state.syncVersion += 1;
-    saveState();
-    byId("syncInfo").textContent = `Đã đồng bộ an toàn (Phiên bản #${state.syncVersion}) lúc ${nowStr()}.`;
-  });
-  byId("syncPullBtn")?.addEventListener("click", () => {
-    if(remoteSnapshot.updatedAt > state.updatedAt){
-      state = JSON.parse(JSON.stringify(remoteSnapshot));
-      saveState();
-      renderHeader();
-      renderHome();
-      renderProfileAndQa();
-      byId("syncInfo").textContent = "Đã tải bản mới hơn từ máy chủ.";
-    }else{
-      byId("syncInfo").textContent = "Dữ liệu hiện tại đã là bản mới nhất — hệ thống chặn ghi đè tiến trình mới bằng dữ liệu cũ.";
-    }
-  });
-  byId("thSel")?.addEventListener("change", () => { state.settings.theme = byId("thSel").value; saveState(); applyThemeAndBoard(); });
-  byId("bdSel")?.addEventListener("change", () => { state.settings.board = byId("bdSel").value; saveState(); applyThemeAndBoard(); renderChessBoard(); });
-  byId("rmChk")?.addEventListener("change", () => { state.settings.reducedMotion = byId("rmChk").checked; saveState(); applyThemeAndBoard(); });
-  byId("lowChk")?.addEventListener("change", () => { state.settings.lowSpec = byId("lowChk").checked; saveState(); applyThemeAndBoard(); renderHome(); });
-  byId("nohlChk")?.addEventListener("change", () => { state.settings.noHighlight = byId("nohlChk").checked; saveState(); applyThemeAndBoard(); });
-
-  byId("runCompatBtn")?.addEventListener("click", () => { runCompatibilitySuite(); notify("Đã cập nhật kết quả kiểm tra tương thích."); });
-  byId("checkPadBtn")?.addEventListener("click", () => {
-    if(!navigator.getGamepads){ byId("padLive").textContent = "Trình duyệt không hỗ trợ Gamepad API."; return; }
-    const pads = navigator.getGamepads();
-    let active = null;
-    for(let i = 0; i < pads.length; i++){ if(pads[i]){ active = pads[i]; break; } }
-    byId("padLive").textContent = active
-      ? `Đã kết nối tay cầm: ${active.id}`
-      : "Chưa phát hiện tay cầm. Hãy cắm/kết nối tay cầm và nhấn một nút bất kỳ trên tay cầm rồi bấm lại nút này.";
-  });
-
-  byId("sendAppealBtn")?.addEventListener("click", () => {
-    const reason = (byId("appealInput")?.value || "").trim();
-    if(!reason){ notify("Vui lòng nhập nội dung kháng nghị."); return; }
-    const ap = { id: uid("APL"), user: state.user.name, reason, status: "Chờ xem xét", at: nowStr() };
-    state.appeals.unshift(ap);
-    if(byId("appealInput")) byId("appealInput").value = "";
-    logAudit("info", state.user.name, ap.id, "AntiBan", "Gửi kháng nghị xem xét lại quyết định", reason);
-    saveState();
-    renderAdminPanel();
-    notify("Đã gửi kháng nghị (" + ap.id + ").");
-  });
-
-  // Tab 5: Creator Moderation Panel & Anti-Cheat
-  byId("modExecBtn")?.addEventListener("click", () => {
-    const target = byId("modTarget")?.value || "Người chơi A";
-    const scope = byId("modScope")?.value || "g_chess_quest";
-    const level = Number(byId("modLevel")?.value || 1);
-    const reason = (byId("modReason")?.value || "").trim();
-    const evidence = (byId("modEvidence")?.value || "").trim();
-
-    if(!reason){ notify("Bắt buộc nhập lý do xử lý."); return; }
-    if(level >= 5 && !evidence){ notify("Mức cấm (5 hoặc 6) bắt buộc kèm bằng chứng rõ ràng."); return; }
-
-    // Chống lạm quyền: Creator & Moderator không được cấm toàn nền tảng
-    if(scope === "platform_all" && state.user.role !== "admin"){
-      logAudit("warning", `${state.user.name} (${state.user.role})`, target, scope, "Bị chặn thao tác ban toàn nền tảng ngoài thẩm quyền", "Role=" + state.user.role);
-      byId("modMsg").textContent = "Từ chối: Creator/Moderator chỉ được quản lý trong phạm vi game được ủy quyền, không thể cấm toàn nền tảng.";
-      return;
-    }
-
-    if(level === 4) state.metrics.kicks += 1;
-    if(level >= 5){
-      state.sanctions.unshift({
-        id: uid("SNC"),
-        target,
-        scope,
-        level,
-        reason,
-        evidence,
-        actor: `${state.user.name} (${state.user.role})`,
-        active: true,
-        at: nowStr()
-      });
-    }
-
-    const names = { 1: "1 · Nhắc nhở", 2: "2 · Cảnh cáo", 3: "3 · Kiểm tra bổ sung", 4: "4 · Kick", 5: "5 · Tạm cấm", 6: "6 · Cấm dài hạn/vĩnh viễn" };
-    logAudit(level >= 5 ? "critical" : "warning", `${state.user.name} (${state.user.role})`, target, scope, `Áp dụng ${names[level]}: ${reason}`, evidence || "Không đính kèm thêm");
-    if(byId("modReason")) byId("modReason").value = "";
-    if(byId("modEvidence")) byId("modEvidence").value = "";
-    byId("modMsg").textContent = `Đã thực thi ${names[level]} cho ${target} (${scope}).`;
-    renderProfileAndQa();
-    notify("Đã ghi nhận xử lý vào nhật ký kiểm toán.");
-  });
-
-  byId("modUnbanBtn")?.addEventListener("click", () => {
-    const target = byId("modTarget")?.value || "Người chơi A";
-    const scope = byId("modScope")?.value || "g_chess_quest";
-    if(scope === "platform_all" && state.user.role !== "admin"){
-      notify("Chỉ Admin mới có quyền gỡ cấm toàn nền tảng.");
-      return;
-    }
-    let count = 0;
-    state.sanctions.forEach((s) => {
-      if(s.target === target && s.active && (scope === "platform_all" || s.scope === scope)){
-        s.active = false;
-        count += 1;
-        state.metrics.unbans += 1;
-      }
-    });
-    logAudit("info", `${state.user.name} (${state.user.role})`, target, scope, `Gỡ cấm / khôi phục (${count} lệnh)`, (byId("modReason")?.value || "Xem xét lại quyết định"));
-    saveState();
-    renderAdminPanel();
-    renderProfileAndQa();
-    notify(count ? `Đã gỡ ${count} lệnh cấm cho ${target}.` : "Không có lệnh cấm nào đang hiệu lực cho mục tiêu này.");
-  });
-
-  byId("modSelfPromoteBtn")?.addEventListener("click", () => {
-    if(state.user.role === "admin"){
-      notify("Tài khoản hiện tại đã là Admin.");
-      return;
-    }
-    logAudit("warning", `${state.user.name} (${state.user.role})`, state.user.name, "Governance", "Bị chặn thao tác tự nâng quyền lên Admin", "Privilege escalation blocked");
-    byId("modMsg").textContent = "Đã chặn: Moderator/Creator không thể tự nâng quyền lên Admin.";
-    notify("Hệ thống đã chặn hành vi tự nâng quyền!");
-  });
-
-  byId("aiAnalyzeBtn")?.addEventListener("click", () => {
-    const desc = (byId("aiAnalyzeInput")?.value || "").trim();
-    if(!desc){ notify("Vui lòng nhập mô tả trường hợp cần phân tích."); return; }
-    byId("aiAnalyzeOut").innerHTML = `
-      <div class="logitem"><b>1. Bằng chứng ghi nhận được:</b> "${desc}". Cần đối chiếu nhật ký thời gian và trạng thái trước/sau của phiên.</div>
-      <div class="logitem"><b>2. Phân biệt suy đoán &amp; yếu tố kỹ thuật:</b> Tốc độ thao tác nhanh hoặc độ trễ mạng đơn lẻ không đủ khẳng định gian lận. AI không tự ý xóa tài khoản, dữ liệu hay tài sản.</div>
-      <div class="logitem"><b>3. Đề xuất mức xử lý:</b> Mức 1 (Nhắc nhở) hoặc Mức 3 (Kiểm tra bổ sung); chỉ chuyển lên Mức 5/6 khi người có thẩm quyền xác minh đủ chuỗi bằng chứng.</div>
-    `;
-    logAudit("info", "AI-Assistant", byId("modTarget")?.value || "User", byId("modScope")?.value || "Platform", "Phân tích & giải thích dấu hiệu (không tự phán quyết)", desc.slice(0, 120));
-  });
-
-  window.addEventListener("resize", renderHome);
 }
 
-/* ============================================================================
- * KHỞI ĐỘNG ỨNG DỤNG
- * ============================================================================ */
-function init(){
-  applyThemeAndBoard();
-  renderHeader();
-  renderHome();
-  renderGames();
-  renderChessBoard();
-  renderWardrobe();
-  renderShop();
-  renderLedger();
-  renderFriends();
-  renderRoom();
-  startPuzzleSession();
-  runCompatibilitySuite();
-  renderProfileAndQa();
-  renderAdminPanel();
-  if(byId("ycount")) byId("ycount").textContent = `Hiện có ${state.ads.length} quảng cáo đang hoạt động.`;
-  wireEvents();
-  saveState();
+/* ===== Cửa hàng ===== */
+function shop(s){
+  const I=[['Tên màu xanh dương',50,'#4cc9f0'],['Tên màu vàng',100,'#ffd166'],['Tên màu hồng',150,'#ff70a6'],['Huy hiệu ⭐ VIP trước tên',200,'vip']];
+  s.r=()=>{
+    let own;try{own=JSON.parse(L('lal_own')||'[]')}catch(e){own=[]}
+    s.innerHTML='<div class="card"><b>Cửa hàng</b><p class="mu">Dùng L-Coins đổi màu tên và huy hiệu trong chat người chơi.</p></div>';
+    I.forEach(([n,p,c],i)=>{
+      const d=el('div','card row'),sp=el('span','',n),b=el('button'),has=own.includes(i),vip=c=='vip';
+      sp.style.cssText='flex:1;color:'+(vip?'inherit':c);
+      b.textContent=has?(vip?'Đã có':L('lal_col')==c?'Đang dùng':'Dùng'):p+' L-Coins';
+      b.onclick=()=>{
+        if(!has){if(C<p)return toast('Chưa đủ L-Coins');coin(-p);own.push(i);S('lal_own',JSON.stringify(own))}
+        if(vip)S('lal_vip','1');else S('lal_col',c);
+        s.r();
+      };
+      d.append(sp,b);s.append(d);
+    });
+  };
 }
 
-if(document.readyState === "loading"){
-  document.addEventListener("DOMContentLoaded", init);
-}else{
-  init();
+/* ===== Sảnh ===== */
+function lobby(s){
+  s.innerHTML='<div class="card"><b>Chào mừng đến lightningandlight</b><p class="mu">Chọn một trò chơi và thắng để nhận L-Coins. Nút 💬 ở góc phải mở chat với người chơi khác.</p></div><div class="lob"></div>';
+  T.slice(1).forEach(([ic,n,f,d],i)=>{
+    const c=el('div','card'),b=el('button','go','Mở');
+    b.onclick=()=>showTab(i+1);
+    c.append(el('div','ic',ic),el('b','',n),el('p','mu',d),b);
+    s.querySelector('.lob').append(c);
+  });
 }
-})();
+
+/* ===== Chat người chơi ===== */
+const log=$('#log'),inp=$('#msg'),nm=$('#nm'),fab=$('#fab'),pan=$('#chat'),bd=$('#bd');
+nm.value=L('lal_n')||('Khách'+(100+Math.random()*900|0));S('lal_n',nm.value);
+nm.onchange=()=>{nm.value=nm.value.trim().slice(0,16)||'Khách';S('lal_n',nm.value)};
+const bc='BroadcastChannel' in window?new BroadcastChannel('lal'):null;
+let ws=null,last=0,H=[],unread=0;
+const cl=m=>{m=m&&typeof m==='object'?m:{};return {n:String(m.n||'?').slice(0,16),c:/^#[0-9a-f]{6}$/i.test(m.c)?m.c:'',t:String(m.t||'').slice(0,200)}};
+function show(m,ext){
+  const d=el('div'),b=el('b','',m.n+': ');
+  if(m.c)b.style.color=m.c;
+  d.append(b,document.createTextNode(m.t));log.append(d);
+  while(log.children.length>60)log.firstChild.remove();
+  log.scrollTop=log.scrollHeight;
+  if(ext&&pan.hidden){bd.textContent=++unread;bd.hidden=false}
+}
+const keep=m=>{H.push(m);H=H.slice(-40);S('lal_h',JSON.stringify(H))};
+try{H=JSON.parse(L('lal_h')||'[]').map(cl)}catch(e){H=[]}
+H.forEach(m=>show(m));
+if(bc)bc.onmessage=e=>{const m=cl(e.data);show(m,1);keep(m)};
+function send(){
+  const t=inp.value.trim().slice(0,200);
+  if(!t||Date.now()-last<800)return;
+  last=Date.now();
+  const m=cl({n:(L('lal_vip')?'⭐':'')+nm.value,c:L('lal_col')||'',t});
+  show(m);keep(m);
+  if(bc)bc.postMessage(m);
+  if(ws&&ws.readyState==1)ws.send(JSON.stringify(m));
+  inp.value='';
+}
+function conn(u){
+  if(ws){ws.close();ws=null}
+  $('#cfg').style.color='';
+  if(!/^wss?:\/\//.test(u))return;
+  ws=new WebSocket(u);
+  ws.onopen=()=>{$('#cfg').style.color='#81b64c'};
+  ws.onclose=()=>{$('#cfg').style.color=''};
+  ws.onmessage=e=>{try{const m=cl(JSON.parse(e.data));show(m,1);keep(m)}catch(x){}};
+}
+$('#send').onclick=send;
+inp.onkeydown=e=>{if(e.key==='Enter')send()};
+fab.onclick=()=>{pan.hidden=false;fab.hidden=true;unread=0;bd.hidden=true;inp.focus()};
+$('#x').onclick=()=>{pan.hidden=true;fab.hidden=false};
+$('#cfg').onclick=()=>{
+  const u=prompt('Địa chỉ máy chủ chat (ws:// hoặc wss://). Để trống để chỉ chat giữa các tab cùng máy:',L('lal_ws')||'');
+  if(u===null)return;
+  S('lal_ws',u.trim());conn(u.trim());
+};
+conn(L('lal_ws')||'');
+
+/* ===== Khởi động ===== */
+const T=[
+  ['🏠','Sảnh',lobby],
+  ['♟','Cờ vua',chess,'Đấu máy, 2 người hoặc chế độ ăn gian.'],
+  ['🟧','2048',g2048,'Ghép ô đạt 256 để nhận 20 L-Coins.'],
+  ['🔢','Xếp số',g15,'Xếp 1–15 theo thứ tự, nhận 30 L-Coins.'],
+  ['🃏','Lật hình',gMem,'Tìm đủ 8 cặp, nhận 15 L-Coins.'],
+  ['💡','Tắt đèn',gLights,'Tắt hết đèn, nhận 15 L-Coins.'],
+  ['🤖','Trợ lý AI',ai,'Hỏi AI hoặc nhờ AI tạo game để chơi ngay.'],
+  ['▶','Xem video',ads,'Xem 30 giây để nhận 10 L-Coins.'],
+  ['🛒','Cửa hàng',shop,'Đổi L-Coins lấy màu tên và huy hiệu.']
+];
+const nav=$('nav'),main=$('main');
+function showTab(i){
+  cur=i;
+  [...nav.children].forEach((b,j)=>b.classList.toggle('on',j==i));
+  [...main.children].forEach((s,j)=>{s.hidden=j!=i});
+  if(main.children[i].r)main.children[i].r();
+}
+T.forEach(([ic,n,f],i)=>{
+  const b=el('button','',ic+' '+n);b.onclick=()=>showTab(i);nav.append(b);
+  const s=el('section');main.append(s);f(s);
+});
+showC();showTab(0);
 </script>
 </body>
 </html>
